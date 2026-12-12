@@ -19432,194 +19432,194 @@
       "family": "1D Logit Cross-Attention",
       "loaco_local_22_clusters": {
         "n_eligible_clusters": 24,
-        "auc_dir": 0.5969,
-        "auc_impact": 0.5547,
-        "auc_ordinal": 0.5688,
-        "auc_selective_hit": 0.5714,
+        "auc_dir": 0.5834,
+        "auc_impact": 0.5592,
+        "auc_ordinal": 0.5654,
+        "auc_selective_hit": 0.5667,
         "sign": {
           "n_clusters": 20,
           "coverage": "20/24",
-          "mean": 0.5969,
-          "sd": 0.1956,
-          "median": 0.5793,
+          "mean": 0.5834,
+          "sd": 0.1827,
+          "median": 0.5768,
           "iqr": [
-            0.4585,
-            0.7908
+            0.4377,
+            0.7068
           ],
           "cluster_ci95": [
-            0.5146,
-            0.6762
+            0.508,
+            0.6585
           ]
         },
         "impact": {
           "n_clusters": 19,
           "coverage": "19/24",
-          "mean": 0.5547,
-          "sd": 0.1115,
-          "median": 0.5612,
+          "mean": 0.5592,
+          "sd": 0.1064,
+          "median": 0.5558,
           "iqr": [
-            0.4929,
-            0.6595
+            0.4912,
+            0.6333
           ],
           "cluster_ci95": [
-            0.506,
-            0.6042
+            0.5131,
+            0.6058
           ]
         },
         "ordinal": {
           "n_clusters": 20,
           "coverage": "20/24",
-          "mean": 0.5688,
-          "sd": 0.1424,
-          "median": 0.5491,
+          "mean": 0.5654,
+          "sd": 0.1412,
+          "median": 0.5479,
           "iqr": [
-            0.4771,
-            0.6727
+            0.46,
+            0.6673
           ],
           "cluster_ci95": [
-            0.5116,
-            0.6323
+            0.5095,
+            0.6304
           ]
         },
         "hit": {
           "n_clusters": 20,
           "coverage": "20/24",
-          "mean": 0.5714,
-          "sd": 0.1478,
-          "median": 0.5545,
+          "mean": 0.5667,
+          "sd": 0.1453,
+          "median": 0.5538,
           "iqr": [
-            0.4716,
-            0.6818
+            0.4557,
+            0.6748
           ],
           "cluster_ci95": [
-            0.5136,
-            0.6389
+            0.5112,
+            0.634
           ]
         },
-        "pooled_auc_dir": 0.574,
-        "pooled_auc_impact": 0.5668,
-        "pooled_auc_ordinal": 0.5469,
+        "pooled_auc_dir": 0.5898,
+        "pooled_auc_impact": 0.5812,
+        "pooled_auc_ordinal": 0.5548,
         "per_cluster": {
           "AgClust-002": {
             "n_pairs": 53,
             "n_impactful": 31,
             "n_neutral": 22,
             "accuracy": 0.4839,
-            "auc_sym": 0.5047,
-            "auc_dir": 0.5047,
-            "auc_impact": 0.5748,
-            "auc_ordinal": 0.505,
-            "auc_selective_hit": 0.5049
+            "auc_sym": 0.4464,
+            "auc_dir": 0.4464,
+            "auc_impact": 0.6232,
+            "auc_ordinal": 0.4644,
+            "auc_selective_hit": 0.4606
           },
           "AgClust-005": {
             "n_pairs": 132,
             "n_impactful": 44,
             "n_neutral": 88,
-            "accuracy": 0.6136,
-            "auc_sym": 0.6441,
-            "auc_dir": 0.6441,
-            "auc_impact": 0.3363,
-            "auc_ordinal": 0.5856,
-            "auc_selective_hit": 0.5914
+            "accuracy": 0.5909,
+            "auc_sym": 0.6291,
+            "auc_dir": 0.6291,
+            "auc_impact": 0.3479,
+            "auc_ordinal": 0.5732,
+            "auc_selective_hit": 0.5788
           },
           "AgClust-007": {
             "n_pairs": 29,
             "n_impactful": 16,
             "n_neutral": 13,
-            "accuracy": 0.8125,
-            "auc_sym": 0.793,
-            "auc_dir": 0.793,
-            "auc_impact": 0.5673,
-            "auc_ordinal": 0.6719,
-            "auc_selective_hit": 0.6949
+            "accuracy": 0.6875,
+            "auc_sym": 0.7852,
+            "auc_dir": 0.7852,
+            "auc_impact": 0.5481,
+            "auc_ordinal": 0.6664,
+            "auc_selective_hit": 0.689
           },
           "AgClust-013": {
             "n_pairs": 10,
             "n_impactful": 4,
             "n_neutral": 6,
             "accuracy": 0.75,
-            "auc_sym": 0.8125,
-            "auc_dir": 0.8125,
+            "auc_sym": 0.6875,
+            "auc_dir": 0.6875,
             "auc_impact": 0.75,
-            "auc_ordinal": 0.6875,
+            "auc_ordinal": 0.7054,
             "auc_selective_hit": 0.7031
           },
           "AgClust-015": {
             "n_pairs": 76,
             "n_impactful": 37,
             "n_neutral": 39,
-            "accuracy": 0.5676,
-            "auc_sym": 0.5632,
-            "auc_dir": 0.5632,
-            "auc_impact": 0.5738,
-            "auc_ordinal": 0.5398,
-            "auc_selective_hit": 0.5436
+            "accuracy": 0.5135,
+            "auc_sym": 0.5194,
+            "auc_dir": 0.5194,
+            "auc_impact": 0.5891,
+            "auc_ordinal": 0.5146,
+            "auc_selective_hit": 0.5154
           },
           "AgClust-016": {
             "n_pairs": 61,
             "n_impactful": 21,
             "n_neutral": 40,
-            "accuracy": 0.5238,
-            "auc_sym": 0.4649,
-            "auc_dir": 0.4649,
-            "auc_impact": 0.4036,
-            "auc_ordinal": 0.4654,
-            "auc_selective_hit": 0.4653
+            "accuracy": 0.4762,
+            "auc_sym": 0.4082,
+            "auc_dir": 0.4082,
+            "auc_impact": 0.4262,
+            "auc_ordinal": 0.4367,
+            "auc_selective_hit": 0.4338
           },
           "AgClust-018": {
             "n_pairs": 46,
             "n_impactful": 24,
             "n_neutral": 22,
-            "accuracy": 0.4583,
-            "auc_sym": 0.4392,
-            "auc_dir": 0.4392,
-            "auc_impact": 0.3939,
-            "auc_ordinal": 0.481,
-            "auc_selective_hit": 0.4737
+            "accuracy": 0.5,
+            "auc_sym": 0.5104,
+            "auc_dir": 0.5104,
+            "auc_impact": 0.4299,
+            "auc_ordinal": 0.5052,
+            "auc_selective_hit": 0.5061
           },
           "AgClust-020": {
             "n_pairs": 653,
             "n_impactful": 359,
             "n_neutral": 294,
-            "accuracy": 0.5794,
-            "auc_sym": 0.5954,
-            "auc_dir": 0.5954,
-            "auc_impact": 0.5612,
-            "auc_ordinal": 0.5583,
-            "auc_selective_hit": 0.5654
+            "accuracy": 0.5766,
+            "auc_sym": 0.5768,
+            "auc_dir": 0.5768,
+            "auc_impact": 0.5558,
+            "auc_ordinal": 0.5451,
+            "auc_selective_hit": 0.5511
           },
           "AgClust-022": {
             "n_pairs": 282,
             "n_impactful": 116,
             "n_neutral": 166,
-            "accuracy": 0.6034,
-            "auc_sym": 0.6746,
-            "auc_dir": 0.6746,
-            "auc_impact": 0.4821,
-            "auc_ordinal": 0.5976,
-            "auc_selective_hit": 0.6076
+            "accuracy": 0.5776,
+            "auc_sym": 0.5948,
+            "auc_dir": 0.5948,
+            "auc_impact": 0.462,
+            "auc_ordinal": 0.5508,
+            "auc_selective_hit": 0.5565
           },
           "AgClust-024": {
             "n_pairs": 110,
             "n_impactful": 40,
             "n_neutral": 70,
-            "accuracy": 0.45,
-            "auc_sym": 0.3337,
-            "auc_dir": 0.3337,
-            "auc_impact": 0.5146,
-            "auc_ordinal": 0.4008,
-            "auc_selective_hit": 0.3933
+            "accuracy": 0.475,
+            "auc_sym": 0.3619,
+            "auc_dir": 0.3619,
+            "auc_impact": 0.5071,
+            "auc_ordinal": 0.4162,
+            "auc_selective_hit": 0.4101
           },
           "AgClust-027": {
             "n_pairs": 154,
             "n_impactful": 80,
             "n_neutral": 74,
             "accuracy": 0.5125,
-            "auc_sym": 0.517,
-            "auc_dir": 0.517,
-            "auc_impact": 0.4669,
-            "auc_ordinal": 0.5133,
-            "auc_selective_hit": 0.5139
+            "auc_sym": 0.5048,
+            "auc_dir": 0.5048,
+            "auc_impact": 0.4753,
+            "auc_ordinal": 0.5065,
+            "auc_selective_hit": 0.5063
           },
           "AgClust-028": {
             "n_pairs": 117,
@@ -19628,9 +19628,9 @@
             "accuracy": 0.6667,
             "auc_sym": 0.7901,
             "auc_dir": 0.7901,
-            "auc_impact": 0.6656,
-            "auc_ordinal": 0.6752,
-            "auc_selective_hit": 0.6775
+            "auc_impact": 0.5823,
+            "auc_ordinal": 0.6702,
+            "auc_selective_hit": 0.6726
           },
           "AgClust-030": {
             "n_pairs": 27,
@@ -19647,34 +19647,34 @@
             "n_pairs": 128,
             "n_impactful": 60,
             "n_neutral": 68,
-            "accuracy": 0.5833,
-            "auc_sym": 0.6042,
-            "auc_dir": 0.6042,
-            "auc_impact": 0.5436,
-            "auc_ordinal": 0.5641,
-            "auc_selective_hit": 0.5702
+            "accuracy": 0.6333,
+            "auc_sym": 0.6767,
+            "auc_dir": 0.6767,
+            "auc_impact": 0.5635,
+            "auc_ordinal": 0.612,
+            "auc_selective_hit": 0.6219
           },
           "AgClust-037": {
             "n_pairs": 2728,
             "n_impactful": 1228,
             "n_neutral": 1500,
-            "accuracy": 0.7166,
-            "auc_sym": 0.8092,
-            "auc_dir": 0.8092,
-            "auc_impact": 0.6569,
-            "auc_ordinal": 0.7104,
-            "auc_selective_hit": 0.7248
+            "accuracy": 0.7003,
+            "auc_sym": 0.7649,
+            "auc_dir": 0.7649,
+            "auc_impact": 0.6563,
+            "auc_ordinal": 0.6845,
+            "auc_selective_hit": 0.6962
           },
           "AgClust-038": {
             "n_pairs": 2795,
             "n_impactful": 1295,
             "n_neutral": 1500,
-            "accuracy": 0.627,
-            "auc_sym": 0.5385,
-            "auc_dir": 0.5385,
-            "auc_impact": 0.5036,
-            "auc_ordinal": 0.5394,
-            "auc_selective_hit": 0.5393
+            "accuracy": 0.6672,
+            "auc_sym": 0.5769,
+            "auc_dir": 0.5769,
+            "auc_impact": 0.5152,
+            "auc_ordinal": 0.5745,
+            "auc_selective_hit": 0.5749
           },
           "AgClust-042": {
             "n_pairs": 3,
@@ -19695,30 +19695,30 @@
             "auc_sym": 1.0,
             "auc_dir": 1.0,
             "auc_impact": 0.0,
-            "auc_ordinal": 0.6,
-            "auc_selective_hit": 0.6667
+            "auc_ordinal": 1.0,
+            "auc_selective_hit": 1.0
           },
           "AgClust-054": {
             "n_pairs": 1228,
             "n_impactful": 478,
             "n_neutral": 750,
-            "accuracy": 0.3075,
-            "auc_sym": 0.2402,
-            "auc_dir": 0.2402,
-            "auc_impact": 0.6621,
-            "auc_ordinal": 0.3402,
-            "auc_selective_hit": 0.3281
+            "accuracy": 0.3452,
+            "auc_sym": 0.2653,
+            "auc_dir": 0.2653,
+            "auc_impact": 0.6435,
+            "auc_ordinal": 0.3598,
+            "auc_selective_hit": 0.3483
           },
           "AgClust-055": {
             "n_pairs": 3000,
             "n_impactful": 1500,
             "n_neutral": 1500,
-            "accuracy": 0.396,
-            "auc_sym": 0.3555,
-            "auc_dir": 0.3555,
-            "auc_impact": 0.5108,
-            "auc_ordinal": 0.4128,
-            "auc_selective_hit": 0.4033
+            "accuracy": 0.434,
+            "auc_sym": 0.4116,
+            "auc_dir": 0.4116,
+            "auc_impact": 0.5341,
+            "auc_ordinal": 0.4469,
+            "auc_selective_hit": 0.441
           },
           "AgClust-058": {
             "n_pairs": 7,
@@ -19746,90 +19746,90 @@
             "n_pairs": 461,
             "n_impactful": 48,
             "n_neutral": 413,
-            "accuracy": 0.7708,
-            "auc_sym": 0.8451,
-            "auc_dir": 0.8451,
-            "auc_impact": 0.6935,
-            "auc_ordinal": 0.6913,
-            "auc_selective_hit": 0.6956
+            "accuracy": 0.7917,
+            "auc_sym": 0.8064,
+            "auc_dir": 0.8064,
+            "auc_impact": 0.701,
+            "auc_ordinal": 0.678,
+            "auc_selective_hit": 0.6816
           },
           "AgClust-065": {
             "n_pairs": 45,
             "n_impactful": 28,
             "n_neutral": 17,
             "accuracy": 0.5714,
-            "auc_sym": 0.4337,
-            "auc_dir": 0.4337,
-            "auc_impact": 0.6786,
-            "auc_ordinal": 0.4576,
-            "auc_selective_hit": 0.4522
+            "auc_sym": 0.3724,
+            "auc_dir": 0.3724,
+            "auc_impact": 0.7143,
+            "auc_ordinal": 0.4182,
+            "auc_selective_hit": 0.4078
           }
         }
       },
       "loaco_candidate_19_clusters": {
         "n_eligible_clusters": 19,
-        "auc_dir": 0.4115,
-        "auc_impact": 0.489,
-        "auc_ordinal": 0.4492,
-        "auc_selective_hit": 0.4443,
+        "auc_dir": 0.4494,
+        "auc_impact": 0.4943,
+        "auc_ordinal": 0.4541,
+        "auc_selective_hit": 0.4518,
         "sign": {
           "n_clusters": 17,
           "coverage": "17/19",
-          "mean": 0.4115,
-          "sd": 0.217,
+          "mean": 0.4494,
+          "sd": 0.2612,
           "median": 0.5,
           "iqr": [
-            0.2011,
-            0.5833
+            0.216,
+            0.6288
           ],
           "cluster_ci95": [
-            0.31,
-            0.5144
+            0.333,
+            0.5737
           ]
         },
         "impact": {
           "n_clusters": 17,
           "coverage": "17/19",
-          "mean": 0.489,
-          "sd": 0.1459,
-          "median": 0.5163,
+          "mean": 0.4943,
+          "sd": 0.1457,
+          "median": 0.5305,
           "iqr": [
-            0.4852,
-            0.5631
+            0.5,
+            0.5465
           ],
           "cluster_ci95": [
-            0.4152,
-            0.5456
+            0.4197,
+            0.5493
           ]
         },
         "ordinal": {
           "n_clusters": 17,
           "coverage": "17/19",
-          "mean": 0.4492,
-          "sd": 0.1234,
+          "mean": 0.4541,
+          "sd": 0.1299,
           "median": 0.5,
           "iqr": [
-            0.3553,
-            0.5455
+            0.3613,
+            0.5742
           ],
           "cluster_ci95": [
-            0.3914,
-            0.5045
+            0.3908,
+            0.5117
           ]
         },
         "hit": {
           "n_clusters": 17,
           "coverage": "17/19",
-          "mean": 0.4443,
-          "sd": 0.134,
+          "mean": 0.4518,
+          "sd": 0.1427,
           "median": 0.5,
           "iqr": [
-            0.3356,
-            0.5476
+            0.343,
+            0.5948
           ],
           "cluster_ci95": [
-            0.3847,
-            0.5065
+            0.3892,
+            0.52
           ]
         },
         "per_cluster": {
@@ -19837,12 +19837,12 @@
             "n_pairs": 36,
             "n_impactful": 19,
             "n_neutral": 17,
-            "accuracy": 0.6316,
-            "auc_sym": 0.6537,
-            "auc_dir": 0.6537,
-            "auc_impact": 0.5356,
-            "auc_ordinal": 0.6038,
-            "auc_selective_hit": 0.6127
+            "accuracy": 0.5789,
+            "auc_sym": 0.6288,
+            "auc_dir": 0.6288,
+            "auc_impact": 0.582,
+            "auc_ordinal": 0.5874,
+            "auc_selective_hit": 0.5948
           },
           "AgClust-005": {
             "n_pairs": 6,
@@ -19859,111 +19859,111 @@
             "n_pairs": 40,
             "n_impactful": 19,
             "n_neutral": 21,
-            "accuracy": 0.1579,
-            "auc_sym": 0.1524,
-            "auc_dir": 0.1524,
+            "accuracy": 0.2632,
+            "auc_sym": 0.169,
+            "auc_dir": 0.169,
             "auc_impact": 0.401,
-            "auc_ordinal": 0.3173,
-            "auc_selective_hit": 0.2916
+            "auc_ordinal": 0.301,
+            "auc_selective_hit": 0.2804
           },
           "AgClust-015": {
             "n_pairs": 59,
             "n_impactful": 27,
             "n_neutral": 32,
             "accuracy": 0.6296,
-            "auc_sym": 0.5556,
-            "auc_dir": 0.5556,
-            "auc_impact": 0.6354,
-            "auc_ordinal": 0.5455,
-            "auc_selective_hit": 0.547
+            "auc_sym": 0.5501,
+            "auc_dir": 0.5501,
+            "auc_impact": 0.5914,
+            "auc_ordinal": 0.5302,
+            "auc_selective_hit": 0.5332
           },
           "AgClust-020": {
             "n_pairs": 359,
             "n_impactful": 199,
             "n_neutral": 160,
-            "accuracy": 0.3668,
-            "auc_sym": 0.3275,
-            "auc_dir": 0.3275,
-            "auc_impact": 0.5163,
-            "auc_ordinal": 0.3928,
-            "auc_selective_hit": 0.3802
+            "accuracy": 0.3367,
+            "auc_sym": 0.2837,
+            "auc_dir": 0.2837,
+            "auc_impact": 0.5305,
+            "auc_ordinal": 0.3661,
+            "auc_selective_hit": 0.3503
           },
           "AgClust-022": {
             "n_pairs": 237,
             "n_impactful": 115,
             "n_neutral": 122,
-            "accuracy": 0.287,
-            "auc_sym": 0.2665,
-            "auc_dir": 0.2665,
-            "auc_impact": 0.5648,
-            "auc_ordinal": 0.3553,
-            "auc_selective_hit": 0.3411
+            "accuracy": 0.2783,
+            "auc_sym": 0.2751,
+            "auc_dir": 0.2751,
+            "auc_impact": 0.5336,
+            "auc_ordinal": 0.3613,
+            "auc_selective_hit": 0.3475
           },
           "AgClust-028": {
             "n_pairs": 19,
             "n_impactful": 4,
             "n_neutral": 15,
-            "accuracy": 0.5,
-            "auc_sym": 0.5,
-            "auc_dir": 0.5,
+            "accuracy": 0.75,
+            "auc_sym": 0.9375,
+            "auc_dir": 0.9375,
             "auc_impact": 0.0,
-            "auc_ordinal": 0.5,
-            "auc_selective_hit": 0.5
+            "auc_ordinal": 0.5742,
+            "auc_selective_hit": 0.5956
           },
           "AgClust-030": {
             "n_pairs": 122,
             "n_impactful": 22,
             "n_neutral": 100,
-            "accuracy": 0.1364,
-            "auc_sym": 0.0558,
-            "auc_dir": 0.0558,
-            "auc_impact": 0.5255,
-            "auc_ordinal": 0.2543,
-            "auc_selective_hit": 0.2445
+            "accuracy": 0.2273,
+            "auc_sym": 0.0723,
+            "auc_dir": 0.0723,
+            "auc_impact": 0.5436,
+            "auc_ordinal": 0.2575,
+            "auc_selective_hit": 0.2484
           },
           "AgClust-032": {
             "n_pairs": 79,
             "n_impactful": 36,
             "n_neutral": 43,
             "accuracy": 0.2778,
-            "auc_sym": 0.1991,
-            "auc_dir": 0.1991,
-            "auc_impact": 0.5665,
-            "auc_ordinal": 0.3192,
-            "auc_selective_hit": 0.3015
+            "auc_sym": 0.216,
+            "auc_dir": 0.216,
+            "auc_impact": 0.5465,
+            "auc_ordinal": 0.3352,
+            "auc_selective_hit": 0.3176
           },
           "AgClust-037": {
             "n_pairs": 192,
             "n_impactful": 64,
             "n_neutral": 128,
-            "accuracy": 0.25,
-            "auc_sym": 0.1592,
-            "auc_dir": 0.1592,
-            "auc_impact": 0.6633,
-            "auc_ordinal": 0.2873,
-            "auc_selective_hit": 0.2745
+            "accuracy": 0.2344,
+            "auc_sym": 0.1345,
+            "auc_dir": 0.1345,
+            "auc_impact": 0.6853,
+            "auc_ordinal": 0.259,
+            "auc_selective_hit": 0.2466
           },
           "AgClust-038": {
             "n_pairs": 995,
             "n_impactful": 495,
             "n_neutral": 500,
-            "accuracy": 0.3535,
-            "auc_sym": 0.2826,
-            "auc_dir": 0.2826,
+            "accuracy": 0.3596,
+            "auc_sym": 0.3176,
+            "auc_dir": 0.3176,
             "auc_impact": 0.5158,
-            "auc_ordinal": 0.3669,
-            "auc_selective_hit": 0.353
+            "auc_ordinal": 0.3903,
+            "auc_selective_hit": 0.3783
           },
           "AgClust-042": {
             "n_pairs": 125,
             "n_impactful": 49,
             "n_neutral": 76,
-            "accuracy": 0.6735,
-            "auc_sym": 0.6735,
-            "auc_dir": 0.6735,
-            "auc_impact": 0.5631,
-            "auc_ordinal": 0.5911,
-            "auc_selective_hit": 0.6012
+            "accuracy": 0.6122,
+            "auc_sym": 0.6239,
+            "auc_dir": 0.6239,
+            "auc_impact": 0.5685,
+            "auc_ordinal": 0.56,
+            "auc_selective_hit": 0.5678
           },
           "AgClust-044": {
             "n_pairs": 11,
@@ -19992,33 +19992,33 @@
             "n_impactful": 34,
             "n_neutral": 40,
             "accuracy": 0.7353,
-            "auc_sym": 0.6531,
-            "auc_dir": 0.6531,
-            "auc_impact": 0.5434,
-            "auc_ordinal": 0.5757,
-            "auc_selective_hit": 0.5872
+            "auc_sym": 0.7154,
+            "auc_dir": 0.7154,
+            "auc_impact": 0.539,
+            "auc_ordinal": 0.6133,
+            "auc_selective_hit": 0.6285
           },
           "AgClust-054": {
             "n_pairs": 351,
             "n_impactful": 151,
             "n_neutral": 200,
             "accuracy": 0.245,
-            "auc_sym": 0.2011,
-            "auc_dir": 0.2011,
-            "auc_impact": 0.4035,
-            "auc_ordinal": 0.3569,
-            "auc_selective_hit": 0.3356
+            "auc_sym": 0.2098,
+            "auc_dir": 0.2098,
+            "auc_impact": 0.3658,
+            "auc_ordinal": 0.3642,
+            "auc_selective_hit": 0.343
           },
           "AgClust-055": {
             "n_pairs": 17,
             "n_impactful": 6,
             "n_neutral": 11,
-            "accuracy": 0.5,
-            "auc_sym": 0.5833,
-            "auc_dir": 0.5833,
-            "auc_impact": 0.3939,
-            "auc_ordinal": 0.5433,
-            "auc_selective_hit": 0.5476
+            "accuracy": 0.6667,
+            "auc_sym": 0.8333,
+            "auc_dir": 0.8333,
+            "auc_impact": 0.5152,
+            "auc_ordinal": 0.6133,
+            "auc_selective_hit": 0.6369
           },
           "AgClust-062": {
             "n_pairs": 38,
@@ -20035,117 +20035,117 @@
             "n_pairs": 222,
             "n_impactful": 54,
             "n_neutral": 168,
-            "accuracy": 0.7037,
-            "auc_sym": 0.7318,
-            "auc_dir": 0.7318,
+            "accuracy": 0.6667,
+            "auc_sym": 0.6735,
+            "auc_dir": 0.6735,
             "auc_impact": 0.4852,
-            "auc_ordinal": 0.6274,
-            "auc_selective_hit": 0.6346
+            "auc_ordinal": 0.6063,
+            "auc_selective_hit": 0.6109
           }
         }
       },
       "loaco_panels_22": {
         "n_panels": 25,
         "n_variants_evaluated": 1237,
-        "mean_spearman_rho": 0.0552,
+        "mean_spearman_rho": 0.0537,
         "weighted_spearman_rho": 0.0712,
-        "mean_top_binder_auc": 0.5089,
+        "mean_top_binder_auc": 0.4998,
         "groups": {
           "ACVR2B::IgDesign": {
             "n": 23,
-            "spearman_rho": 0.1048,
-            "top_binder_auc": 0.549,
-            "p_value": 0.6341702443799816
+            "spearman_rho": 0.1142,
+            "top_binder_auc": 0.5,
+            "p_value": 0.6039112192764816
           },
           "Botulinum_Neurotoxin_A::SKEMPIv2": {
             "n": 53,
-            "spearman_rho": -0.0475,
-            "top_binder_auc": 0.4,
-            "p_value": 0.7357780854644748
+            "spearman_rho": -0.0584,
+            "top_binder_auc": 0.3917,
+            "p_value": 0.6779467893026501
           },
           "CCL2::SKEMPIv2": {
             "n": 13,
-            "spearman_rho": 0.2857,
-            "top_binder_auc": 0.6389,
-            "p_value": 0.3440002182586698
+            "spearman_rho": 0.2033,
+            "top_binder_auc": 0.5,
+            "p_value": 0.5053147342962485
           },
           "DKK1::Kothiwal": {
             "n": 20,
-            "spearman_rho": -0.1955,
-            "top_binder_auc": 0.36,
-            "p_value": 0.408819089520232
+            "spearman_rho": -0.2647,
+            "top_binder_auc": 0.2933,
+            "p_value": 0.25946936992853764
           },
           "EGFR::SKEMPIv2": {
             "n": 20,
-            "spearman_rho": -0.1076,
-            "top_binder_auc": 0.4267,
-            "p_value": 0.6517298655038587
+            "spearman_rho": -0.1542,
+            "top_binder_auc": 0.3867,
+            "p_value": 0.5162919234815807
           },
           "HCMV_gB::SKEMPIv2": {
             "n": 21,
-            "spearman_rho": 0.0253,
+            "spearman_rho": 0.0896,
             "top_binder_auc": 0.5441,
-            "p_value": 0.9132037887432539
+            "p_value": 0.699196091016958
           },
           "HER2_ECD::Porebski": {
             "n": 26,
-            "spearman_rho": 0.4058,
-            "top_binder_auc": 0.6842,
-            "p_value": 0.039692121491041295
+            "spearman_rho": 0.3484,
+            "top_binder_auc": 0.6165,
+            "p_value": 0.08113729122379161
           },
           "HIV1_Env::SKEMPIv2": {
             "n": 122,
-            "spearman_rho": 0.0085,
-            "top_binder_auc": 0.4733,
-            "p_value": 0.9261455094489779
+            "spearman_rho": 0.0724,
+            "top_binder_auc": 0.5213,
+            "p_value": 0.42803968719130364
           },
           "HIV1_Env::SabDab": {
             "n": 19,
-            "spearman_rho": -0.1202,
-            "top_binder_auc": 0.25,
-            "p_value": 0.6239433963719395
+            "spearman_rho": -0.1185,
+            "top_binder_auc": 0.2667,
+            "p_value": 0.6290527430603904
           },
           "HPr::SKEMPIv2": {
             "n": 45,
-            "spearman_rho": -0.1289,
-            "top_binder_auc": 0.6349,
-            "p_value": 0.3988874273528683
+            "spearman_rho": -0.0542,
+            "top_binder_auc": 0.6905,
+            "p_value": 0.7235704523670949
           },
           "IFNGR1::SKEMPIv2": {
             "n": 54,
-            "spearman_rho": 0.1315,
-            "top_binder_auc": 0.5804,
-            "p_value": 0.34316139113592725
+            "spearman_rho": 0.0858,
+            "top_binder_auc": 0.5536,
+            "p_value": 0.5374542309968887
           },
           "IL13::SKEMPIv2": {
             "n": 43,
-            "spearman_rho": 0.241,
-            "top_binder_auc": 0.7216,
-            "p_value": 0.11946083030142761
+            "spearman_rho": 0.2571,
+            "top_binder_auc": 0.7415,
+            "p_value": 0.09602027365841906
           },
           "IL23R::Kothiwal": {
             "n": 70,
-            "spearman_rho": -0.2736,
-            "top_binder_auc": 0.3854,
-            "p_value": 0.021911711441128502
+            "spearman_rho": -0.3467,
+            "top_binder_auc": 0.349,
+            "p_value": 0.003277297712969846
           },
           "IL36R::IgDesign": {
             "n": 40,
-            "spearman_rho": -0.2237,
-            "top_binder_auc": 0.3467,
-            "p_value": 0.16535631049861443
+            "spearman_rho": -0.1602,
+            "top_binder_auc": 0.3633,
+            "p_value": 0.3233162606530826
           },
           "Influenza_H1_HA::Peterson": {
             "n": 189,
-            "spearman_rho": 0.0998,
-            "top_binder_auc": 0.5011,
-            "p_value": 0.17175684835638788
+            "spearman_rho": 0.1054,
+            "top_binder_auc": 0.5119,
+            "p_value": 0.14906009430519856
           },
           "LOX1::Kothiwal": {
             "n": 53,
-            "spearman_rho": 0.2664,
-            "top_binder_auc": 0.619,
-            "p_value": 0.05382490167583899
+            "spearman_rho": 0.2016,
+            "top_binder_auc": 0.5996,
+            "p_value": 0.14777382760633193
           },
           "MERSCoV_Spike::AbCoV": {
             "n": 7,
@@ -20155,9 +20155,9 @@
           },
           "Matriptase::SKEMPIv2": {
             "n": 28,
-            "spearman_rho": -0.1021,
-            "top_binder_auc": 0.3733,
-            "p_value": 0.6051883054076592
+            "spearman_rho": -0.1213,
+            "top_binder_auc": 0.36,
+            "p_value": 0.5387952921031225
           },
           "OVA::OVA": {
             "n": 89,
@@ -20167,244 +20167,244 @@
           },
           "PDL1::Kothiwal": {
             "n": 29,
-            "spearman_rho": 0.069,
-            "top_binder_auc": 0.6548,
-            "p_value": 0.7222315973301038
+            "spearman_rho": 0.2655,
+            "top_binder_auc": 0.7917,
+            "p_value": 0.16389405068476923
           },
           "SARSCoV2_Spike::AbCoV": {
             "n": 34,
-            "spearman_rho": 0.1037,
-            "top_binder_auc": 0.4533,
-            "p_value": 0.5593046117249845
+            "spearman_rho": 0.09,
+            "top_binder_auc": 0.4489,
+            "p_value": 0.6127565629645503
           },
           "SARSCoV2_Spike::Shanker": {
             "n": 60,
-            "spearman_rho": 0.2739,
-            "top_binder_auc": 0.5659,
-            "p_value": 0.03419653209928657
+            "spearman_rho": 0.2808,
+            "top_binder_auc": 0.5674,
+            "p_value": 0.029761865788796537
           },
           "TNFRSF9::IgDesign": {
             "n": 35,
-            "spearman_rho": 0.4779,
-            "top_binder_auc": 0.5867,
-            "p_value": 0.003692761631113689
+            "spearman_rho": 0.3849,
+            "top_binder_auc": 0.5267,
+            "p_value": 0.022430845285037564
           },
           "TSLP::IgDesign": {
             "n": 127,
-            "spearman_rho": 0.2438,
-            "top_binder_auc": 0.6743,
-            "p_value": 0.005735980669758909
+            "spearman_rho": 0.2173,
+            "top_binder_auc": 0.6536,
+            "p_value": 0.014147353031874853
           },
           "Tissue_Factor::SKEMPIv2": {
             "n": 17,
-            "spearman_rho": -0.1582,
-            "top_binder_auc": 0.3,
-            "p_value": 0.5442670851970538
+            "spearman_rho": -0.0956,
+            "top_binder_auc": 0.3167,
+            "p_value": 0.7149900703340658
           }
         }
       },
       "regime1_bound_cocrystal_16_clusters": {
         "n_eligible_clusters": 20,
-        "auc_dir": 0.5984,
-        "auc_impact": 0.5458,
-        "auc_ordinal": 0.5709,
-        "auc_selective_hit": 0.5734,
+        "auc_dir": 0.5872,
+        "auc_impact": 0.5495,
+        "auc_ordinal": 0.5642,
+        "auc_selective_hit": 0.5661,
         "sign": {
           "n_clusters": 18,
           "coverage": "18/20",
-          "mean": 0.5984,
-          "sd": 0.1913,
-          "median": 0.5793,
+          "mean": 0.5872,
+          "sd": 0.1869,
+          "median": 0.5768,
           "iqr": [
-            0.4748,
-            0.7612
+            0.461,
+            0.7429
           ],
           "cluster_ci95": [
-            0.5157,
-            0.6808
+            0.5037,
+            0.6688
           ]
         },
         "impact": {
           "n_clusters": 17,
           "coverage": "17/20",
-          "mean": 0.5458,
-          "sd": 0.1067,
-          "median": 0.5612,
+          "mean": 0.5495,
+          "sd": 0.1015,
+          "median": 0.5558,
           "iqr": [
-            0.4821,
-            0.6569
+            0.4753,
+            0.6232
           ],
           "cluster_ci95": [
-            0.4972,
-            0.5956
+            0.5029,
+            0.5986
           ]
         },
         "ordinal": {
           "n_clusters": 18,
           "coverage": "18/20",
-          "mean": 0.5709,
-          "sd": 0.1429,
-          "median": 0.5491,
+          "mean": 0.5642,
+          "sd": 0.1425,
+          "median": 0.5479,
           "iqr": [
-            0.487,
-            0.6533
+            0.4746,
+            0.6528
           ],
           "cluster_ci95": [
-            0.5093,
-            0.6379
+            0.5027,
+            0.6315
           ]
         },
         "hit": {
           "n_clusters": 18,
           "coverage": "18/20",
-          "mean": 0.5734,
-          "sd": 0.1474,
-          "median": 0.5545,
+          "mean": 0.5661,
+          "sd": 0.1468,
+          "median": 0.5538,
           "iqr": [
-            0.4815,
-            0.66
+            0.472,
+            0.6599
           ],
           "cluster_ci95": [
-            0.5157,
-            0.6424
+            0.5096,
+            0.6354
           ]
         }
       },
       "regime2_natural_unbound_igfold_6_clusters": {
         "n_eligible_clusters": 4,
-        "auc_dir": 0.584,
-        "auc_impact": 0.6304,
-        "auc_ordinal": 0.5502,
-        "auc_selective_hit": 0.5532,
+        "auc_dir": 0.5495,
+        "auc_impact": 0.6421,
+        "auc_ordinal": 0.5762,
+        "auc_selective_hit": 0.572,
         "sign": {
           "n_clusters": 2,
           "coverage": "2/4",
-          "mean": 0.584,
-          "sd": 0.3231,
-          "median": 0.584,
+          "mean": 0.5495,
+          "sd": 0.1951,
+          "median": 0.5495,
           "iqr": [
-            0.4698,
-            0.6983
+            0.4806,
+            0.6185
           ],
           "cluster_ci95": [
-            0.3555,
-            0.8125
+            0.4116,
+            0.6875
           ]
         },
         "impact": {
           "n_clusters": 2,
           "coverage": "2/4",
-          "mean": 0.6304,
-          "sd": 0.1691,
-          "median": 0.6304,
+          "mean": 0.6421,
+          "sd": 0.1527,
+          "median": 0.6421,
           "iqr": [
-            0.5706,
-            0.6902
+            0.5881,
+            0.696
           ],
           "cluster_ci95": [
-            0.5108,
+            0.5341,
             0.75
           ]
         },
         "ordinal": {
           "n_clusters": 2,
           "coverage": "2/4",
-          "mean": 0.5502,
-          "sd": 0.1942,
-          "median": 0.5502,
+          "mean": 0.5762,
+          "sd": 0.1828,
+          "median": 0.5762,
           "iqr": [
-            0.4815,
-            0.6188
+            0.5115,
+            0.6408
           ],
           "cluster_ci95": [
-            0.4128,
-            0.6875
+            0.4469,
+            0.7054
           ]
         },
         "hit": {
           "n_clusters": 2,
           "coverage": "2/4",
-          "mean": 0.5532,
-          "sd": 0.212,
-          "median": 0.5532,
+          "mean": 0.572,
+          "sd": 0.1853,
+          "median": 0.572,
           "iqr": [
-            0.4782,
-            0.6281
+            0.5065,
+            0.6376
           ],
           "cluster_ci95": [
-            0.4033,
+            0.441,
             0.7031
           ]
         }
       },
       "controlled_ablation_same_16_clusters_unbound_igfold": {
         "n_eligible_clusters": 20,
-        "auc_dir": 0.5984,
-        "auc_impact": 0.5458,
-        "auc_ordinal": 0.5709,
-        "auc_selective_hit": 0.5734,
+        "auc_dir": 0.5872,
+        "auc_impact": 0.5495,
+        "auc_ordinal": 0.5642,
+        "auc_selective_hit": 0.5661,
         "sign": {
           "n_clusters": 18,
           "coverage": "18/20",
-          "mean": 0.5984,
-          "sd": 0.1913,
-          "median": 0.5793,
+          "mean": 0.5872,
+          "sd": 0.1869,
+          "median": 0.5768,
           "iqr": [
-            0.4748,
-            0.7612
+            0.461,
+            0.7429
           ],
           "cluster_ci95": [
-            0.5157,
-            0.6808
+            0.5037,
+            0.6688
           ]
         },
         "impact": {
           "n_clusters": 17,
           "coverage": "17/20",
-          "mean": 0.5458,
-          "sd": 0.1067,
-          "median": 0.5612,
+          "mean": 0.5495,
+          "sd": 0.1015,
+          "median": 0.5558,
           "iqr": [
-            0.4821,
-            0.6569
+            0.4753,
+            0.6232
           ],
           "cluster_ci95": [
-            0.4972,
-            0.5956
+            0.5029,
+            0.5986
           ]
         },
         "ordinal": {
           "n_clusters": 18,
           "coverage": "18/20",
-          "mean": 0.5709,
-          "sd": 0.1429,
-          "median": 0.5491,
+          "mean": 0.5642,
+          "sd": 0.1425,
+          "median": 0.5479,
           "iqr": [
-            0.487,
-            0.6533
+            0.4746,
+            0.6528
           ],
           "cluster_ci95": [
-            0.5093,
-            0.6379
+            0.5027,
+            0.6315
           ]
         },
         "hit": {
           "n_clusters": 18,
           "coverage": "18/20",
-          "mean": 0.5734,
-          "sd": 0.1474,
-          "median": 0.5545,
+          "mean": 0.5661,
+          "sd": 0.1468,
+          "median": 0.5538,
           "iqr": [
-            0.4815,
-            0.66
+            0.472,
+            0.6599
           ],
           "cluster_ci95": [
-            0.5157,
-            0.6424
+            0.5096,
+            0.6354
           ]
         }
       }
     }
   },
-  "n_models": 22
+  "n_models": 21
 }

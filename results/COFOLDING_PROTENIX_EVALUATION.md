@@ -17,7 +17,7 @@
 | **iptm_confidence_gated** | `0.547` / `0.577` / **`0.536`** | **`0.547`** |
 | **best_dockq_oracle_pose** | `0.617` / `0.572` / **`0.577`** | **`0.571`** |
 
-## 2. All 8 3D Models on `18`-Cluster Controlled Co-Crystal Ablation (`47` WT Scaffolds)
+## 2. All 7 3D Models on `18`-Cluster Controlled Co-Crystal Ablation (`47` WT Scaffolds)
 
 | 3D Baseline Model | Top-1 `ipTM` Pose (Sign / Imp / **Ord**) | 10-Pose `ipTM`-Softmax Ensemble (Sign / Imp / **Ord**) | Best-of-10 `DockQ` Oracle (Sign / Imp / **Ord**) |
 | :--- | :---: | :---: | :---: |
@@ -27,4 +27,4 @@
 | **ESM-IF1 (3D ZS)** | `0.564` / `0.568` / **`0.547`** | `0.569` / `0.564` / **`0.550`** | `0.591` / `0.571` / **`0.564`** |
 | **AntiFold (3D Ab-Ag ZS)** | `0.566` / `0.591` / **`0.542`** | `0.566` / `0.590` / **`0.542`** | `0.561` / `0.569` / **`0.538`** |
 | **ANTIPASTI (3D CNN)** | `0.595` / `0.619` / **`0.575`** | `0.616` / `0.620` / **`0.590`** | `0.638` / `0.617` / **`0.601`** |
-| **GearBind (3D GNN)** | `0.639` / `0.595` / **`0.592`** | `0.651` / `0.599` / **`0.602`** | `0.650` / `0.615` / **`0.605`** |
+| **GearBind (3D GNN)** | `0.624` / `0.583` / **`0.586`** | `0.637` / `0.588` / **`0.596`** | `0.651` / `0.596` / **`0.598`** |

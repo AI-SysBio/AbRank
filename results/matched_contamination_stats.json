@@ -1188,75 +1188,75 @@
         }
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "family": "3-State 1D PLM",
-        "auc_dir": 0.5371,
-        "auc_impact": 0.5636,
-        "auc_ordinal": 0.5187,
+        "family": "1D Logit Cross-Attention",
+        "auc_dir": 0.5005,
+        "auc_impact": 0.5501,
+        "auc_ordinal": 0.505,
         "n_antigens": 21,
         "cluster_bootstrap": {
           "n_eligible_clusters": 21,
-          "auc_dir": 0.5371,
-          "auc_impact": 0.5636,
-          "auc_ordinal": 0.5187,
-          "auc_selective_hit": 0.5221,
+          "auc_dir": 0.5005,
+          "auc_impact": 0.5501,
+          "auc_ordinal": 0.505,
+          "auc_selective_hit": 0.5035,
           "sign": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.5371,
-            "sd": 0.2658,
-            "median": 0.5206,
+            "mean": 0.5005,
+            "sd": 0.278,
+            "median": 0.5072,
             "iqr": [
-              0.3688,
-              0.6833
+              0.3457,
+              0.6938
             ],
             "cluster_ci95": [
-              0.4197,
-              0.6576
+              0.3832,
+              0.622
             ]
           },
           "impact": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.5636,
-            "sd": 0.1473,
-            "median": 0.5461,
+            "mean": 0.5501,
+            "sd": 0.1174,
+            "median": 0.5648,
             "iqr": [
-              0.4733,
-              0.6109
+              0.5,
+              0.6023
             ],
             "cluster_ci95": [
-              0.505,
-              0.6331
+              0.4978,
+              0.6023
             ]
           },
           "ordinal": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.5187,
-            "sd": 0.1897,
-            "median": 0.5259,
+            "mean": 0.505,
+            "sd": 0.1793,
+            "median": 0.5123,
             "iqr": [
-              0.4244,
-              0.6166
+              0.3691,
+              0.606
             ],
             "cluster_ci95": [
-              0.4349,
-              0.6029
+              0.4297,
+              0.5827
             ]
           },
           "hit": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.5221,
-            "sd": 0.1989,
-            "median": 0.5247,
+            "mean": 0.5035,
+            "sd": 0.1914,
+            "median": 0.5185,
             "iqr": [
-              0.4161,
-              0.6302
+              0.3664,
+              0.6041
             ],
             "cluster_ci95": [
-              0.4339,
-              0.6068
+              0.4191,
+              0.5917
             ]
           }
         }
@@ -2448,75 +2448,75 @@
         }
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "family": "3-State 1D PLM",
-        "auc_dir": 0.4834,
-        "auc_impact": 0.5505,
-        "auc_ordinal": 0.4981,
+        "family": "1D Logit Cross-Attention",
+        "auc_dir": 0.4797,
+        "auc_impact": 0.5345,
+        "auc_ordinal": 0.487,
         "n_antigens": 21,
         "cluster_bootstrap": {
           "n_eligible_clusters": 21,
-          "auc_dir": 0.4834,
-          "auc_impact": 0.5505,
-          "auc_ordinal": 0.4981,
-          "auc_selective_hit": 0.4966,
+          "auc_dir": 0.4797,
+          "auc_impact": 0.5345,
+          "auc_ordinal": 0.487,
+          "auc_selective_hit": 0.4861,
           "sign": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.4834,
-            "sd": 0.2694,
-            "median": 0.5062,
+            "mean": 0.4797,
+            "sd": 0.257,
+            "median": 0.4375,
             "iqr": [
-              0.3284,
-              0.6239
+              0.3271,
+              0.6449
             ],
             "cluster_ci95": [
-              0.3623,
-              0.5968
+              0.3689,
+              0.5928
             ]
           },
           "impact": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.5505,
-            "sd": 0.1494,
-            "median": 0.5461,
+            "mean": 0.5345,
+            "sd": 0.119,
+            "median": 0.5417,
             "iqr": [
-              0.4853,
-              0.5921
+              0.4607,
+              0.6
             ],
             "cluster_ci95": [
-              0.4882,
-              0.619
+              0.4829,
+              0.5885
             ]
           },
           "ordinal": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.4981,
-            "sd": 0.1914,
-            "median": 0.513,
+            "mean": 0.487,
+            "sd": 0.1758,
+            "median": 0.4625,
             "iqr": [
-              0.4133,
-              0.5667
+              0.3942,
+              0.5702
             ],
             "cluster_ci95": [
-              0.4159,
-              0.5852
+              0.4158,
+              0.5676
             ]
           },
           "hit": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.4966,
-            "sd": 0.2,
-            "median": 0.5124,
+            "mean": 0.4861,
+            "sd": 0.184,
+            "median": 0.4583,
             "iqr": [
-              0.4062,
-              0.5776
+              0.3758,
+              0.5749
             ],
             "cluster_ci95": [
-              0.4148,
-              0.5794
+              0.4076,
+              0.5709
             ]
           }
         }
@@ -3708,75 +3708,75 @@
         }
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "family": "3-State 1D PLM",
-        "auc_dir": 0.6462,
-        "auc_impact": 0.5432,
-        "auc_ordinal": 0.5972,
+        "family": "1D Logit Cross-Attention",
+        "auc_dir": 0.7486,
+        "auc_impact": 0.5562,
+        "auc_ordinal": 0.6508,
         "n_antigens": 21,
         "cluster_bootstrap": {
           "n_eligible_clusters": 21,
-          "auc_dir": 0.6462,
-          "auc_impact": 0.5432,
-          "auc_ordinal": 0.5972,
-          "auc_selective_hit": 0.6049,
+          "auc_dir": 0.7486,
+          "auc_impact": 0.5562,
+          "auc_ordinal": 0.6508,
+          "auc_selective_hit": 0.6633,
           "sign": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.6462,
-            "sd": 0.3042,
-            "median": 0.7163,
+            "mean": 0.7486,
+            "sd": 0.2049,
+            "median": 0.7274,
             "iqr": [
-              0.5524,
-              0.8816
+              0.6702,
+              0.9477
             ],
             "cluster_ci95": [
-              0.5082,
-              0.7727
+              0.6537,
+              0.8369
             ]
           },
           "impact": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.5432,
-            "sd": 0.1618,
-            "median": 0.5367,
+            "mean": 0.5562,
+            "sd": 0.2123,
+            "median": 0.5948,
             "iqr": [
-              0.4083,
-              0.6745
+              0.4313,
+              0.7589
             ],
             "cluster_ci95": [
-              0.4727,
-              0.6176
+              0.4584,
+              0.6425
             ]
           },
           "ordinal": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.5972,
-            "sd": 0.1977,
-            "median": 0.6164,
+            "mean": 0.6508,
+            "sd": 0.1466,
+            "median": 0.6457,
             "iqr": [
-              0.4945,
-              0.72
+              0.586,
+              0.7584
             ],
             "cluster_ci95": [
-              0.5104,
-              0.6821
+              0.5874,
+              0.7147
             ]
           },
           "hit": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.6049,
-            "sd": 0.2089,
-            "median": 0.6275,
+            "mean": 0.6633,
+            "sd": 0.1568,
+            "median": 0.6621,
             "iqr": [
-              0.5024,
-              0.7379
+              0.5894,
+              0.7841
             ],
             "cluster_ci95": [
-              0.5142,
-              0.6919
+              0.5981,
+              0.7306
             ]
           }
         }
@@ -4968,75 +4968,75 @@
         }
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "family": "3-State 1D PLM",
-        "auc_dir": 0.9421,
-        "auc_impact": 0.7104,
-        "auc_ordinal": 0.833,
+        "family": "1D Logit Cross-Attention",
+        "auc_dir": 0.9669,
+        "auc_impact": 0.7332,
+        "auc_ordinal": 0.8773,
         "n_antigens": 21,
         "cluster_bootstrap": {
           "n_eligible_clusters": 21,
-          "auc_dir": 0.9421,
-          "auc_impact": 0.7104,
-          "auc_ordinal": 0.833,
-          "auc_selective_hit": 0.8493,
+          "auc_dir": 0.9669,
+          "auc_impact": 0.7332,
+          "auc_ordinal": 0.8773,
+          "auc_selective_hit": 0.8908,
           "sign": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.9421,
-            "sd": 0.0743,
-            "median": 0.9713,
+            "mean": 0.9669,
+            "sd": 0.0559,
+            "median": 1.0,
             "iqr": [
-              0.9092,
+              0.9425,
               1.0
             ],
             "cluster_ci95": [
-              0.9062,
-              0.9727
+              0.9391,
+              0.9892
             ]
           },
           "impact": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.7104,
-            "sd": 0.1324,
-            "median": 0.75,
+            "mean": 0.7332,
+            "sd": 0.1487,
+            "median": 0.7917,
             "iqr": [
-              0.6127,
-              0.8063
+              0.6782,
+              0.8277
             ],
             "cluster_ci95": [
-              0.6519,
-              0.7653
+              0.6639,
+              0.7951
             ]
           },
           "ordinal": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.833,
-            "sd": 0.0903,
-            "median": 0.852,
+            "mean": 0.8773,
+            "sd": 0.088,
+            "median": 0.8815,
             "iqr": [
-              0.7707,
-              0.8871
+              0.8108,
+              0.9629
             ],
             "cluster_ci95": [
-              0.7949,
-              0.8741
+              0.8391,
+              0.9154
             ]
           },
           "hit": {
             "n_clusters": 19,
             "coverage": "19/21",
-            "mean": 0.8493,
-            "sd": 0.0865,
-            "median": 0.8672,
+            "mean": 0.8908,
+            "sd": 0.082,
+            "median": 0.8947,
             "iqr": [
-              0.8026,
-              0.9058
+              0.8317,
+              0.9701
             ],
             "cluster_ci95": [
-              0.8098,
-              0.8873
+              0.853,
+              0.9246
             ]
           }
         }
@@ -5408,15 +5408,15 @@
         ]
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "hi_mean": 0.8166,
-        "lo_mean": 0.543,
-        "inflation": 0.2736,
+        "hi_mean": 0.8521,
+        "lo_mean": 0.548,
+        "inflation": 0.3041,
         "inflation_ci95": [
-          0.2042,
-          0.3377
+          0.2396,
+          0.3591
         ],
         "inflation_boot_p": 0.0002,
-        "inflation_wilcoxon_p": 1e-05,
+        "inflation_wilcoxon_p": 0.0,
         "rank_leaky": 4,
         "rank_clean": 14,
         "rank_gain_under_clean": -10
@@ -5589,9 +5589,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 0.0,
-        "rank_leaky": 4,
+        "rank_leaky": 6,
         "rank_clean": 3,
-        "rank_gain_under_clean": 1,
+        "rank_gain_under_clean": 3,
         "rank_clean_ci95": [
           1,
           13
@@ -5699,9 +5699,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 0.00033,
-        "rank_leaky": 6,
+        "rank_leaky": 7,
         "rank_clean": 4,
-        "rank_gain_under_clean": 2,
+        "rank_gain_under_clean": 3,
         "rank_clean_ci95": [
           1,
           12
@@ -5721,9 +5721,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 5e-05,
-        "rank_leaky": 7,
+        "rank_leaky": 8,
         "rank_clean": 10,
-        "rank_gain_under_clean": -3,
+        "rank_gain_under_clean": -2,
         "rank_clean_ci95": [
           2,
           13
@@ -5743,9 +5743,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 0.0005,
-        "rank_leaky": 8,
+        "rank_leaky": 9,
         "rank_clean": 11,
-        "rank_gain_under_clean": -3,
+        "rank_gain_under_clean": -2,
         "rank_clean_ci95": [
           2,
           13
@@ -5853,9 +5853,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 0.0002,
-        "rank_leaky": 3,
+        "rank_leaky": 4,
         "rank_clean": 7,
-        "rank_gain_under_clean": -4,
+        "rank_gain_under_clean": -3,
         "rank_clean_ci95": [
           1,
           13
@@ -5888,18 +5888,18 @@
         ]
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "hi_mean": 0.833,
-        "lo_mean": 0.5187,
-        "inflation": 0.3144,
+        "hi_mean": 0.8773,
+        "lo_mean": 0.505,
+        "inflation": 0.3723,
         "inflation_ci95": [
-          0.2451,
-          0.3804
+          0.3016,
+          0.4455
         ],
         "inflation_boot_p": 0.0002,
-        "inflation_wilcoxon_p": 0.0002,
-        "rank_leaky": 5,
+        "inflation_wilcoxon_p": 0.0,
+        "rank_leaky": 3,
         "rank_clean": 15,
-        "rank_gain_under_clean": -10
+        "rank_gain_under_clean": -12
       }
     },
     "head_to_head_did": [
@@ -6048,8 +6048,8 @@
         "inflation_boot_p": 0.61,
         "inflation_wilcoxon_p": 0.19563,
         "rank_leaky": 13,
-        "rank_clean": 6,
-        "rank_gain_under_clean": 7,
+        "rank_clean": 8,
+        "rank_gain_under_clean": 5,
         "rank_clean_ci95": [
           1,
           11
@@ -6069,9 +6069,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 0.0002,
-        "rank_leaky": 4,
-        "rank_clean": 12,
-        "rank_gain_under_clean": -8,
+        "rank_leaky": 6,
+        "rank_clean": 13,
+        "rank_gain_under_clean": -7,
         "rank_clean_ci95": [
           4,
           14
@@ -6179,8 +6179,8 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 2e-05,
-        "rank_leaky": 6,
-        "rank_clean": 4,
+        "rank_leaky": 7,
+        "rank_clean": 5,
         "rank_gain_under_clean": 2,
         "rank_clean_ci95": [
           1,
@@ -6201,9 +6201,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 7e-05,
-        "rank_leaky": 7,
+        "rank_leaky": 8,
         "rank_clean": 3,
-        "rank_gain_under_clean": 4,
+        "rank_gain_under_clean": 5,
         "rank_clean_ci95": [
           1,
           10
@@ -6223,8 +6223,8 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 0.0,
-        "rank_leaky": 8,
-        "rank_clean": 5,
+        "rank_leaky": 9,
+        "rank_clean": 6,
         "rank_gain_under_clean": 3,
         "rank_clean_ci95": [
           2,
@@ -6246,8 +6246,8 @@
         "inflation_boot_p": 0.0044,
         "inflation_wilcoxon_p": 0.00533,
         "rank_leaky": 11,
-        "rank_clean": 11,
-        "rank_gain_under_clean": 0,
+        "rank_clean": 12,
+        "rank_gain_under_clean": -1,
         "rank_clean_ci95": [
           3,
           14
@@ -6268,8 +6268,8 @@
         "inflation_boot_p": 0.0052,
         "inflation_wilcoxon_p": 0.00618,
         "rank_leaky": 10,
-        "rank_clean": 8,
-        "rank_gain_under_clean": 2,
+        "rank_clean": 10,
+        "rank_gain_under_clean": 0,
         "rank_clean_ci95": [
           2,
           12
@@ -6312,8 +6312,8 @@
         "inflation_boot_p": 0.0012,
         "inflation_wilcoxon_p": 0.00823,
         "rank_leaky": 12,
-        "rank_clean": 10,
-        "rank_gain_under_clean": 2,
+        "rank_clean": 11,
+        "rank_gain_under_clean": 1,
         "rank_clean_ci95": [
           2,
           13
@@ -6333,9 +6333,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 2e-05,
-        "rank_leaky": 3,
+        "rank_leaky": 4,
         "rank_clean": 2,
-        "rank_gain_under_clean": 1,
+        "rank_gain_under_clean": 2,
         "rank_clean_ci95": [
           1,
           11
@@ -6356,8 +6356,8 @@
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 0.0,
         "rank_leaky": 2,
-        "rank_clean": 7,
-        "rank_gain_under_clean": -5,
+        "rank_clean": 9,
+        "rank_gain_under_clean": -7,
         "rank_clean_ci95": [
           1,
           13
@@ -6368,18 +6368,18 @@
         ]
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "hi_mean": 0.833,
-        "lo_mean": 0.5972,
-        "inflation": 0.2358,
+        "hi_mean": 0.8773,
+        "lo_mean": 0.6508,
+        "inflation": 0.2265,
         "inflation_ci95": [
-          0.1666,
-          0.3064
+          0.1627,
+          0.2983
         ],
         "inflation_boot_p": 0.0002,
-        "inflation_wilcoxon_p": 0.0,
-        "rank_leaky": 5,
-        "rank_clean": 13,
-        "rank_gain_under_clean": -8
+        "inflation_wilcoxon_p": 0.0002,
+        "rank_leaky": 3,
+        "rank_clean": 7,
+        "rank_gain_under_clean": -4
       }
     },
     "head_to_head_did": [
@@ -6527,9 +6527,9 @@
         ],
         "inflation_boot_p": 0.1152,
         "inflation_wilcoxon_p": 0.10416,
-        "rank_leaky": 6,
+        "rank_leaky": 8,
         "rank_clean": 5,
-        "rank_gain_under_clean": 1,
+        "rank_gain_under_clean": 3,
         "rank_clean_ci95": [
           1,
           13
@@ -6549,9 +6549,9 @@
         ],
         "inflation_boot_p": 0.6308,
         "inflation_wilcoxon_p": 0.68741,
-        "rank_leaky": 12,
+        "rank_leaky": 13,
         "rank_clean": 3,
-        "rank_gain_under_clean": 9,
+        "rank_gain_under_clean": 10,
         "rank_clean_ci95": [
           1,
           13
@@ -6659,9 +6659,9 @@
         ],
         "inflation_boot_p": 0.1572,
         "inflation_wilcoxon_p": 0.07414,
-        "rank_leaky": 4,
+        "rank_leaky": 5,
         "rank_clean": 4,
-        "rank_gain_under_clean": 0,
+        "rank_gain_under_clean": 1,
         "rank_clean_ci95": [
           1,
           12
@@ -6703,9 +6703,9 @@
         ],
         "inflation_boot_p": 0.056,
         "inflation_wilcoxon_p": 0.07283,
-        "rank_leaky": 5,
+        "rank_leaky": 6,
         "rank_clean": 11,
-        "rank_gain_under_clean": -6,
+        "rank_gain_under_clean": -5,
         "rank_clean_ci95": [
           2,
           13
@@ -6725,9 +6725,9 @@
         ],
         "inflation_boot_p": 0.0002,
         "inflation_wilcoxon_p": 0.00334,
-        "rank_leaky": 11,
+        "rank_leaky": 12,
         "rank_clean": 17,
-        "rank_gain_under_clean": -6,
+        "rank_gain_under_clean": -5,
         "rank_clean_ci95": [
           11,
           15
@@ -6747,9 +6747,9 @@
         ],
         "inflation_boot_p": 0.0604,
         "inflation_wilcoxon_p": 0.02299,
-        "rank_leaky": 8,
+        "rank_leaky": 10,
         "rank_clean": 12,
-        "rank_gain_under_clean": -4,
+        "rank_gain_under_clean": -2,
         "rank_clean_ci95": [
           3,
           14
@@ -6791,9 +6791,9 @@
         ],
         "inflation_boot_p": 0.268,
         "inflation_wilcoxon_p": 0.48997,
-        "rank_leaky": 10,
+        "rank_leaky": 11,
         "rank_clean": 8,
-        "rank_gain_under_clean": 2,
+        "rank_gain_under_clean": 3,
         "rank_clean_ci95": [
           1,
           13
@@ -6835,9 +6835,9 @@
         ],
         "inflation_boot_p": 0.0032,
         "inflation_wilcoxon_p": 0.01808,
-        "rank_leaky": 7,
+        "rank_leaky": 9,
         "rank_clean": 14,
-        "rank_gain_under_clean": -7,
+        "rank_gain_under_clean": -5,
         "rank_clean_ci95": [
           7,
           14
@@ -6848,18 +6848,18 @@
         ]
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "hi_mean": 0.5972,
-        "lo_mean": 0.5187,
-        "inflation": 0.0786,
+        "hi_mean": 0.6508,
+        "lo_mean": 0.505,
+        "inflation": 0.1458,
         "inflation_ci95": [
-          -0.0036,
-          0.1649
+          0.0686,
+          0.2255
         ],
-        "inflation_boot_p": 0.0664,
-        "inflation_wilcoxon_p": 0.10416,
-        "rank_leaky": 13,
+        "inflation_boot_p": 0.0002,
+        "inflation_wilcoxon_p": 0.0024,
+        "rank_leaky": 7,
         "rank_clean": 15,
-        "rank_gain_under_clean": -2
+        "rank_gain_under_clean": -8
       }
     },
     "head_to_head_did": [

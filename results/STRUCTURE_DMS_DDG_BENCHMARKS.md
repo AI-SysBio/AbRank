@@ -20,12 +20,12 @@ Each cell reports **Per-Antigen Macro-Averaged `Sign AUC` / `Impact AUC` / `3-Cl
 | **Interface DMS (AbAgym)** | **`0.519`** / `0.527` | **`0.527`** / `0.531` | **`0.524`** / `0.524` |
 | **VHH Nanobody KD** | **`0.444`** / `0.434` | **`0.537`** / `0.543` | **`0.411`** / `0.501` |
 
-## 3. LogiCA (1D Logit Cross-Attn) & Results
+## 3. LogiCA (1D Logit Cross-Attn) Results
 
 | Track | Direct LogiCA (0% Target) |
 | :--- | :---: |
-| **ELISA (AbDesign)** | `0.582` / `0.625` / **`0.549`** |
-| **ΔΔG (SKEMPI 2.0)** | `0.558` / `0.553` / **`0.541`** |
-| **ΔΔG (AbDesign)** | `0.603` / `0.513` / **`0.565`** |
-| **Interface DMS (AbAgym)** | `0.524` / `0.507` / **`0.514`** |
-| **VHH Nanobody KD** | `0.338` / `0.419` / **`0.444`** |
+| **ELISA (AbDesign)** | `0.597` / `0.593` / **`0.563`** |
+| **ΔΔG (SKEMPI 2.0)** | `0.571` / `0.545` / **`0.547`** |
+| **ΔΔG (AbDesign)** | `0.620` / `0.526` / **`0.578`** |
+| **Interface DMS (AbAgym)** | `0.537` / `0.499` / **`0.520`** |
+| **VHH Nanobody KD** | `0.321` / `0.354` / **`0.432`** |

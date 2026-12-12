@@ -22,9 +22,9 @@ Each cell reports **Per-Antigen Macro-Averaged `Sign AUC` / `Impact AUC` / `3-Cl
 | **ANTIPASTI (Normal-Mode 3D CNN)** | 3-State 3D / PPI | `0.755`/`0.707`/**`0.679`** | `0.675`/`0.651`/**`0.616`** | `0.571`/`0.657`/**`0.538`** | `0.677`/`0.655`/**`0.610`** | `0.652`/`0.617`/**`0.606`** | **`+0.073`** |
 | **GearBind (3D Geometric GNN)** | 3-State 3D / PPI | `0.956`/`0.782`/**`0.874`** | `0.706`/`0.607`/**`0.662`** | `0.615`/`0.606`/**`0.574`** | `0.582`/`0.608`/**`0.552`** | `0.643`/`0.589`/**`0.598`** | **`+0.276`** |
 | **WALLE-Affinity (3-State 3D Graph)** | 3-State 3D / PPI | `0.967`/`0.851`/**`0.899`** | `0.718`/`0.565`/**`0.646`** | `0.635`/`0.539`/**`0.580`** | `0.571`/`0.604`/**`0.546`** | `0.577`/`0.543`/**`0.556`** | **`+0.343`** |
-| **LogiCA (1D Logit Cross-Attn)** | 3-State 1D PLM | `0.912`/`0.754`/**`0.817`** | `0.646`/`0.543`/**`0.597`** | `0.578`/`0.540`/**`0.548`** | `0.546`/`0.556`/**`0.537`** | `0.580`/`0.556`/**`0.557`** | **`+0.260`** |
+| **LogiCA (1D Logit Cross-Attn)** | 3-State 1D PLM | `0.942`/`0.785`/**`0.852`** | `0.749`/`0.556`/**`0.651`** | `0.564`/`0.533`/**`0.543`** | `0.553`/`0.557`/**`0.546`** | `0.564`/`0.561`/**`0.548`** | **`+0.304`** |
 
-**Supervised Leaderboard Rank Correlation vs. Rung 1 (`Spearman ρ`)**: `{'rung1_random_pair': 1.0, 'rung2_complex_disjoint': 0.3736, 'rung3_lineage_holdout': 0.8187, 'rung4_antigen_only': -0.1044, 'rung5_joint_ag_ab': -0.0604}`
+**Supervised Leaderboard Rank Correlation vs. Rung 1 (`Spearman ρ`)**: `{'rung1_random_pair': 1.0, 'rung2_complex_disjoint': 0.6099, 'rung3_lineage_holdout': 0.7802, 'rung4_antigen_only': -0.022, 'rung5_joint_ag_ab': -0.0604}`
 
 ## Cross-Reactive Clonal Lineage Leakage (`CR9114`/`CR6261` across `<50%` Influenza H1 & H3 HA Clusters: Rung 4 vs. Rung 5)
 

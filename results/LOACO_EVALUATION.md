@@ -1,6 +1,6 @@
 # AbRank v2 — Leave-One-Antigen-Cluster-Out (`LOACO`) & Controlled Structure Ablation
 
-Evaluates **22 models across all 6 families** over **`22` independent `<50%`-identity local antigen clusters (`12,267` `L1–L3` pairs; `5,426` impactful `±1`)**, **`19` candidate clusters (`3,211` pairs)**, and **`25` unfiltered variant panels (`1,237` variants)** with **2,000-replicate Cluster-Resampled Bootstrap 95% CIs**:
+Evaluates **21 models across all 6 families** over **`22` independent `<50%`-identity local antigen clusters (`12,267` `L1–L3` pairs; `5,426` impactful `±1`)**, **`19` candidate clusters (`3,211` pairs)**, and **`25` unfiltered variant panels (`1,237` variants)** with **2,000-replicate Cluster-Resampled Bootstrap 95% CIs**:
 
 ## 1. Main `LOACO` Results (`Cluster-Macro Mean` [Cluster-Bootstrap 95% CI])
 
@@ -21,7 +21,7 @@ Evaluates **22 models across all 6 families** over **`22` independent `<50%`-ide
 | **ESMC-300M (Multi-Scale Binary)** | Impact-Blind | `0.494` | `0.501` | **`0.497`** ± `0.118` [`0.45`, `0.55`] | `0.432` | `-0.043` / `0.481` |
 | **ESMC-300M (3-State Hurdle)** | 3-State 1D PLM | `0.495` | `0.479` | **`0.498`** ± `0.117` [`0.45`, `0.55`] | `0.453` | `-0.101` / `0.457` |
 | **ESMC+AbLang2+LLR (Bilinear)** | 3-State 1D PLM | `0.427` | `0.475` | **`0.460`** ± `0.172` [`0.39`, `0.53`] | `0.446` | `-0.046` / `0.479` |
-| **LogiCA (1D Logit Cross-Attn)** | 3-State 1D PLM | `0.597` | `0.555` | **`0.569`** ± `0.142` [`0.51`, `0.63`] | `0.449` | `+0.055` / `0.509` |
+| **LogiCA (1D Logit Cross-Attn)** | 3-State 1D PLM | `0.583` | `0.559` | **`0.565`** ± `0.141` [`0.51`, `0.63`] | `0.454` | `+0.054` / `0.500` |
 | **SaProt-650M (3-State Hurdle)** | 3-State 3D / PPI | `0.471` | `0.482` | **`0.487`** ± `0.146` [`0.43`, `0.55`] | `0.514` | `-0.064` / `0.488` |
 | **MINT-650M (3-State Hurdle)** | 3-State 3D / PPI | `0.508` | `0.485` | **`0.502`** ± `0.137` [`0.44`, `0.56`] | `0.509` | `+0.037` / `0.512` |
 | **ANTIPASTI (Normal-Mode 3D CNN)** | 3-State 3D / PPI | `0.551` | `0.636` | **`0.528`** ± `0.163` [`0.46`, `0.60`] | `0.510` | `+0.107` / `0.513` |
@@ -51,4 +51,4 @@ Evaluates **22 models across all 6 families** over **`22` independent `<50%`-ide
 | **ANTIPASTI (Normal-Mode 3D CNN)** | `0.574` / `0.636` / **`0.544`** | `0.449` / `0.539` / **`0.468`** | `+0.076` | `0.391` |
 | **GearBind (3D Geometric GNN)** | `0.596` / `0.614` / **`0.562`** | `0.572` / `0.511` / **`0.546`** | `+0.016` | `0.433` |
 | **WALLE-Affinity (3-State 3D Graph)** | `0.499` / `0.506` / **`0.492`** | `0.521` / `0.500` / **`0.514`** | `-0.021` | `0.511` |
-| **LogiCA (1D Logit Cross-Attn)** | `0.598` / `0.546` / **`0.571`** | `0.598` / `0.546` / **`0.571`** | `+0.000` | `0.550` |
+| **LogiCA (1D Logit Cross-Attn)** | `0.587` / `0.549` / **`0.564`** | `0.587` / `0.549` / **`0.564`** | `+0.000` | `0.576` |

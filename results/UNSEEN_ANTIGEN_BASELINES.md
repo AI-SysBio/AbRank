@@ -1,15 +1,15 @@
-# AbRank v2 — Unseen-Antigen (`unseen_ag`) 3-State & Full-Panel Baseline Results (29 Models)
+# AbRank v2 — Unseen-Antigen (`unseen_ag`) 3-State & Full-Panel Baseline Results (30 Models)
 
 ## Executive Summary
 
-AbRank v2 evaluates **29 sequence, multi-chain, 3D inverse-folding, biophysical energy, normal-mode, and 3D geometric GNN baselines** on unseen homologous antigen clusters (`<50%` sequence identity + zero subdomain overlap) and unseen antibody lineages (`<80%` paired Fv / VHH identity). **All within-antigen pairwise AUCs (`Sign`, `Impact`, `Ordinal`, `Hit`) and continuous panel metrics (`Spearman ρ`, `Top-Binder AUC`) are Per-Antigen Macro-Averaged** (each held-out antigen or `(antigen, modality)` stratum with `≥5` pairs is scored independently and averaged with equal weight across antigens so mega-panels cannot dominate; exact Pooled Micro-AUCs are also preserved in JSON and Section 5 below):
+AbRank v2 evaluates **30 sequence, multi-chain, 3D inverse-folding, biophysical energy, normal-mode, 3D geometric GNN, and logit cross-attention baselines** on unseen homologous antigen clusters (`<50%` sequence identity + zero subdomain overlap) and unseen antibody lineages (`<80%` paired Fv / VHH identity). **All within-antigen pairwise AUCs (`Sign`, `Impact`, `Ordinal`, `Hit`) and continuous panel metrics (`Spearman ρ`, `Top-Binder AUC`) are Per-Antigen Macro-Averaged** (each held-out antigen or `(antigen, modality)` stratum with `≥5` pairs is scored independently and averaged with equal weight across antigens so mega-panels cannot dominate; exact Pooled Micro-AUCs are also preserved in JSON and Section 5 below):
 
 - **Best Per-Antigen Macro 3-Class Ordinal Local Mutation Ranker (`Depleted -1 < Neutral 0 < Improved +1`, `5` held-out antigens with `≥5` pairs, `n = 556` total pairs)**: **`SaProt-650M (3-State Hurdle)`** leads overall (**`0.754` Macro Ordinal AUC**, **`0.835` Sign AUC**, **`0.648` Impact AUC**; Pooled Micro Ordinal: `0.641`), followed by **`GearBind (3D Geometric GNN)`** (**`0.723` Macro Ordinal**, `0.693` Sign, `0.634` Impact).
 - **Best Per-Antigen Mutation Impact / Hot-Spot Detector (`|label| = 1` vs `label = 0`)**: **`ANTIPASTI (Normal-Mode 3D CNN)`** reaches **`0.783` Macro Impact AUC** (`95% CI: [0.673, 0.845]`), ahead of **`PRODIGY+SASA (3D Energy ZS)`** (`0.670`).
 - **Best Per-Antigen Directional Sign Rankers (`+1` vs `-1` on $\ge 10\times$ mutations)**: **`SaProt-650M (3-State Hurdle)`** (`0.835`) and **`ESMC-300M (Multi-Scale Binary)`** (`0.798`).
 - **Unfiltered Continuous Variant Panels (`test_pointwise.tsv`, all `320` panel variants across `6` held-out panels)**: **`ESMC-300M (Multi-Scale Binary)`** (`0.611` mean Top-Binder AUC) and **`ESMC-300M (3-State Hurdle)`** (`0.601`), with **`Biophys+AAC (Linear)`** (`+0.189`) leading continuous Spearman $\rho$.
-- **Same-Antigen `Candidate` Ranking (`d_Lev > 3`, `5` antigens, `n = 583`) & Zero-Shot `VHH` Nanobody Transfer (`9` within-Ag clusters, `n = 480`)**: **`** reaches **`0.590` Macro Ordinal AUC** on `Candidate` pairs, and **`ESM2-150M (Binary Probe)`** reaches **`0.649` Macro Ordinal AUC** (`Sign`: `0.721`, `Impact`: `0.493`) zero-shot on single-domain VHH nanobodies.
-- **Zero-Shot Transfer to Strict Unseen-Antigen Cross-Modal Assays (`10` `(Ag, Modality)` strata with `≥5` pairs, `n = 2,111` pairs)**: **`LogiCA (1D Logit Cross-Attn)`** achieves **`0.685` Macro Ordinal AUC** (`Sign`: `0.753`, `Impact`: `0.583`).
+- **Same-Antigen `Candidate` Ranking (`d_Lev > 3`, `5` antigens, `n = 583`) & Zero-Shot `VHH` Nanobody Transfer (`9` within-Ag clusters, `n = 480`)**: **`PRODIGY+SASA (3D Energy ZS)`** reaches **`0.568` Macro Ordinal AUC** on `Candidate` pairs, and **`ESM2-150M (Binary Probe)`** reaches **`0.649` Macro Ordinal AUC** (`Sign`: `0.721`, `Impact`: `0.493`) zero-shot on single-domain VHH nanobodies.
+- **Zero-Shot Transfer to Strict Unseen-Antigen Cross-Modal Assays (`10` `(Ag, Modality)` strata with `≥5` pairs, `n = 2,111` pairs)**: **`LogiCA (1D Logit Cross-Attn)`** achieves **`0.621` Macro Ordinal AUC** (`Sign`: `0.685`, `Impact`: `0.615`).
 
 ![Unseen Antigen 3-State Baseline Comparison](figures/unseen_ag_baselines_auc.png)
 
@@ -60,7 +60,7 @@ All supervised models are trained **exclusively** on `data/benchmark/splits/unse
 | **ANTIPASTI (Normal-Mode 3D CNN)** | 3D Structure / Multi-Chain 3-State | `0.690` [0.61, 0.92] | `0.783` [0.67, 0.85] | **`0.667`** [0.58, 0.80] | `0.668` | `0.132` | `0.486` |
 | **GearBind (3D Geometric GNN)** | 3D Structure / Multi-Chain 3-State | `0.693` [0.61, 0.92] | `0.634` [0.46, 0.81] | **`0.723`** [0.63, 0.82] | `0.717` | `0.093` | `0.540` |
 | **WALLE-Affinity (3-State 3D Graph)** | 3D Structure / Multi-Chain 3-State | `0.542` [0.41, 0.74] | `0.599` [0.44, 0.74] | **`0.523`** [0.39, 0.66] | `0.522` | `-0.121` | `0.511` |
-| **LogiCA (1D Logit Cross-Attn)** | 3-State Hurdle / Neural | `0.634` [0.45, 0.76] | `0.549` [0.39, 0.71] | **`0.622`** [0.49, 0.71] | `0.619` | `-0.019` | `0.500` |
+| **LogiCA (1D Logit Cross-Attn)** | 3-State Hurdle / Neural | `0.623` [0.46, 0.78] | `0.514` [0.38, 0.67] | **`0.619`** [0.53, 0.70] | `0.618` | `0.095` | `0.540` |
 
 ---
 
@@ -97,7 +97,7 @@ All supervised models are trained **exclusively** on `data/benchmark/splits/unse
 | **ANTIPASTI (Normal-Mode 3D CNN)** | `0.590` / `0.529` / **`0.549`** | `0.170` | `0.630` / `0.537` / **`0.571`** | `0.491` / `0.619` / **`0.527`** |
 | **GearBind (3D Geometric GNN)** | `0.472` / `0.547` / **`0.486`** | `0.751` | `0.689` / `0.491` / **`0.609`** | `0.677` / `0.536` / **`0.608`** |
 | **WALLE-Affinity (3-State 3D Graph)** | `0.409` / `0.483` / **`0.446`** | `0.400` | `0.523` / `0.573` / **`0.495`** | `0.463` / `0.479` / **`0.527`** |
-| **LogiCA (1D Logit Cross-Attn)** | `0.400` / `0.510` / **`0.452`** | `0.823` | `0.753` / `0.583` / **`0.685`** | `0.622` / `0.447` / **`0.571`** |
+| **LogiCA (1D Logit Cross-Attn)** | `0.506` / `0.525` / **`0.499`** | `0.823` | `0.685` / `0.615` / **`0.621`** | `0.619` / `0.473` / **`0.572`** |
 
 ---
 
@@ -134,7 +134,7 @@ All supervised models are trained **exclusively** on `data/benchmark/splits/unse
 | **ANTIPASTI (Normal-Mode 3D CNN)** | `0.607` / `0.743` / `0.574` | `0.903` / `0.894` / `0.851` | — |
 | **GearBind (3D Geometric GNN)** | `0.629` / `0.579` / `0.662` | `0.937` / `0.827` / `0.894` | — |
 | **WALLE-Affinity (3-State 3D Graph)** | `0.353` / `0.645` / `0.383` | `0.745` / `0.399` / `0.682` | — |
-| **LogiCA (1D Logit Cross-Attn)** | `0.729` / `0.472` / `0.642` | `0.475` / `0.635` / `0.524` | — |
+| **LogiCA (1D Logit Cross-Attn)** | `0.690` / `0.466` / `0.611` | `0.565` / `0.630` / `0.624` | — |
 
 ---
 
@@ -173,7 +173,7 @@ To ensure mega-panels (`TSLP`: `82.9%` of `unseen_ag/test L1–L3`; `NbBench Gal
 | **ANTIPASTI (Normal-Mode 3D CNN)** | **`0.667`** (`0.690`/`0.783`) | `0.714` (`0.828`/`0.749`) | **`0.549`** / `0.564` | **`0.571`** / `0.524` | **`0.527`** / `0.547` |
 | **GearBind (3D Geometric GNN)** | **`0.723`** (`0.693`/`0.634`) | `0.728` (`0.870`/`0.686`) | **`0.486`** / `0.543` | **`0.609`** / `0.515` | **`0.608`** / `0.579` |
 | **WALLE-Affinity (3-State 3D Graph)** | **`0.523`** (`0.542`/`0.599`) | `0.610` (`0.641`/`0.724`) | **`0.446`** / `0.461` | **`0.495`** / `0.501` | **`0.527`** / `0.540` |
-| **LogiCA (1D Logit Cross-Attn)** | **`0.622`** (`0.634`/`0.549`) | `0.553` (`0.589`/`0.628`) | **`0.452`** / `0.507` | **`0.685`** / `0.506` | **`0.571`** / `0.537` |
+| **LogiCA (1D Logit Cross-Attn)** | **`0.619`** (`0.623`/`0.514`) | `0.545` (`0.589`/`0.611`) | **`0.499`** / `0.530` | **`0.621`** / `0.504` | **`0.572`** / `0.552` |
 
 ---
 

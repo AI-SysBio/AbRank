@@ -45583,38 +45583,38 @@
         "n_impactful": 84,
         "n_neutral": 472,
         "n_antigens_evaluated": 5,
-        "accuracy": 0.5856,
-        "auc_sym": 0.6337,
-        "auc_dir": 0.6337,
-        "auc_impact": 0.5495,
-        "auc_ordinal": 0.6215,
-        "auc_selective_hit": 0.6189,
-        "pooled_auc_dir": 0.5894,
-        "pooled_auc_impact": 0.628,
-        "pooled_auc_ordinal": 0.5528,
-        "pooled_auc_selective_hit": 0.5543,
+        "accuracy": 0.6101,
+        "auc_sym": 0.6225,
+        "auc_dir": 0.6225,
+        "auc_impact": 0.5145,
+        "auc_ordinal": 0.6192,
+        "auc_selective_hit": 0.6175,
+        "pooled_auc_dir": 0.5886,
+        "pooled_auc_impact": 0.6112,
+        "pooled_auc_ordinal": 0.5452,
+        "pooled_auc_selective_hit": 0.547,
         "per_antigen": {
           "DKK1": {
             "n_pairs": 10,
             "n_impactful": 4,
             "n_neutral": 6,
-            "accuracy": 0.75,
-            "auc_sym": 0.6875,
-            "auc_dir": 0.6875,
-            "auc_impact": 0.5,
-            "auc_ordinal": 0.6696,
-            "auc_selective_hit": 0.6719
+            "accuracy": 0.5,
+            "auc_sym": 0.5,
+            "auc_dir": 0.5,
+            "auc_impact": 0.375,
+            "auc_ordinal": 0.5357,
+            "auc_selective_hit": 0.5312
           },
           "HCMV_gB": {
             "n_pairs": 46,
             "n_impactful": 24,
             "n_neutral": 22,
-            "accuracy": 0.2917,
-            "auc_sym": 0.2656,
-            "auc_dir": 0.2656,
-            "auc_impact": 0.4811,
-            "auc_ordinal": 0.3545,
-            "auc_selective_hit": 0.3388
+            "accuracy": 0.375,
+            "auc_sym": 0.4184,
+            "auc_dir": 0.4184,
+            "auc_impact": 0.5625,
+            "auc_ordinal": 0.4431,
+            "auc_selective_hit": 0.4387
           },
           "IL23R": {
             "n_pairs": 27,
@@ -45631,146 +45631,146 @@
             "n_pairs": 7,
             "n_impactful": 7,
             "n_neutral": 0,
-            "accuracy": 0.5714,
-            "auc_sym": 0.8163,
-            "auc_dir": 0.8163,
+            "accuracy": 0.8571,
+            "auc_sym": 0.9388,
+            "auc_dir": 0.9388,
             "auc_impact": null,
-            "auc_ordinal": 0.8163,
-            "auc_selective_hit": 0.8163
+            "auc_ordinal": 0.9388,
+            "auc_selective_hit": 0.9388
           },
           "TSLP": {
             "n_pairs": 461,
             "n_impactful": 48,
             "n_neutral": 413,
-            "accuracy": 0.7292,
-            "auc_sym": 0.7652,
-            "auc_dir": 0.7652,
-            "auc_impact": 0.6675,
-            "auc_ordinal": 0.6455,
-            "auc_selective_hit": 0.6487
+            "accuracy": 0.7083,
+            "auc_sym": 0.6328,
+            "auc_dir": 0.6328,
+            "auc_impact": 0.6059,
+            "auc_ordinal": 0.5591,
+            "auc_selective_hit": 0.5611
           }
         },
         "auc_dir_ci95": [
-          0.4502,
-          0.7635
+          0.4623,
+          0.7812
         ],
         "dir_ci95": [
-          0.4502,
-          0.7635
+          0.4623,
+          0.7812
         ],
         "auc_impact_ci95": [
-          0.3942,
-          0.7076
+          0.381,
+          0.6701
         ],
         "imp_ci95": [
-          0.3942,
-          0.7076
+          0.381,
+          0.6701
         ],
         "auc_ordinal_ci95": [
-          0.4936,
-          0.7145
+          0.5308,
+          0.699
         ],
         "ord_ci95": [
-          0.4936,
-          0.7145
+          0.5308,
+          0.699
         ],
         "auc_selective_hit_ci95": [
-          0.4838,
-          0.7145
+          0.5191,
+          0.7038
         ],
         "hit_ci95": [
-          0.4838,
-          0.7145
+          0.5191,
+          0.7038
         ],
-        "ab_mut_auc_dir": 0.729,
-        "ab_mut_auc_impact": 0.4725,
-        "ab_mut_auc_ordinal": 0.642,
-        "ab_mut_pooled_auc_dir": 0.7501,
-        "ab_mut_pooled_auc_impact": 0.6327,
-        "ab_mut_pooled_auc_ordinal": 0.6348,
-        "ag_mut_auc_dir": 0.4746,
-        "ag_mut_auc_impact": 0.6346,
-        "ag_mut_auc_ordinal": 0.524,
-        "macro_3state_auc": 0.6016
+        "ab_mut_auc_dir": 0.6901,
+        "ab_mut_auc_impact": 0.4659,
+        "ab_mut_auc_ordinal": 0.6111,
+        "ab_mut_pooled_auc_dir": 0.6799,
+        "ab_mut_pooled_auc_impact": 0.5897,
+        "ab_mut_pooled_auc_ordinal": 0.5862,
+        "ag_mut_auc_dir": 0.5651,
+        "ag_mut_auc_impact": 0.6298,
+        "ag_mut_auc_ordinal": 0.6242,
+        "macro_3state_auc": 0.5854
       },
       "test_candidates": {
         "n_pairs": 583,
         "n_impactful": 178,
         "n_neutral": 405,
         "n_antigens_evaluated": 5,
-        "auc_dir": 0.3999,
+        "auc_dir": 0.5058,
         "auc_dir_ci95": [
-          0.3356,
-          0.4731
+          0.4293,
+          0.5822
         ],
-        "auc_impact": 0.5101,
+        "auc_impact": 0.525,
         "auc_impact_ci95": [
-          0.4555,
-          0.5681
+          0.4699,
+          0.5849
         ],
-        "auc_ordinal": 0.452,
+        "auc_ordinal": 0.4993,
         "auc_ordinal_ci95": [
-          0.4137,
-          0.4937
+          0.4528,
+          0.541
         ],
-        "pooled_auc_dir": 0.5108,
-        "pooled_auc_impact": 0.4543,
-        "pooled_auc_ordinal": 0.5067,
+        "pooled_auc_dir": 0.5584,
+        "pooled_auc_impact": 0.5298,
+        "pooled_auc_ordinal": 0.5302,
         "per_antigen": {
           "DKK1": {
             "n_pairs": 40,
             "n_impactful": 19,
             "n_neutral": 21,
-            "accuracy": 0.2105,
-            "auc_sym": 0.144,
-            "auc_dir": 0.144,
-            "auc_impact": 0.4286,
-            "auc_ordinal": 0.3219,
-            "auc_selective_hit": 0.2942
+            "accuracy": 0.2632,
+            "auc_sym": 0.3352,
+            "auc_dir": 0.3352,
+            "auc_impact": 0.4311,
+            "auc_ordinal": 0.3899,
+            "auc_selective_hit": 0.3814
           },
           "IL23R": {
             "n_pairs": 122,
             "n_impactful": 22,
             "n_neutral": 100,
-            "accuracy": 0.0909,
-            "auc_sym": 0.0289,
-            "auc_dir": 0.0289,
-            "auc_impact": 0.4895,
-            "auc_ordinal": 0.2667,
-            "auc_selective_hit": 0.2549
+            "accuracy": 0.2727,
+            "auc_sym": 0.1488,
+            "auc_dir": 0.1488,
+            "auc_impact": 0.5168,
+            "auc_ordinal": 0.3104,
+            "auc_selective_hit": 0.3024
           },
           "LOX1": {
             "n_pairs": 125,
             "n_impactful": 49,
             "n_neutral": 76,
-            "accuracy": 0.6122,
-            "auc_sym": 0.6789,
-            "auc_dir": 0.6789,
-            "auc_impact": 0.572,
-            "auc_ordinal": 0.6038,
-            "auc_selective_hit": 0.613
+            "accuracy": 0.6327,
+            "auc_sym": 0.6327,
+            "auc_dir": 0.6327,
+            "auc_impact": 0.5913,
+            "auc_ordinal": 0.5804,
+            "auc_selective_hit": 0.5868
           },
           "PDL1": {
             "n_pairs": 74,
             "n_impactful": 34,
             "n_neutral": 40,
-            "accuracy": 0.5588,
-            "auc_sym": 0.4801,
-            "auc_dir": 0.4801,
-            "auc_impact": 0.5551,
-            "auc_ordinal": 0.4756,
-            "auc_selective_hit": 0.4763
+            "accuracy": 0.7647,
+            "auc_sym": 0.801,
+            "auc_dir": 0.801,
+            "auc_impact": 0.5941,
+            "auc_ordinal": 0.6492,
+            "auc_selective_hit": 0.6718
           },
           "TSLP": {
             "n_pairs": 222,
             "n_impactful": 54,
             "n_neutral": 168,
             "accuracy": 0.6481,
-            "auc_sym": 0.6677,
-            "auc_dir": 0.6677,
-            "auc_impact": 0.5051,
-            "auc_ordinal": 0.5918,
-            "auc_selective_hit": 0.5971
+            "auc_sym": 0.6115,
+            "auc_dir": 0.6115,
+            "auc_impact": 0.4916,
+            "auc_ordinal": 0.5668,
+            "auc_selective_hit": 0.5698
           }
         },
         "by_group": {
@@ -45778,56 +45778,56 @@
             "n_pairs": 40,
             "n_impactful": 19,
             "n_neutral": 21,
-            "accuracy": 0.2105,
-            "auc_sym": 0.144,
-            "auc_dir": 0.144,
-            "auc_impact": 0.4286,
-            "auc_ordinal": 0.3219,
-            "auc_selective_hit": 0.2942
+            "accuracy": 0.2632,
+            "auc_sym": 0.3352,
+            "auc_dir": 0.3352,
+            "auc_impact": 0.4311,
+            "auc_ordinal": 0.3899,
+            "auc_selective_hit": 0.3814
           },
           "IL23R": {
             "n_pairs": 122,
             "n_impactful": 22,
             "n_neutral": 100,
-            "accuracy": 0.0909,
-            "auc_sym": 0.0289,
-            "auc_dir": 0.0289,
-            "auc_impact": 0.4895,
-            "auc_ordinal": 0.2667,
-            "auc_selective_hit": 0.2549
+            "accuracy": 0.2727,
+            "auc_sym": 0.1488,
+            "auc_dir": 0.1488,
+            "auc_impact": 0.5168,
+            "auc_ordinal": 0.3104,
+            "auc_selective_hit": 0.3024
           },
           "LOX1": {
             "n_pairs": 125,
             "n_impactful": 49,
             "n_neutral": 76,
-            "accuracy": 0.6122,
-            "auc_sym": 0.6789,
-            "auc_dir": 0.6789,
-            "auc_impact": 0.572,
-            "auc_ordinal": 0.6038,
-            "auc_selective_hit": 0.613
+            "accuracy": 0.6327,
+            "auc_sym": 0.6327,
+            "auc_dir": 0.6327,
+            "auc_impact": 0.5913,
+            "auc_ordinal": 0.5804,
+            "auc_selective_hit": 0.5868
           },
           "PDL1": {
             "n_pairs": 74,
             "n_impactful": 34,
             "n_neutral": 40,
-            "accuracy": 0.5588,
-            "auc_sym": 0.4801,
-            "auc_dir": 0.4801,
-            "auc_impact": 0.5551,
-            "auc_ordinal": 0.4756,
-            "auc_selective_hit": 0.4763
+            "accuracy": 0.7647,
+            "auc_sym": 0.801,
+            "auc_dir": 0.801,
+            "auc_impact": 0.5941,
+            "auc_ordinal": 0.6492,
+            "auc_selective_hit": 0.6718
           },
           "TSLP": {
             "n_pairs": 222,
             "n_impactful": 54,
             "n_neutral": 168,
             "accuracy": 0.6481,
-            "auc_sym": 0.6677,
-            "auc_dir": 0.6677,
-            "auc_impact": 0.5051,
-            "auc_ordinal": 0.5918,
-            "auc_selective_hit": 0.5971
+            "auc_sym": 0.6115,
+            "auc_dir": 0.6115,
+            "auc_impact": 0.4916,
+            "auc_ordinal": 0.5668,
+            "auc_selective_hit": 0.5698
           }
         }
       },
@@ -45858,45 +45858,45 @@
       "test_panels_unfiltered": {
         "n_panels": 6,
         "n_variants_evaluated": 320,
-        "mean_spearman_rho": -0.0191,
-        "weighted_spearman_rho": 0.0263,
-        "mean_top_binder_auc": 0.5,
+        "mean_spearman_rho": 0.0948,
+        "weighted_spearman_rho": 0.0829,
+        "mean_top_binder_auc": 0.5403,
         "groups": {
           "DKK1::Kothiwal": {
             "n": 20,
-            "spearman_rho": 0.1699,
-            "top_binder_auc": 0.5867,
-            "p_value": 0.47384906489411227
+            "spearman_rho": 0.0,
+            "top_binder_auc": 0.4133,
+            "p_value": 1.0
           },
           "HCMV_gB::SKEMPIv2": {
             "n": 21,
-            "spearman_rho": -0.1741,
-            "top_binder_auc": 0.4412,
-            "p_value": 0.4504358506757681
+            "spearman_rho": -0.0598,
+            "top_binder_auc": 0.5,
+            "p_value": 0.7969364612858776
           },
           "IL23R::Kothiwal": {
             "n": 70,
-            "spearman_rho": -0.2803,
-            "top_binder_auc": 0.3151,
-            "p_value": 0.01874194398022844
+            "spearman_rho": -0.2294,
+            "top_binder_auc": 0.3698,
+            "p_value": 0.05611634232792948
           },
           "LOX1::Kothiwal": {
             "n": 53,
-            "spearman_rho": 0.2453,
-            "top_binder_auc": 0.6667,
-            "p_value": 0.07668384625281768
+            "spearman_rho": 0.2125,
+            "top_binder_auc": 0.6277,
+            "p_value": 0.12651711312358083
           },
           "PDL1::Kothiwal": {
             "n": 29,
-            "spearman_rho": -0.2537,
-            "top_binder_auc": 0.3869,
-            "p_value": 0.18419807423105045
+            "spearman_rho": 0.5039,
+            "top_binder_auc": 0.7857,
+            "p_value": 0.00531596328129611
           },
           "TSLP::IgDesign": {
             "n": 127,
-            "spearman_rho": 0.1783,
-            "top_binder_auc": 0.6038,
-            "p_value": 0.044924300151678136
+            "spearman_rho": 0.1413,
+            "top_binder_auc": 0.5454,
+            "p_value": 0.11299672447077823
           }
         }
       },
@@ -45905,38 +45905,38 @@
         "n_impactful": 538,
         "n_neutral": 472,
         "n_antigens_evaluated": 5,
-        "accuracy": 0.5856,
-        "auc_sym": 0.6337,
-        "auc_dir": 0.6337,
-        "auc_impact": 0.5495,
-        "auc_ordinal": 0.6215,
-        "auc_selective_hit": 0.6189,
-        "pooled_auc_dir": 0.791,
-        "pooled_auc_impact": 0.9419,
-        "pooled_auc_ordinal": 0.7112,
-        "pooled_auc_selective_hit": 0.7257,
+        "accuracy": 0.6101,
+        "auc_sym": 0.6225,
+        "auc_dir": 0.6225,
+        "auc_impact": 0.5145,
+        "auc_ordinal": 0.6192,
+        "auc_selective_hit": 0.6175,
+        "pooled_auc_dir": 0.7894,
+        "pooled_auc_impact": 0.9393,
+        "pooled_auc_ordinal": 0.7146,
+        "pooled_auc_selective_hit": 0.7282,
         "per_antigen": {
           "DKK1": {
             "n_pairs": 10,
             "n_impactful": 4,
             "n_neutral": 6,
-            "accuracy": 0.75,
-            "auc_sym": 0.6875,
-            "auc_dir": 0.6875,
-            "auc_impact": 0.5,
-            "auc_ordinal": 0.6696,
-            "auc_selective_hit": 0.6719
+            "accuracy": 0.5,
+            "auc_sym": 0.5,
+            "auc_dir": 0.5,
+            "auc_impact": 0.375,
+            "auc_ordinal": 0.5357,
+            "auc_selective_hit": 0.5312
           },
           "HCMV_gB": {
             "n_pairs": 46,
             "n_impactful": 24,
             "n_neutral": 22,
-            "accuracy": 0.2917,
-            "auc_sym": 0.2656,
-            "auc_dir": 0.2656,
-            "auc_impact": 0.4811,
-            "auc_ordinal": 0.3545,
-            "auc_selective_hit": 0.3388
+            "accuracy": 0.375,
+            "auc_sym": 0.4184,
+            "auc_dir": 0.4184,
+            "auc_impact": 0.5625,
+            "auc_ordinal": 0.4431,
+            "auc_selective_hit": 0.4387
           },
           "IL23R": {
             "n_pairs": 27,
@@ -45953,70 +45953,70 @@
             "n_pairs": 7,
             "n_impactful": 7,
             "n_neutral": 0,
-            "accuracy": 0.5714,
-            "auc_sym": 0.8163,
-            "auc_dir": 0.8163,
+            "accuracy": 0.8571,
+            "auc_sym": 0.9388,
+            "auc_dir": 0.9388,
             "auc_impact": null,
-            "auc_ordinal": 0.8163,
-            "auc_selective_hit": 0.8163
+            "auc_ordinal": 0.9388,
+            "auc_selective_hit": 0.9388
           },
           "TSLP": {
             "n_pairs": 461,
             "n_impactful": 48,
             "n_neutral": 413,
-            "accuracy": 0.7292,
-            "auc_sym": 0.7652,
-            "auc_dir": 0.7652,
-            "auc_impact": 0.6675,
-            "auc_ordinal": 0.6455,
-            "auc_selective_hit": 0.6487
+            "accuracy": 0.7083,
+            "auc_sym": 0.6328,
+            "auc_dir": 0.6328,
+            "auc_impact": 0.6059,
+            "auc_ordinal": 0.5591,
+            "auc_selective_hit": 0.5611
           }
         },
         "auc_dir_ci95": [
-          0.4502,
-          0.7635
+          0.4623,
+          0.7812
         ],
         "dir_ci95": [
-          0.4502,
-          0.7635
+          0.4623,
+          0.7812
         ],
         "auc_impact_ci95": [
-          0.3942,
-          0.7076
+          0.381,
+          0.6701
         ],
         "imp_ci95": [
-          0.3942,
-          0.7076
+          0.381,
+          0.6701
         ],
         "auc_ordinal_ci95": [
-          0.4936,
-          0.7145
+          0.5308,
+          0.699
         ],
         "ord_ci95": [
-          0.4936,
-          0.7145
+          0.5308,
+          0.699
         ],
         "auc_selective_hit_ci95": [
-          0.4838,
-          0.7145
+          0.5191,
+          0.7038
         ],
         "hit_ci95": [
-          0.4838,
-          0.7145
+          0.5191,
+          0.7038
         ],
-        "macro_group_auc_sym": 0.6337,
-        "macro_group_auc_impact": 0.5495,
-        "macro_group_auc_ordinal": 0.6215,
+        "macro_group_auc_sym": 0.6225,
+        "macro_group_auc_impact": 0.5145,
+        "macro_group_auc_ordinal": 0.6192,
         "pooled_overall": {
           "n_pairs": 1010,
           "n_impactful": 538,
           "n_neutral": 472,
-          "accuracy": 0.6859,
-          "auc_sym": 0.791,
-          "auc_dir": 0.791,
-          "auc_impact": 0.9419,
-          "auc_ordinal": 0.7112,
-          "auc_selective_hit": 0.7257
+          "accuracy": 0.6896,
+          "auc_sym": 0.7894,
+          "auc_dir": 0.7894,
+          "auc_impact": 0.9393,
+          "auc_ordinal": 0.7146,
+          "auc_selective_hit": 0.7282
         },
         "by_category": {
           "Global": {
@@ -46041,38 +46041,38 @@
             "n_impactful": 11,
             "n_neutral": 122,
             "n_antigens_evaluated": 2,
-            "accuracy": 0.75,
-            "auc_sym": 0.875,
-            "auc_dir": 0.875,
-            "auc_impact": 0.184,
-            "auc_ordinal": 0.6408,
-            "auc_selective_hit": 0.6605,
-            "pooled_auc_dir": 0.7355,
-            "pooled_auc_impact": 0.4449,
-            "pooled_auc_ordinal": 0.6203,
-            "pooled_auc_selective_hit": 0.6228,
+            "accuracy": 0.7084,
+            "auc_sym": 0.8021,
+            "auc_dir": 0.8021,
+            "auc_impact": 0.255,
+            "auc_ordinal": 0.5661,
+            "auc_selective_hit": 0.5993,
+            "pooled_auc_dir": 0.8678,
+            "pooled_auc_impact": 0.4881,
+            "pooled_auc_ordinal": 0.6604,
+            "pooled_auc_selective_hit": 0.6649,
             "per_antigen": {
               "HCMV_gB": {
                 "n_pairs": 7,
                 "n_impactful": 4,
                 "n_neutral": 3,
-                "accuracy": 0.5,
-                "auc_sym": 0.75,
-                "auc_dir": 0.75,
+                "accuracy": 0.75,
+                "auc_sym": 0.9375,
+                "auc_dir": 0.9375,
                 "auc_impact": 0.0,
-                "auc_ordinal": 0.5625,
-                "auc_selective_hit": 0.6
+                "auc_ordinal": 0.6094,
+                "auc_selective_hit": 0.675
               },
               "TSLP": {
                 "n_pairs": 118,
                 "n_impactful": 3,
                 "n_neutral": 115,
-                "accuracy": 1.0,
-                "auc_sym": 1.0,
-                "auc_dir": 1.0,
-                "auc_impact": 0.3681,
-                "auc_ordinal": 0.7192,
-                "auc_selective_hit": 0.721
+                "accuracy": 0.6667,
+                "auc_sym": 0.6667,
+                "auc_dir": 0.6667,
+                "auc_impact": 0.5101,
+                "auc_ordinal": 0.5227,
+                "auc_selective_hit": 0.5236
               }
             }
           },
@@ -46081,27 +46081,27 @@
             "n_impactful": 33,
             "n_neutral": 181,
             "n_antigens_evaluated": 3,
-            "accuracy": 0.5341,
-            "auc_sym": 0.4889,
-            "auc_dir": 0.4889,
-            "auc_impact": 0.5477,
-            "auc_ordinal": 0.4893,
-            "auc_selective_hit": 0.483,
-            "pooled_auc_dir": 0.4913,
-            "pooled_auc_impact": 0.657,
-            "pooled_auc_ordinal": 0.4826,
-            "pooled_auc_selective_hit": 0.483,
+            "accuracy": 0.4744,
+            "auc_sym": 0.4941,
+            "auc_dir": 0.4941,
+            "auc_impact": 0.6128,
+            "auc_ordinal": 0.5041,
+            "auc_selective_hit": 0.503,
+            "pooled_auc_dir": 0.5399,
+            "pooled_auc_impact": 0.6781,
+            "pooled_auc_ordinal": 0.529,
+            "pooled_auc_selective_hit": 0.5294,
             "per_antigen": {
               "HCMV_gB": {
                 "n_pairs": 32,
                 "n_impactful": 16,
                 "n_neutral": 16,
-                "accuracy": 0.25,
-                "auc_sym": 0.2422,
-                "auc_dir": 0.2422,
-                "auc_impact": 0.5391,
-                "auc_ordinal": 0.3266,
-                "auc_selective_hit": 0.3125
+                "accuracy": 0.3125,
+                "auc_sym": 0.418,
+                "auc_dir": 0.418,
+                "auc_impact": 0.5898,
+                "auc_ordinal": 0.432,
+                "auc_selective_hit": 0.4297
               },
               "IL23R": {
                 "n_pairs": 11,
@@ -46118,12 +46118,12 @@
                 "n_pairs": 162,
                 "n_impactful": 11,
                 "n_neutral": 151,
-                "accuracy": 0.8182,
-                "auc_sym": 0.7355,
-                "auc_dir": 0.7355,
-                "auc_impact": 0.5563,
-                "auc_ordinal": 0.652,
-                "auc_selective_hit": 0.6535
+                "accuracy": 0.6364,
+                "auc_sym": 0.5702,
+                "auc_dir": 0.5702,
+                "auc_impact": 0.6358,
+                "auc_ordinal": 0.5763,
+                "auc_selective_hit": 0.5762
               }
             }
           },
@@ -46132,27 +46132,27 @@
             "n_impactful": 40,
             "n_neutral": 169,
             "n_antigens_evaluated": 4,
-            "accuracy": 0.4755,
-            "auc_sym": 0.4826,
-            "auc_dir": 0.4826,
-            "auc_impact": 0.5406,
-            "auc_ordinal": 0.4605,
-            "auc_selective_hit": 0.4633,
-            "pooled_auc_dir": 0.6544,
-            "pooled_auc_impact": 0.518,
-            "pooled_auc_ordinal": 0.5752,
-            "pooled_auc_selective_hit": 0.5794,
+            "accuracy": 0.3284,
+            "auc_sym": 0.3658,
+            "auc_dir": 0.3658,
+            "auc_impact": 0.4803,
+            "auc_ordinal": 0.458,
+            "auc_selective_hit": 0.4451,
+            "pooled_auc_dir": 0.5712,
+            "pooled_auc_impact": 0.4993,
+            "pooled_auc_ordinal": 0.5189,
+            "pooled_auc_selective_hit": 0.5217,
             "per_antigen": {
               "DKK1": {
                 "n_pairs": 5,
                 "n_impactful": 2,
                 "n_neutral": 3,
-                "accuracy": 0.5,
-                "auc_sym": 0.25,
-                "auc_dir": 0.25,
+                "accuracy": 0.0,
+                "auc_sym": 0.0,
+                "auc_dir": 0.0,
                 "auc_impact": 0.1667,
-                "auc_ordinal": 0.4643,
-                "auc_selective_hit": 0.4375
+                "auc_ordinal": 0.4286,
+                "auc_selective_hit": 0.375
               },
               "HCMV_gB": {
                 "n_pairs": 7,
@@ -46161,9 +46161,9 @@
                 "accuracy": 0.25,
                 "auc_sym": 0.4375,
                 "auc_dir": 0.4375,
-                "auc_impact": 1.0,
-                "auc_ordinal": 0.2969,
-                "auc_selective_hit": 0.325
+                "auc_impact": 0.8333,
+                "auc_ordinal": 0.3906,
+                "auc_selective_hit": 0.4
               },
               "IL23R": {
                 "n_pairs": 14,
@@ -46180,12 +46180,12 @@
                 "n_pairs": 181,
                 "n_impactful": 34,
                 "n_neutral": 147,
-                "accuracy": 0.6765,
-                "auc_sym": 0.7604,
-                "auc_dir": 0.7604,
-                "auc_impact": 0.455,
-                "auc_ordinal": 0.6202,
-                "auc_selective_hit": 0.6274
+                "accuracy": 0.7353,
+                "auc_sym": 0.66,
+                "auc_dir": 0.66,
+                "auc_impact": 0.4408,
+                "auc_ordinal": 0.5547,
+                "auc_selective_hit": 0.5602
               }
             }
           }
@@ -46195,12 +46195,12 @@
             "n_pairs": 10,
             "n_impactful": 4,
             "n_neutral": 6,
-            "accuracy": 0.75,
-            "auc_sym": 0.6875,
-            "auc_dir": 0.6875,
-            "auc_impact": 0.5,
-            "auc_ordinal": 0.6696,
-            "auc_selective_hit": 0.6719
+            "accuracy": 0.5,
+            "auc_sym": 0.5,
+            "auc_dir": 0.5,
+            "auc_impact": 0.375,
+            "auc_ordinal": 0.5357,
+            "auc_selective_hit": 0.5312
           },
           "Global": {
             "n_pairs": 454,
@@ -46217,12 +46217,12 @@
             "n_pairs": 46,
             "n_impactful": 24,
             "n_neutral": 22,
-            "accuracy": 0.2917,
-            "auc_sym": 0.2656,
-            "auc_dir": 0.2656,
-            "auc_impact": 0.4811,
-            "auc_ordinal": 0.3545,
-            "auc_selective_hit": 0.3388
+            "accuracy": 0.375,
+            "auc_sym": 0.4184,
+            "auc_dir": 0.4184,
+            "auc_impact": 0.5625,
+            "auc_ordinal": 0.4431,
+            "auc_selective_hit": 0.4387
           },
           "IL23R": {
             "n_pairs": 27,
@@ -46261,141 +46261,141 @@
             "n_pairs": 7,
             "n_impactful": 7,
             "n_neutral": 0,
-            "accuracy": 0.5714,
-            "auc_sym": 0.8163,
-            "auc_dir": 0.8163,
+            "accuracy": 0.8571,
+            "auc_sym": 0.9388,
+            "auc_dir": 0.9388,
             "auc_impact": null,
-            "auc_ordinal": 0.8163,
-            "auc_selective_hit": 0.8163
+            "auc_ordinal": 0.9388,
+            "auc_selective_hit": 0.9388
           },
           "TSLP": {
             "n_pairs": 461,
             "n_impactful": 48,
             "n_neutral": 413,
-            "accuracy": 0.7292,
-            "auc_sym": 0.7652,
-            "auc_dir": 0.7652,
-            "auc_impact": 0.6675,
-            "auc_ordinal": 0.6455,
-            "auc_selective_hit": 0.6487
+            "accuracy": 0.7083,
+            "auc_sym": 0.6328,
+            "auc_dir": 0.6328,
+            "auc_impact": 0.6059,
+            "auc_ordinal": 0.5591,
+            "auc_selective_hit": 0.5611
           }
         }
       },
-      "test_macro_3track_dir_auc": 0.6187,
+      "test_macro_3track_dir_auc": 0.6503,
       "val_local_l1_l3": {
         "n_pairs": 1631,
         "n_impactful": 650,
         "n_neutral": 981,
         "n_antigens_evaluated": 6,
-        "accuracy": 0.5276,
-        "auc_sym": 0.5353,
-        "auc_dir": 0.5353,
-        "auc_impact": 0.5656,
-        "auc_ordinal": 0.5335,
-        "auc_selective_hit": 0.5358,
-        "pooled_auc_dir": 0.4838,
-        "pooled_auc_impact": 0.6258,
-        "pooled_auc_ordinal": 0.4931,
-        "pooled_auc_selective_hit": 0.492,
+        "accuracy": 0.5229,
+        "auc_sym": 0.5481,
+        "auc_dir": 0.5481,
+        "auc_impact": 0.6,
+        "auc_ordinal": 0.5388,
+        "auc_selective_hit": 0.5417,
+        "pooled_auc_dir": 0.5347,
+        "pooled_auc_impact": 0.6186,
+        "pooled_auc_ordinal": 0.5195,
+        "pooled_auc_selective_hit": 0.5214,
         "per_antigen": {
           "ACVR2B": {
             "n_pairs": 53,
             "n_impactful": 31,
             "n_neutral": 22,
-            "accuracy": 0.4839,
-            "auc_sym": 0.6004,
-            "auc_dir": 0.6004,
-            "auc_impact": 0.6261,
-            "auc_ordinal": 0.5766,
-            "auc_selective_hit": 0.5815
+            "accuracy": 0.5161,
+            "auc_sym": 0.6264,
+            "auc_dir": 0.6264,
+            "auc_impact": 0.61,
+            "auc_ordinal": 0.5779,
+            "auc_selective_hit": 0.588
           },
           "Botulinum_Neurotoxin_A": {
             "n_pairs": 132,
             "n_impactful": 44,
             "n_neutral": 88,
-            "accuracy": 0.5909,
-            "auc_sym": 0.6002,
-            "auc_dir": 0.6002,
-            "auc_impact": 0.3923,
-            "auc_ordinal": 0.5549,
-            "auc_selective_hit": 0.5594
+            "accuracy": 0.5455,
+            "auc_sym": 0.6519,
+            "auc_dir": 0.6519,
+            "auc_impact": 0.5129,
+            "auc_ordinal": 0.5744,
+            "auc_selective_hit": 0.5821
           },
           "CCL2": {
             "n_pairs": 29,
             "n_impactful": 16,
             "n_neutral": 13,
-            "accuracy": 0.875,
-            "auc_sym": 0.9297,
-            "auc_dir": 0.9297,
-            "auc_impact": 0.6106,
-            "auc_ordinal": 0.8143,
-            "auc_selective_hit": 0.8363
+            "accuracy": 0.6875,
+            "auc_sym": 0.6836,
+            "auc_dir": 0.6836,
+            "auc_impact": 0.7115,
+            "auc_ordinal": 0.6406,
+            "auc_selective_hit": 0.6488
           },
           "IL36R": {
             "n_pairs": 128,
             "n_impactful": 60,
             "n_neutral": 68,
-            "accuracy": 0.5833,
-            "auc_sym": 0.5464,
-            "auc_dir": 0.5464,
-            "auc_impact": 0.574,
-            "auc_ordinal": 0.529,
-            "auc_selective_hit": 0.5316
+            "accuracy": 0.7167,
+            "auc_sym": 0.7192,
+            "auc_dir": 0.7192,
+            "auc_impact": 0.6422,
+            "auc_ordinal": 0.6552,
+            "auc_selective_hit": 0.665
           },
           "Matriptase": {
             "n_pairs": 61,
             "n_impactful": 21,
             "n_neutral": 40,
-            "accuracy": 0.1429,
-            "auc_sym": 0.0703,
-            "auc_dir": 0.0703,
-            "auc_impact": 0.5274,
-            "auc_ordinal": 0.2439,
-            "auc_selective_hit": 0.2258
+            "accuracy": 0.1905,
+            "auc_sym": 0.0998,
+            "auc_dir": 0.0998,
+            "auc_impact": 0.4833,
+            "auc_ordinal": 0.281,
+            "auc_selective_hit": 0.2621
           },
           "SARSCoV2_Spike": {
             "n_pairs": 1228,
             "n_impactful": 478,
             "n_neutral": 750,
-            "accuracy": 0.4895,
-            "auc_sym": 0.4649,
-            "auc_dir": 0.4649,
-            "auc_impact": 0.6631,
-            "auc_ordinal": 0.482,
-            "auc_selective_hit": 0.48
+            "accuracy": 0.4812,
+            "auc_sym": 0.5078,
+            "auc_dir": 0.5078,
+            "auc_impact": 0.6401,
+            "auc_ordinal": 0.5039,
+            "auc_selective_hit": 0.5044
           }
         },
         "auc_dir_ci95": [
-          0.4707,
-          0.5956
+          0.4664,
+          0.6148
         ],
         "dir_ci95": [
-          0.4707,
-          0.5956
+          0.4664,
+          0.6148
         ],
         "auc_impact_ci95": [
-          0.5057,
-          0.6184
+          0.545,
+          0.6536
         ],
         "imp_ci95": [
-          0.5057,
-          0.6184
+          0.545,
+          0.6536
         ],
         "auc_ordinal_ci95": [
-          0.4889,
-          0.5764
+          0.4835,
+          0.587
         ],
         "ord_ci95": [
-          0.4889,
-          0.5764
+          0.4835,
+          0.587
         ],
         "auc_selective_hit_ci95": [
-          0.4879,
-          0.5821
+          0.4818,
+          0.5924
         ],
         "hit_ci95": [
-          0.4879,
-          0.5821
+          0.4818,
+          0.5924
         ]
       },
       "cross_modal_unseen_ag": {
@@ -46403,38 +46403,38 @@
         "n_impactful": 876,
         "n_neutral": 1235,
         "n_antigens_evaluated": 10,
-        "accuracy": 0.7032,
-        "auc_sym": 0.7535,
-        "auc_dir": 0.7535,
-        "auc_impact": 0.5825,
-        "auc_ordinal": 0.6853,
-        "auc_selective_hit": 0.6981,
-        "pooled_auc_dir": 0.5093,
-        "pooled_auc_impact": 0.562,
-        "pooled_auc_ordinal": 0.5063,
-        "pooled_auc_selective_hit": 0.5067,
+        "accuracy": 0.6315,
+        "auc_sym": 0.6849,
+        "auc_dir": 0.6849,
+        "auc_impact": 0.6152,
+        "auc_ordinal": 0.621,
+        "auc_selective_hit": 0.631,
+        "pooled_auc_dir": 0.5042,
+        "pooled_auc_impact": 0.569,
+        "pooled_auc_ordinal": 0.504,
+        "pooled_auc_selective_hit": 0.504,
         "per_antigen": {
           "Botulinum_Neurotoxin_A::DDG": {
             "n_pairs": 20,
             "n_impactful": 7,
             "n_neutral": 13,
             "accuracy": 0.8571,
-            "auc_sym": 0.9796,
-            "auc_dir": 0.9796,
-            "auc_impact": 0.6154,
-            "auc_ordinal": 0.8329,
-            "auc_selective_hit": 0.8485
+            "auc_sym": 0.9388,
+            "auc_dir": 0.9388,
+            "auc_impact": 0.4945,
+            "auc_ordinal": 0.7554,
+            "auc_selective_hit": 0.7749
           },
           "CCL2::DDG": {
             "n_pairs": 24,
             "n_impactful": 20,
             "n_neutral": 4,
-            "accuracy": 0.75,
-            "auc_sym": 0.8225,
-            "auc_dir": 0.8225,
-            "auc_impact": 0.375,
-            "auc_ordinal": 0.7514,
-            "auc_selective_hit": 0.7768
+            "accuracy": 0.7,
+            "auc_sym": 0.74,
+            "auc_dir": 0.74,
+            "auc_impact": 0.6625,
+            "auc_ordinal": 0.7028,
+            "auc_selective_hit": 0.7161
           },
           "CTLA4::ELISA": {
             "n_pairs": 85,
@@ -46451,45 +46451,45 @@
             "n_pairs": 1019,
             "n_impactful": 515,
             "n_neutral": 504,
-            "accuracy": 0.4466,
-            "auc_sym": 0.4023,
-            "auc_dir": 0.4023,
-            "auc_impact": 0.4794,
-            "auc_ordinal": 0.4414,
-            "auc_selective_hit": 0.4348
+            "accuracy": 0.435,
+            "auc_sym": 0.3945,
+            "auc_dir": 0.3945,
+            "auc_impact": 0.5024,
+            "auc_ordinal": 0.4367,
+            "auc_selective_hit": 0.4296
           },
           "HCMV_gB::DDG": {
             "n_pairs": 16,
             "n_impactful": 11,
             "n_neutral": 5,
-            "accuracy": 0.8182,
-            "auc_sym": 0.9504,
-            "auc_dir": 0.9504,
-            "auc_impact": 0.4545,
-            "auc_ordinal": 0.7713,
-            "auc_selective_hit": 0.8182
+            "accuracy": 0.7273,
+            "auc_sym": 0.8099,
+            "auc_dir": 0.8099,
+            "auc_impact": 0.4909,
+            "auc_ordinal": 0.7038,
+            "auc_selective_hit": 0.7316
           },
           "PD1::ELISA": {
             "n_pairs": 317,
             "n_impactful": 65,
             "n_neutral": 252,
             "accuracy": 0.6,
-            "auc_sym": 0.6312,
-            "auc_dir": 0.6312,
-            "auc_impact": 0.5465,
-            "auc_ordinal": 0.5681,
-            "auc_selective_hit": 0.5717
+            "auc_sym": 0.6819,
+            "auc_dir": 0.6819,
+            "auc_impact": 0.5381,
+            "auc_ordinal": 0.5945,
+            "auc_selective_hit": 0.5995
           },
           "PDL1::EC50": {
             "n_pairs": 9,
             "n_impactful": 6,
             "n_neutral": 3,
-            "accuracy": 0.6667,
-            "auc_sym": 0.7222,
-            "auc_dir": 0.7222,
+            "accuracy": 0.1667,
+            "auc_sym": 0.3056,
+            "auc_dir": 0.3056,
             "auc_impact": 0.7222,
-            "auc_ordinal": 0.6852,
-            "auc_selective_hit": 0.6944
+            "auc_ordinal": 0.2685,
+            "auc_selective_hit": 0.2778
           },
           "ROBO1::EC50": {
             "n_pairs": 6,
@@ -46498,7 +46498,7 @@
             "accuracy": 1.0,
             "auc_sym": 1.0,
             "auc_dir": 1.0,
-            "auc_impact": 0.875,
+            "auc_impact": 1.0,
             "auc_ordinal": 0.9444,
             "auc_selective_hit": 0.95
           },
@@ -46506,56 +46506,56 @@
             "n_pairs": 266,
             "n_impactful": 127,
             "n_neutral": 139,
-            "accuracy": 0.6614,
-            "auc_sym": 0.7715,
-            "auc_dir": 0.7715,
-            "auc_impact": 0.5771,
-            "auc_ordinal": 0.6728,
-            "auc_selective_hit": 0.6883
+            "accuracy": 0.6772,
+            "auc_sym": 0.7524,
+            "auc_dir": 0.7524,
+            "auc_impact": 0.555,
+            "auc_ordinal": 0.6569,
+            "auc_selective_hit": 0.6719
           },
           "SIRPa::ELISA": {
             "n_pairs": 347,
             "n_impactful": 123,
             "n_neutral": 224,
-            "accuracy": 0.5285,
-            "auc_sym": 0.5015,
-            "auc_dir": 0.5015,
-            "auc_impact": 0.5971,
-            "auc_ordinal": 0.4998,
-            "auc_selective_hit": 0.5
+            "accuracy": 0.5203,
+            "auc_sym": 0.5413,
+            "auc_dir": 0.5413,
+            "auc_impact": 0.5715,
+            "auc_ordinal": 0.526,
+            "auc_selective_hit": 0.5277
           }
         },
         "auc_dir_ci95": [
-          0.6655,
-          0.8002
+          0.5814,
+          0.7475
         ],
         "dir_ci95": [
-          0.6655,
-          0.8002
+          0.5814,
+          0.7475
         ],
         "auc_impact_ci95": [
-          0.4781,
-          0.6469
+          0.4981,
+          0.6777
         ],
         "imp_ci95": [
-          0.4781,
-          0.6469
+          0.4981,
+          0.6777
         ],
         "auc_ordinal_ci95": [
-          0.615,
-          0.7282
+          0.534,
+          0.6777
         ],
         "ord_ci95": [
-          0.615,
-          0.7282
+          0.534,
+          0.6777
         ],
         "auc_selective_hit_ci95": [
-          0.6246,
-          0.7408
+          0.5406,
+          0.6864
         ],
         "hit_ci95": [
-          0.6246,
-          0.7408
+          0.5406,
+          0.6864
         ],
         "by_modality": {
           "DDG": {
@@ -46563,49 +46563,49 @@
             "n_impactful": 38,
             "n_neutral": 22,
             "n_antigens_evaluated": 3,
-            "accuracy": 0.8084,
-            "auc_sym": 0.9175,
-            "auc_dir": 0.9175,
-            "auc_impact": 0.4816,
-            "auc_ordinal": 0.7852,
-            "auc_selective_hit": 0.8145,
-            "pooled_auc_dir": 0.8947,
-            "pooled_auc_impact": 0.5203,
-            "pooled_auc_ordinal": 0.7611,
-            "pooled_auc_selective_hit": 0.792,
+            "accuracy": 0.7615,
+            "auc_sym": 0.8296,
+            "auc_dir": 0.8296,
+            "auc_impact": 0.5493,
+            "auc_ordinal": 0.7207,
+            "auc_selective_hit": 0.7409,
+            "pooled_auc_dir": 0.7839,
+            "pooled_auc_impact": 0.616,
+            "pooled_auc_ordinal": 0.7043,
+            "pooled_auc_selective_hit": 0.7227,
             "per_antigen": {
               "Botulinum_Neurotoxin_A": {
                 "n_pairs": 20,
                 "n_impactful": 7,
                 "n_neutral": 13,
                 "accuracy": 0.8571,
-                "auc_sym": 0.9796,
-                "auc_dir": 0.9796,
-                "auc_impact": 0.6154,
-                "auc_ordinal": 0.8329,
-                "auc_selective_hit": 0.8485
+                "auc_sym": 0.9388,
+                "auc_dir": 0.9388,
+                "auc_impact": 0.4945,
+                "auc_ordinal": 0.7554,
+                "auc_selective_hit": 0.7749
               },
               "CCL2": {
                 "n_pairs": 24,
                 "n_impactful": 20,
                 "n_neutral": 4,
-                "accuracy": 0.75,
-                "auc_sym": 0.8225,
-                "auc_dir": 0.8225,
-                "auc_impact": 0.375,
-                "auc_ordinal": 0.7514,
-                "auc_selective_hit": 0.7768
+                "accuracy": 0.7,
+                "auc_sym": 0.74,
+                "auc_dir": 0.74,
+                "auc_impact": 0.6625,
+                "auc_ordinal": 0.7028,
+                "auc_selective_hit": 0.7161
               },
               "HCMV_gB": {
                 "n_pairs": 16,
                 "n_impactful": 11,
                 "n_neutral": 5,
-                "accuracy": 0.8182,
-                "auc_sym": 0.9504,
-                "auc_dir": 0.9504,
-                "auc_impact": 0.4545,
-                "auc_ordinal": 0.7713,
-                "auc_selective_hit": 0.8182
+                "accuracy": 0.7273,
+                "auc_sym": 0.8099,
+                "auc_dir": 0.8099,
+                "auc_impact": 0.4909,
+                "auc_ordinal": 0.7038,
+                "auc_selective_hit": 0.7316
               }
             }
           },
@@ -46614,27 +46614,27 @@
             "n_impactful": 8,
             "n_neutral": 9,
             "n_antigens_evaluated": 2,
-            "accuracy": 0.8334,
-            "auc_sym": 0.8611,
-            "auc_dir": 0.8611,
-            "auc_impact": 0.7986,
-            "auc_ordinal": 0.8148,
-            "auc_selective_hit": 0.8222,
-            "pooled_auc_dir": 0.8125,
-            "pooled_auc_impact": 0.7083,
-            "pooled_auc_ordinal": 0.7045,
-            "pooled_auc_selective_hit": 0.7212,
+            "accuracy": 0.5834,
+            "auc_sym": 0.6528,
+            "auc_dir": 0.6528,
+            "auc_impact": 0.8611,
+            "auc_ordinal": 0.6065,
+            "auc_selective_hit": 0.6139,
+            "pooled_auc_dir": 0.6094,
+            "pooled_auc_impact": 0.7361,
+            "pooled_auc_ordinal": 0.5597,
+            "pooled_auc_selective_hit": 0.5673,
             "per_antigen": {
               "PDL1": {
                 "n_pairs": 9,
                 "n_impactful": 6,
                 "n_neutral": 3,
-                "accuracy": 0.6667,
-                "auc_sym": 0.7222,
-                "auc_dir": 0.7222,
+                "accuracy": 0.1667,
+                "auc_sym": 0.3056,
+                "auc_dir": 0.3056,
                 "auc_impact": 0.7222,
-                "auc_ordinal": 0.6852,
-                "auc_selective_hit": 0.6944
+                "auc_ordinal": 0.2685,
+                "auc_selective_hit": 0.2778
               },
               "ROBO1": {
                 "n_pairs": 6,
@@ -46643,7 +46643,7 @@
                 "accuracy": 1.0,
                 "auc_sym": 1.0,
                 "auc_dir": 1.0,
-                "auc_impact": 0.875,
+                "auc_impact": 1.0,
                 "auc_ordinal": 0.9444,
                 "auc_selective_hit": 0.95
               }
@@ -46654,16 +46654,16 @@
             "n_impactful": 315,
             "n_neutral": 700,
             "n_antigens_evaluated": 4,
-            "accuracy": 0.5966,
-            "auc_sym": 0.6347,
-            "auc_dir": 0.6347,
-            "auc_impact": 0.5736,
-            "auc_ordinal": 0.5802,
-            "auc_selective_hit": 0.5867,
-            "pooled_auc_dir": 0.6371,
-            "pooled_auc_impact": 0.6003,
-            "pooled_auc_ordinal": 0.5816,
-            "pooled_auc_selective_hit": 0.5867,
+            "accuracy": 0.5992,
+            "auc_sym": 0.6585,
+            "auc_dir": 0.6585,
+            "auc_impact": 0.5549,
+            "auc_ordinal": 0.5925,
+            "auc_selective_hit": 0.5997,
+            "pooled_auc_dir": 0.6613,
+            "pooled_auc_impact": 0.5768,
+            "pooled_auc_ordinal": 0.5931,
+            "pooled_auc_selective_hit": 0.5994,
             "per_antigen": {
               "CTLA4": {
                 "n_pairs": 85,
@@ -46681,33 +46681,33 @@
                 "n_impactful": 65,
                 "n_neutral": 252,
                 "accuracy": 0.6,
-                "auc_sym": 0.6312,
-                "auc_dir": 0.6312,
-                "auc_impact": 0.5465,
-                "auc_ordinal": 0.5681,
-                "auc_selective_hit": 0.5717
+                "auc_sym": 0.6819,
+                "auc_dir": 0.6819,
+                "auc_impact": 0.5381,
+                "auc_ordinal": 0.5945,
+                "auc_selective_hit": 0.5995
               },
               "SARSCoV2_Spike": {
                 "n_pairs": 266,
                 "n_impactful": 127,
                 "n_neutral": 139,
-                "accuracy": 0.6614,
-                "auc_sym": 0.7715,
-                "auc_dir": 0.7715,
-                "auc_impact": 0.5771,
-                "auc_ordinal": 0.6728,
-                "auc_selective_hit": 0.6883
+                "accuracy": 0.6772,
+                "auc_sym": 0.7524,
+                "auc_dir": 0.7524,
+                "auc_impact": 0.555,
+                "auc_ordinal": 0.6569,
+                "auc_selective_hit": 0.6719
               },
               "SIRPa": {
                 "n_pairs": 347,
                 "n_impactful": 123,
                 "n_neutral": 224,
-                "accuracy": 0.5285,
-                "auc_sym": 0.5015,
-                "auc_dir": 0.5015,
-                "auc_impact": 0.5971,
-                "auc_ordinal": 0.4998,
-                "auc_selective_hit": 0.5
+                "accuracy": 0.5203,
+                "auc_sym": 0.5413,
+                "auc_dir": 0.5413,
+                "auc_impact": 0.5715,
+                "auc_ordinal": 0.526,
+                "auc_selective_hit": 0.5277
               }
             }
           },
@@ -46716,27 +46716,27 @@
             "n_impactful": 515,
             "n_neutral": 504,
             "n_antigens_evaluated": 1,
-            "accuracy": 0.4466,
-            "auc_sym": 0.4023,
-            "auc_dir": 0.4023,
-            "auc_impact": 0.4794,
-            "auc_ordinal": 0.4414,
-            "auc_selective_hit": 0.4348,
-            "pooled_auc_dir": 0.4023,
-            "pooled_auc_impact": 0.4794,
-            "pooled_auc_ordinal": 0.4414,
-            "pooled_auc_selective_hit": 0.4348,
+            "accuracy": 0.435,
+            "auc_sym": 0.3945,
+            "auc_dir": 0.3945,
+            "auc_impact": 0.5024,
+            "auc_ordinal": 0.4367,
+            "auc_selective_hit": 0.4296,
+            "pooled_auc_dir": 0.3945,
+            "pooled_auc_impact": 0.5024,
+            "pooled_auc_ordinal": 0.4367,
+            "pooled_auc_selective_hit": 0.4296,
             "per_antigen": {
               "Galectin3": {
                 "n_pairs": 1019,
                 "n_impactful": 515,
                 "n_neutral": 504,
-                "accuracy": 0.4466,
-                "auc_sym": 0.4023,
-                "auc_dir": 0.4023,
-                "auc_impact": 0.4794,
-                "auc_ordinal": 0.4414,
-                "auc_selective_hit": 0.4348
+                "accuracy": 0.435,
+                "auc_sym": 0.3945,
+                "auc_dir": 0.3945,
+                "auc_impact": 0.5024,
+                "auc_ordinal": 0.4367,
+                "auc_selective_hit": 0.4296
               }
             }
           }
@@ -46747,16 +46747,16 @@
         "n_impactful": 220,
         "n_neutral": 260,
         "n_antigens_evaluated": 9,
-        "accuracy": 0.5528,
-        "auc_sym": 0.6222,
-        "auc_dir": 0.6222,
-        "auc_impact": 0.447,
-        "auc_ordinal": 0.5706,
-        "auc_selective_hit": 0.5749,
-        "pooled_auc_dir": 0.5682,
-        "pooled_auc_impact": 0.4702,
-        "pooled_auc_ordinal": 0.5374,
-        "pooled_auc_selective_hit": 0.542,
+        "accuracy": 0.5415,
+        "auc_sym": 0.6188,
+        "auc_dir": 0.6188,
+        "auc_impact": 0.4726,
+        "auc_ordinal": 0.5716,
+        "auc_selective_hit": 0.5781,
+        "pooled_auc_dir": 0.5937,
+        "pooled_auc_impact": 0.4927,
+        "pooled_auc_ordinal": 0.5525,
+        "pooled_auc_selective_hit": 0.5586,
         "per_antigen": {
           "EBV_BHRF1": {
             "n_pairs": 10,
@@ -46774,11 +46774,11 @@
             "n_impactful": 4,
             "n_neutral": 6,
             "accuracy": 0.5,
-            "auc_sym": 0.75,
-            "auc_dir": 0.75,
-            "auc_impact": 0.5833,
-            "auc_ordinal": 0.5893,
-            "auc_selective_hit": 0.6094
+            "auc_sym": 0.5,
+            "auc_dir": 0.5,
+            "auc_impact": 0.5,
+            "auc_ordinal": 0.4643,
+            "auc_selective_hit": 0.4688
           },
           "InsulinR": {
             "n_pairs": 6,
@@ -46796,11 +46796,11 @@
             "n_impactful": 3,
             "n_neutral": 3,
             "accuracy": 0.6667,
-            "auc_sym": 0.6667,
-            "auc_dir": 0.6667,
-            "auc_impact": 0.4444,
-            "auc_ordinal": 0.5778,
-            "auc_selective_hit": 0.5926
+            "auc_sym": 0.4444,
+            "auc_dir": 0.4444,
+            "auc_impact": 0.5556,
+            "auc_ordinal": 0.4889,
+            "auc_selective_hit": 0.4815
           },
           "PDGFRB": {
             "n_pairs": 7,
@@ -46817,23 +46817,23 @@
             "n_pairs": 11,
             "n_impactful": 3,
             "n_neutral": 8,
-            "accuracy": 1.0,
-            "auc_sym": 1.0,
-            "auc_dir": 1.0,
-            "auc_impact": 0.6667,
-            "auc_ordinal": 0.9048,
-            "auc_selective_hit": 0.9123
+            "accuracy": 0.6667,
+            "auc_sym": 0.8889,
+            "auc_dir": 0.8889,
+            "auc_impact": 0.4167,
+            "auc_ordinal": 0.7619,
+            "auc_selective_hit": 0.7719
           },
           "PMVK": {
             "n_pairs": 12,
             "n_impactful": 8,
             "n_neutral": 4,
-            "accuracy": 0.25,
-            "auc_sym": 0.1875,
-            "auc_dir": 0.1875,
-            "auc_impact": 0.5312,
-            "auc_ordinal": 0.3021,
-            "auc_selective_hit": 0.2734
+            "accuracy": 0.5,
+            "auc_sym": 0.7188,
+            "auc_dir": 0.7188,
+            "auc_impact": 0.7188,
+            "auc_ordinal": 0.6458,
+            "auc_selective_hit": 0.6641
           },
           "RNase_A": {
             "n_pairs": 7,
@@ -46842,7 +46842,7 @@
             "accuracy": 0.3333,
             "auc_sym": 0.5556,
             "auc_dir": 0.5556,
-            "auc_impact": 0.0,
+            "auc_impact": 0.1667,
             "auc_ordinal": 0.5088,
             "auc_selective_hit": 0.5152
           },
@@ -46850,61 +46850,61 @@
             "n_pairs": 403,
             "n_impactful": 194,
             "n_neutral": 209,
-            "accuracy": 0.567,
-            "auc_sym": 0.5734,
-            "auc_dir": 0.5734,
-            "auc_impact": 0.4563,
-            "auc_ordinal": 0.5411,
-            "auc_selective_hit": 0.5462
+            "accuracy": 0.5825,
+            "auc_sym": 0.6052,
+            "auc_dir": 0.6052,
+            "auc_impact": 0.478,
+            "auc_ordinal": 0.5597,
+            "auc_selective_hit": 0.5669
           }
         },
         "auc_dir_ci95": [
-          0.3937,
-          0.7575
+          0.3939,
+          0.8134
         ],
         "dir_ci95": [
-          0.3937,
-          0.7575
+          0.3939,
+          0.8134
         ],
         "auc_impact_ci95": [
-          0.2923,
-          0.6297
+          0.315,
+          0.6778
         ],
         "imp_ci95": [
-          0.2923,
-          0.6297
+          0.315,
+          0.6778
         ],
         "auc_ordinal_ci95": [
-          0.4517,
-          0.6557
+          0.4622,
+          0.6795
         ],
         "ord_ci95": [
-          0.4517,
-          0.6557
+          0.4622,
+          0.6795
         ],
         "auc_selective_hit_ci95": [
-          0.446,
-          0.6606
+          0.4569,
+          0.6947
         ],
         "hit_ci95": [
-          0.446,
-          0.6606
+          0.4569,
+          0.6947
         ],
         "within_ag": {
           "n_pairs": 480,
           "n_impactful": 220,
           "n_neutral": 260,
           "n_antigens_evaluated": 9,
-          "accuracy": 0.5528,
-          "auc_sym": 0.6222,
-          "auc_dir": 0.6222,
-          "auc_impact": 0.447,
-          "auc_ordinal": 0.5706,
-          "auc_selective_hit": 0.5749,
-          "pooled_auc_dir": 0.5682,
-          "pooled_auc_impact": 0.4702,
-          "pooled_auc_ordinal": 0.5374,
-          "pooled_auc_selective_hit": 0.542,
+          "accuracy": 0.5415,
+          "auc_sym": 0.6188,
+          "auc_dir": 0.6188,
+          "auc_impact": 0.4726,
+          "auc_ordinal": 0.5716,
+          "auc_selective_hit": 0.5781,
+          "pooled_auc_dir": 0.5937,
+          "pooled_auc_impact": 0.4927,
+          "pooled_auc_ordinal": 0.5525,
+          "pooled_auc_selective_hit": 0.5586,
           "per_antigen": {
             "EBV_BHRF1": {
               "n_pairs": 10,
@@ -46922,11 +46922,11 @@
               "n_impactful": 4,
               "n_neutral": 6,
               "accuracy": 0.5,
-              "auc_sym": 0.75,
-              "auc_dir": 0.75,
-              "auc_impact": 0.5833,
-              "auc_ordinal": 0.5893,
-              "auc_selective_hit": 0.6094
+              "auc_sym": 0.5,
+              "auc_dir": 0.5,
+              "auc_impact": 0.5,
+              "auc_ordinal": 0.4643,
+              "auc_selective_hit": 0.4688
             },
             "InsulinR": {
               "n_pairs": 6,
@@ -46944,11 +46944,11 @@
               "n_impactful": 3,
               "n_neutral": 3,
               "accuracy": 0.6667,
-              "auc_sym": 0.6667,
-              "auc_dir": 0.6667,
-              "auc_impact": 0.4444,
-              "auc_ordinal": 0.5778,
-              "auc_selective_hit": 0.5926
+              "auc_sym": 0.4444,
+              "auc_dir": 0.4444,
+              "auc_impact": 0.5556,
+              "auc_ordinal": 0.4889,
+              "auc_selective_hit": 0.4815
             },
             "PDGFRB": {
               "n_pairs": 7,
@@ -46965,23 +46965,23 @@
               "n_pairs": 11,
               "n_impactful": 3,
               "n_neutral": 8,
-              "accuracy": 1.0,
-              "auc_sym": 1.0,
-              "auc_dir": 1.0,
-              "auc_impact": 0.6667,
-              "auc_ordinal": 0.9048,
-              "auc_selective_hit": 0.9123
+              "accuracy": 0.6667,
+              "auc_sym": 0.8889,
+              "auc_dir": 0.8889,
+              "auc_impact": 0.4167,
+              "auc_ordinal": 0.7619,
+              "auc_selective_hit": 0.7719
             },
             "PMVK": {
               "n_pairs": 12,
               "n_impactful": 8,
               "n_neutral": 4,
-              "accuracy": 0.25,
-              "auc_sym": 0.1875,
-              "auc_dir": 0.1875,
-              "auc_impact": 0.5312,
-              "auc_ordinal": 0.3021,
-              "auc_selective_hit": 0.2734
+              "accuracy": 0.5,
+              "auc_sym": 0.7188,
+              "auc_dir": 0.7188,
+              "auc_impact": 0.7188,
+              "auc_ordinal": 0.6458,
+              "auc_selective_hit": 0.6641
             },
             "RNase_A": {
               "n_pairs": 7,
@@ -46990,7 +46990,7 @@
               "accuracy": 0.3333,
               "auc_sym": 0.5556,
               "auc_dir": 0.5556,
-              "auc_impact": 0.0,
+              "auc_impact": 0.1667,
               "auc_ordinal": 0.5088,
               "auc_selective_hit": 0.5152
             },
@@ -46998,45 +46998,45 @@
               "n_pairs": 403,
               "n_impactful": 194,
               "n_neutral": 209,
-              "accuracy": 0.567,
-              "auc_sym": 0.5734,
-              "auc_dir": 0.5734,
-              "auc_impact": 0.4563,
-              "auc_ordinal": 0.5411,
-              "auc_selective_hit": 0.5462
+              "accuracy": 0.5825,
+              "auc_sym": 0.6052,
+              "auc_dir": 0.6052,
+              "auc_impact": 0.478,
+              "auc_ordinal": 0.5597,
+              "auc_selective_hit": 0.5669
             }
           },
           "auc_dir_ci95": [
-            0.3937,
-            0.7575
+            0.3939,
+            0.8134
           ],
           "dir_ci95": [
-            0.3937,
-            0.7575
+            0.3939,
+            0.8134
           ],
           "auc_impact_ci95": [
-            0.2923,
-            0.6297
+            0.315,
+            0.6778
           ],
           "imp_ci95": [
-            0.2923,
-            0.6297
+            0.315,
+            0.6778
           ],
           "auc_ordinal_ci95": [
-            0.4517,
-            0.6557
+            0.4622,
+            0.6795
           ],
           "ord_ci95": [
-            0.4517,
-            0.6557
+            0.4622,
+            0.6795
           ],
           "auc_selective_hit_ci95": [
-            0.446,
-            0.6606
+            0.4569,
+            0.6947
           ],
           "hit_ci95": [
-            0.446,
-            0.6606
+            0.4569,
+            0.6947
           ]
         },
         "global": {
@@ -47054,12 +47054,12 @@
           "n_pairs": 653,
           "n_impactful": 393,
           "n_neutral": 260,
-          "accuracy": 0.6107,
-          "auc_sym": 0.6585,
-          "auc_dir": 0.6585,
-          "auc_impact": 0.7034,
-          "auc_ordinal": 0.6146,
-          "auc_selective_hit": 0.624
+          "accuracy": 0.6183,
+          "auc_sym": 0.6688,
+          "auc_dir": 0.6688,
+          "auc_impact": 0.716,
+          "auc_ordinal": 0.6208,
+          "auc_selective_hit": 0.6311
         }
       },
       "test_cocrystal_l1_l3": {
@@ -47067,85 +47067,85 @@
         "n_impactful": 79,
         "n_neutral": 436,
         "n_antigens_evaluated": 3,
-        "accuracy": 0.5308,
-        "auc_sym": 0.6157,
-        "auc_dir": 0.6157,
-        "auc_impact": 0.5743,
-        "auc_ordinal": 0.6054,
-        "auc_selective_hit": 0.6013,
-        "pooled_auc_dir": 0.588,
-        "pooled_auc_impact": 0.6328,
-        "pooled_auc_ordinal": 0.5525,
-        "pooled_auc_selective_hit": 0.554,
+        "accuracy": 0.6468,
+        "auc_sym": 0.6633,
+        "auc_dir": 0.6633,
+        "auc_impact": 0.5842,
+        "auc_ordinal": 0.647,
+        "auc_selective_hit": 0.6462,
+        "pooled_auc_dir": 0.5856,
+        "pooled_auc_impact": 0.6234,
+        "pooled_auc_ordinal": 0.5445,
+        "pooled_auc_selective_hit": 0.5462,
         "per_antigen": {
           "HCMV_gB": {
             "n_pairs": 46,
             "n_impactful": 24,
             "n_neutral": 22,
-            "accuracy": 0.2917,
-            "auc_sym": 0.2656,
-            "auc_dir": 0.2656,
-            "auc_impact": 0.4811,
-            "auc_ordinal": 0.3545,
-            "auc_selective_hit": 0.3388
+            "accuracy": 0.375,
+            "auc_sym": 0.4184,
+            "auc_dir": 0.4184,
+            "auc_impact": 0.5625,
+            "auc_ordinal": 0.4431,
+            "auc_selective_hit": 0.4387
           },
           "Staph_Enterotoxin_B": {
             "n_pairs": 7,
             "n_impactful": 7,
             "n_neutral": 0,
-            "accuracy": 0.5714,
-            "auc_sym": 0.8163,
-            "auc_dir": 0.8163,
+            "accuracy": 0.8571,
+            "auc_sym": 0.9388,
+            "auc_dir": 0.9388,
             "auc_impact": null,
-            "auc_ordinal": 0.8163,
-            "auc_selective_hit": 0.8163
+            "auc_ordinal": 0.9388,
+            "auc_selective_hit": 0.9388
           },
           "TSLP": {
             "n_pairs": 461,
             "n_impactful": 48,
             "n_neutral": 413,
-            "accuracy": 0.7292,
-            "auc_sym": 0.7652,
-            "auc_dir": 0.7652,
-            "auc_impact": 0.6675,
-            "auc_ordinal": 0.6455,
-            "auc_selective_hit": 0.6487
+            "accuracy": 0.7083,
+            "auc_sym": 0.6328,
+            "auc_dir": 0.6328,
+            "auc_impact": 0.6059,
+            "auc_ordinal": 0.5591,
+            "auc_selective_hit": 0.5611
           }
         },
         "auc_dir_ci95": [
-          0.4623,
-          0.7187
+          0.5367,
+          0.7618
         ],
         "dir_ci95": [
-          0.4623,
-          0.7187
+          0.5367,
+          0.7618
         ],
         "auc_impact_ci95": [
-          0.4742,
-          0.6679
+          0.4903,
+          0.682
         ],
         "imp_ci95": [
-          0.4742,
-          0.6679
+          0.4903,
+          0.682
         ],
         "auc_ordinal_ci95": [
-          0.4675,
-          0.6864
+          0.5437,
+          0.708
         ],
         "ord_ci95": [
-          0.4675,
-          0.6864
+          0.5437,
+          0.708
         ],
         "auc_selective_hit_ci95": [
-          0.4609,
-          0.6843
+          0.5426,
+          0.7114
         ],
         "hit_ci95": [
-          0.4609,
-          0.6843
+          0.5426,
+          0.7114
         ]
       }
     }
   ],
-  "n_models": 31
+  "n_models": 30
 }

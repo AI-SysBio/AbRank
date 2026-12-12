@@ -1583,68 +1583,68 @@
     },
     "GearBind (3D GNN)": {
       "n_eligible_clusters": 19,
-      "auc_dir": 0.6747,
-      "auc_impact": 0.6343,
-      "auc_ordinal": 0.6177,
-      "auc_selective_hit": 0.6257,
+      "auc_dir": 0.692,
+      "auc_impact": 0.5911,
+      "auc_ordinal": 0.6246,
+      "auc_selective_hit": 0.6321,
       "sign": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.6747,
-        "sd": 0.2258,
-        "median": 0.7006,
+        "mean": 0.692,
+        "sd": 0.1964,
+        "median": 0.6633,
         "iqr": [
-          0.5881,
-          0.8327
+          0.6094,
+          0.8148
         ],
         "cluster_ci95": [
-          0.5688,
-          0.7609
+          0.6011,
+          0.7691
         ]
       },
       "impact": {
         "n_clusters": 17,
         "coverage": "17/19",
-        "mean": 0.6343,
-        "sd": 0.1103,
-        "median": 0.6292,
+        "mean": 0.5911,
+        "sd": 0.0969,
+        "median": 0.5936,
         "iqr": [
-          0.5958,
-          0.6962
+          0.5694,
+          0.6506
         ],
         "cluster_ci95": [
-          0.5812,
-          0.6837
+          0.5464,
+          0.6355
         ]
       },
       "ordinal": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.6177,
-        "sd": 0.1604,
-        "median": 0.6206,
+        "mean": 0.6246,
+        "sd": 0.145,
+        "median": 0.6089,
         "iqr": [
-          0.5531,
-          0.7033
+          0.5718,
+          0.6929
         ],
         "cluster_ci95": [
-          0.5413,
-          0.6868
+          0.5627,
+          0.6929
         ]
       },
       "hit": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.6257,
-        "sd": 0.1675,
-        "median": 0.6322,
+        "mean": 0.6321,
+        "sd": 0.1507,
+        "median": 0.6176,
         "iqr": [
-          0.5581,
-          0.724
+          0.5787,
+          0.7098
         ],
         "cluster_ci95": [
-          0.5399,
-          0.6929
+          0.5579,
+          0.6988
         ]
       }
     }
@@ -2010,8 +2010,8 @@
         "n_clusters": 17,
         "coverage": "17/19",
         "mean": 0.6395,
-        "sd": 0.1367,
-        "median": 0.6653,
+        "sd": 0.1368,
+        "median": 0.6654,
         "iqr": [
           0.5905,
           0.6923
@@ -2054,68 +2054,68 @@
     },
     "GearBind (3D GNN)": {
       "n_eligible_clusters": 19,
-      "auc_dir": 0.6655,
-      "auc_impact": 0.6307,
-      "auc_ordinal": 0.612,
-      "auc_selective_hit": 0.6193,
+      "auc_dir": 0.6779,
+      "auc_impact": 0.5978,
+      "auc_ordinal": 0.6167,
+      "auc_selective_hit": 0.6235,
       "sign": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.6655,
-        "sd": 0.2284,
-        "median": 0.6956,
+        "mean": 0.6779,
+        "sd": 0.2026,
+        "median": 0.656,
         "iqr": [
-          0.5784,
-          0.8438
+          0.5818,
+          0.8358
         ],
         "cluster_ci95": [
-          0.5614,
-          0.7521
+          0.5856,
+          0.7587
         ]
       },
       "impact": {
         "n_clusters": 17,
         "coverage": "17/19",
-        "mean": 0.6307,
-        "sd": 0.1204,
-        "median": 0.6299,
+        "mean": 0.5978,
+        "sd": 0.0981,
+        "median": 0.6166,
         "iqr": [
-          0.5759,
-          0.6702
+          0.5676,
+          0.6458
         ],
         "cluster_ci95": [
-          0.5736,
-          0.6823
+          0.5509,
+          0.6403
         ]
       },
       "ordinal": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.612,
-        "sd": 0.1631,
-        "median": 0.6174,
+        "mean": 0.6167,
+        "sd": 0.1533,
+        "median": 0.5906,
         "iqr": [
-          0.5464,
-          0.7287
+          0.549,
+          0.6832
         ],
         "cluster_ci95": [
-          0.535,
-          0.6806
+          0.5514,
+          0.6878
         ]
       },
       "hit": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.6193,
-        "sd": 0.1705,
-        "median": 0.6277,
+        "mean": 0.6235,
+        "sd": 0.159,
+        "median": 0.5967,
         "iqr": [
-          0.5512,
-          0.742
+          0.5552,
+          0.6985
         ],
         "cluster_ci95": [
-          0.532,
-          0.6864
+          0.5485,
+          0.6919
         ]
       }
     }
@@ -2525,68 +2525,68 @@
     },
     "GearBind (3D GNN)": {
       "n_eligible_clusters": 19,
-      "auc_dir": 0.6654,
-      "auc_impact": 0.6184,
-      "auc_ordinal": 0.613,
-      "auc_selective_hit": 0.6205,
+      "auc_dir": 0.6525,
+      "auc_impact": 0.5974,
+      "auc_ordinal": 0.6023,
+      "auc_selective_hit": 0.6081,
       "sign": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.6654,
-        "sd": 0.212,
-        "median": 0.6826,
+        "mean": 0.6525,
+        "sd": 0.2034,
+        "median": 0.6383,
         "iqr": [
-          0.5641,
-          0.8108
+          0.5289,
+          0.8038
         ],
         "cluster_ci95": [
-          0.5705,
-          0.7498
+          0.5629,
+          0.7383
         ]
       },
       "impact": {
         "n_clusters": 17,
         "coverage": "17/19",
-        "mean": 0.6184,
-        "sd": 0.1098,
-        "median": 0.6173,
+        "mean": 0.5974,
+        "sd": 0.1047,
+        "median": 0.5956,
         "iqr": [
-          0.5542,
-          0.6563
+          0.5591,
+          0.644
         ],
         "cluster_ci95": [
-          0.5676,
-          0.6671
+          0.5482,
+          0.644
         ]
       },
       "ordinal": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.613,
-        "sd": 0.1546,
-        "median": 0.6045,
+        "mean": 0.6023,
+        "sd": 0.1506,
+        "median": 0.5798,
         "iqr": [
-          0.5445,
-          0.6981
+          0.5174,
+          0.679
         ],
         "cluster_ci95": [
-          0.5415,
-          0.6807
+          0.5414,
+          0.6685
         ]
       },
       "hit": {
         "n_clusters": 18,
         "coverage": "18/19",
-        "mean": 0.6205,
-        "sd": 0.1604,
-        "median": 0.6152,
+        "mean": 0.6081,
+        "sd": 0.1566,
+        "median": 0.587,
         "iqr": [
-          0.5463,
-          0.7104
+          0.5191,
+          0.6892
         ],
         "cluster_ci95": [
           0.5379,
-          0.6848
+          0.675
         ]
       }
     }
@@ -2996,68 +2996,68 @@
     },
     "GearBind (3D GNN)": {
       "n_eligible_clusters": 22,
-      "auc_dir": 0.6361,
-      "auc_impact": 0.6376,
-      "auc_ordinal": 0.587,
-      "auc_selective_hit": 0.5939,
+      "auc_dir": 0.7029,
+      "auc_impact": 0.5854,
+      "auc_ordinal": 0.6305,
+      "auc_selective_hit": 0.6389,
       "sign": {
         "n_clusters": 20,
         "coverage": "20/22",
-        "mean": 0.6361,
-        "sd": 0.2617,
-        "median": 0.6685,
+        "mean": 0.7029,
+        "sd": 0.1995,
+        "median": 0.6633,
         "iqr": [
-          0.557,
-          0.8278
+          0.6057,
+          0.8291
         ],
         "cluster_ci95": [
-          0.5191,
-          0.7339
+          0.6149,
+          0.7876
         ]
       },
       "impact": {
         "n_clusters": 19,
         "coverage": "19/22",
-        "mean": 0.6376,
-        "sd": 0.1184,
-        "median": 0.6292,
+        "mean": 0.5854,
+        "sd": 0.093,
+        "median": 0.5884,
         "iqr": [
-          0.5776,
-          0.6969
+          0.5361,
+          0.6502
         ],
         "cluster_ci95": [
-          0.5794,
-          0.6846
+          0.5429,
+          0.6236
         ]
       },
       "ordinal": {
         "n_clusters": 20,
         "coverage": "20/22",
-        "mean": 0.587,
-        "sd": 0.1949,
-        "median": 0.6045,
+        "mean": 0.6305,
+        "sd": 0.1437,
+        "median": 0.6089,
         "iqr": [
-          0.5322,
-          0.703
+          0.5697,
+          0.6951
         ],
         "cluster_ci95": [
-          0.5013,
-          0.6623
+          0.5697,
+          0.6887
         ]
       },
       "hit": {
         "n_clusters": 20,
         "coverage": "20/22",
-        "mean": 0.5939,
-        "sd": 0.2025,
-        "median": 0.6138,
+        "mean": 0.6389,
+        "sd": 0.15,
+        "median": 0.6176,
         "iqr": [
-          0.5353,
-          0.7198
+          0.5762,
+          0.7116
         ],
         "cluster_ci95": [
-          0.5117,
-          0.6702
+          0.5781,
+          0.699
         ]
       }
     }
@@ -3467,68 +3467,68 @@
     },
     "GearBind (3D GNN)": {
       "n_eligible_clusters": 22,
-      "auc_dir": 0.6282,
-      "auc_impact": 0.6278,
-      "auc_ordinal": 0.5892,
-      "auc_selective_hit": 0.5947,
+      "auc_dir": 0.6872,
+      "auc_impact": 0.5902,
+      "auc_ordinal": 0.6217,
+      "auc_selective_hit": 0.6292,
       "sign": {
         "n_clusters": 20,
         "coverage": "20/22",
-        "mean": 0.6282,
-        "sd": 0.2625,
-        "median": 0.6624,
+        "mean": 0.6872,
+        "sd": 0.2012,
+        "median": 0.656,
         "iqr": [
-          0.546,
-          0.83
+          0.5893,
+          0.8549
         ],
         "cluster_ci95": [
-          0.5148,
-          0.7242
+          0.5981,
+          0.7702
         ]
       },
       "impact": {
         "n_clusters": 19,
         "coverage": "19/22",
-        "mean": 0.6278,
-        "sd": 0.1191,
-        "median": 0.6299,
+        "mean": 0.5902,
+        "sd": 0.0952,
+        "median": 0.6125,
         "iqr": [
-          0.5739,
-          0.686
+          0.5355,
+          0.6434
         ],
         "cluster_ci95": [
-          0.5734,
-          0.6745
+          0.5494,
+          0.6283
         ]
       },
       "ordinal": {
         "n_clusters": 20,
         "coverage": "20/22",
-        "mean": 0.5892,
-        "sd": 0.1782,
-        "median": 0.6015,
+        "mean": 0.6217,
+        "sd": 0.1495,
+        "median": 0.5906,
         "iqr": [
-          0.5246,
-          0.71
+          0.5551,
+          0.6925
         ],
         "cluster_ci95": [
-          0.504,
-          0.6606
+          0.5576,
+          0.685
         ]
       },
       "hit": {
         "n_clusters": 20,
         "coverage": "20/22",
-        "mean": 0.5947,
-        "sd": 0.1881,
-        "median": 0.6107,
+        "mean": 0.6292,
+        "sd": 0.1555,
+        "median": 0.5967,
         "iqr": [
-          0.5273,
-          0.7229
+          0.5613,
+          0.7076
         ],
         "cluster_ci95": [
-          0.5184,
-          0.6688
+          0.5644,
+          0.6925
         ]
       }
     }

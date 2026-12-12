@@ -113,9 +113,9 @@
         "n_pairs": 33333
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "auc_dir": 0.5351,
-        "auc_impact": 0.5373,
-        "auc_ordinal": 0.5233,
+        "auc_dir": 0.5244,
+        "auc_impact": 0.5326,
+        "auc_ordinal": 0.5155,
         "n_pairs": 33333
       }
     },
@@ -163,9 +163,9 @@
         "n_pairs": 28906
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "auc_dir": 0.5292,
-        "auc_impact": 0.5554,
-        "auc_ordinal": 0.517,
+        "auc_dir": 0.517,
+        "auc_impact": 0.5527,
+        "auc_ordinal": 0.5085,
         "n_pairs": 28906
       }
     },
@@ -213,9 +213,9 @@
         "n_pairs": 29634
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "auc_dir": 0.5183,
-        "auc_impact": 0.5626,
-        "auc_ordinal": 0.5084,
+        "auc_dir": 0.5044,
+        "auc_impact": 0.5625,
+        "auc_ordinal": 0.4991,
         "n_pairs": 29634
       }
     },
@@ -263,9 +263,9 @@
         "n_pairs": 31808
       },
       "LogiCA (1D Logit Cross-Attn)": {
-        "auc_dir": 0.5122,
-        "auc_impact": 0.5693,
-        "auc_ordinal": 0.507,
+        "auc_dir": 0.4999,
+        "auc_impact": 0.5704,
+        "auc_ordinal": 0.4979,
         "n_pairs": 31808
       }
     }
@@ -283,7 +283,7 @@
       "ProteinMPNN (3D ZS)": 0.5829,
       "ESMC-300M (3-State Hurdle)": 0.5322,
       "SaProt-650M (3-State Hurdle)": 0.4765,
-      "LogiCA (1D Logit Cross-Attn)": 0.5354
+      "LogiCA (1D Logit Cross-Attn)": 0.5194
     },
     "Canonical (<50% Ag, <80% Ab)": {
       "ESMC+AbLang2 (1D ZS)": 0.5119,
@@ -291,7 +291,7 @@
       "ProteinMPNN (3D ZS)": 0.5829,
       "ESMC-300M (3-State Hurdle)": 0.5789,
       "SaProt-650M (3-State Hurdle)": 0.4626,
-      "LogiCA (1D Logit Cross-Attn)": 0.5672
+      "LogiCA (1D Logit Cross-Attn)": 0.5595
     },
     "Ultra-Strict (<35% Ag, <70% Ab)": {
       "ESMC+AbLang2 (1D ZS)": 0.5119,
@@ -299,7 +299,7 @@
       "ProteinMPNN (3D ZS)": 0.5829,
       "ESMC-300M (3-State Hurdle)": 0.5608,
       "SaProt-650M (3-State Hurdle)": 0.4846,
-      "LogiCA (1D Logit Cross-Attn)": 0.5573
+      "LogiCA (1D Logit Cross-Attn)": 0.5534
     }
   },
   "part_c_wetlab_hit_selection_22_panels": {
@@ -404,14 +404,14 @@
     },
     "LogiCA (1D Logit Cross-Attn)": {
       "n_panels": 25,
-      "mean_spearman_rho": 0.0552,
-      "mean_top_binder_auc": 0.5089,
+      "mean_spearman_rho": 0.0537,
+      "mean_top_binder_auc": 0.4998,
       "random_hit_rate": 0.2141,
-      "precision_at_top20_pct": 0.2001,
-      "enrichment_factor_top20": 0.934,
-      "precision_at_top3": 0.1733,
-      "neutral_or_worse_fdr_top20": 0.755,
-      "mean_dpkd_over_median_top20": -0.1332
+      "precision_at_top20_pct": 0.1695,
+      "enrichment_factor_top20": 0.792,
+      "precision_at_top3": 0.1467,
+      "neutral_or_worse_fdr_top20": 0.7791,
+      "mean_dpkd_over_median_top20": -0.1667
     }
   }
 }

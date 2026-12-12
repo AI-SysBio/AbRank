@@ -24,11 +24,11 @@
 | **ESMC-300M (3-State Hurdle)** | `-0.100` | `0.457` | **`0.229`** | `1.07×` | `0.220` | `0.756` | `-0.165` |
 | **SaProt-650M (3-State Hurdle)** | `-0.069` | `0.482` | **`0.252`** | `1.18×` | `0.220` | `0.725` | `-0.181` |
 | **ANTIPASTI (Normal-Mode 3D CNN)** | `+0.113` | `0.545` | **`0.276`** | `1.29×` | `0.260` | `0.622` | `+0.001` |
-| **LogiCA (1D Logit Cross-Attn)** | `+0.055` | `0.509` | **`0.200`** | `0.93×` | `0.173` | `0.755` | `-0.133` |
+| **LogiCA (1D Logit Cross-Attn)** | `+0.054` | `0.500` | **`0.170`** | `0.79×` | `0.147` | `0.779` | `-0.167` |
 
 ## 3. Sensitivity to `(m_neu, m_imp)` Thresholds (`Ordinal AUC` & Leaderboard Stability)
 
-Leaderboard Spearman rank correlation vs. canonical `(0.30, 1.00)`: `{'neu_0.15_imp_0.50': 1.0, 'neu_0.20_imp_0.75': 0.9286, 'neu_0.30_imp_1.00': 1.0, 'neu_0.40_imp_1.25': 0.7143}`
+Leaderboard Spearman rank correlation vs. canonical `(0.30, 1.00)`: `{'neu_0.15_imp_0.50': 0.9833, 'neu_0.20_imp_0.75': 0.9333, 'neu_0.30_imp_1.00': 1.0, 'neu_0.40_imp_1.25': 0.85}`
 
 | Model | `(0.15, 0.50)` | `(0.20, 0.75)` | **Canonical `(0.30, 1.00)`** | `(0.40, 1.25)` |
 | :--- | :---: | :---: | :---: | :---: |
@@ -39,7 +39,7 @@ Leaderboard Spearman rank correlation vs. canonical `(0.30, 1.00)`: `{'neu_0.15_
 | **ESMC-300M (3-State Hurdle)** | `0.468` | `0.472` | `0.474` | `0.488` |
 | **SaProt-650M (3-State Hurdle)** | `0.467` | `0.469` | `0.468` | `0.480` |
 | **ANTIPASTI (Normal-Mode 3D CNN)** | `0.545` | `0.539` | `0.536` | `0.531` |
-| **LogiCA (1D Logit Cross-Attn)** | `0.523` | `0.517` | `0.508` | `0.507` |
+| **LogiCA (1D Logit Cross-Attn)** | `0.515` | `0.508` | `0.499` | `0.498` |
 
 ## 4. Sensitivity to Sequence-Identity Holdout Thresholds (`3-Class Ordinal AUC`)
 
@@ -50,4 +50,4 @@ Leaderboard Spearman rank correlation vs. canonical `(0.30, 1.00)`: `{'neu_0.15_
 | **ProteinMPNN (3D ZS)** | `0.583` | **`0.583`** | `0.583` |
 | **ESMC-300M (3-State Hurdle)** | `0.532` | **`0.579`** | `0.561` |
 | **SaProt-650M (3-State Hurdle)** | `0.476` | **`0.463`** | `0.485` |
-| **LogiCA (1D Logit Cross-Attn)** | `0.535` | **`0.567`** | `0.557` |
+| **LogiCA (1D Logit Cross-Attn)** | `0.519` | **`0.559`** | `0.553` |

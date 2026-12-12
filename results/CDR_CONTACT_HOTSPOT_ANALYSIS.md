@@ -23,4 +23,4 @@
 | **PRODIGY+SASA (WT 3D Energy ZS)** | Single-WT 3D Energy | **`0.615`** `[0.58, 0.66]` | `0.603` | **`0.585`** | `0.624` | `0.545` |
 | **ESM-IF1 (WT 3D Complex ZS)** | Single-WT 3D Inv. Fold | **`0.619`** `[0.58, 0.66]` | `0.603` | **`0.597`** | `0.617` | `0.558` |
 | **ANTIPASTI (WT 3D Normal-Mode CNN)** | Single-WT 3D Dynamics | **`0.612`** `[0.56, 0.66]` | `0.594` | **`0.575`** | `0.633` | `0.585` |
-| **LogiCA (1D Logit Cross-Attn)** | 3-State 1D Logit | **`0.555`** `[0.51, 0.60]` | `0.564` | **`0.548`** | `0.546` | `0.546` |
+| **LogiCA (1D Logit Cross-Attn)** | 3-State 1D Logit | **`0.559`** `[0.51, 0.61]` | `0.560` | **`0.543`** | `0.549` | `0.549` |
