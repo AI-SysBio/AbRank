@@ -677,9 +677,9 @@ def test_logica_antisymmetry_and_grad_flow() -> None:
 
     net_1d = _DualLMLogiCANet(ab_dim=64, ag_dim=48, odd_dim=16, even_dim=20)
     net_1d.eval()
-    assert 0.0 < float(torch.tanh(net_1d.gate_ab)) < 0.2
-    assert 0.0 < float(torch.tanh(net_1d.gate_ag)) < 0.2
-    assert 0.0 < float(torch.tanh(net_1d.gate_logit)) < 0.2
+    assert 0.0 < float(torch.tanh(net_1d.gate_ab).detach()) < 0.2
+    assert 0.0 < float(torch.tanh(net_1d.gate_ag).detach()) < 0.2
+    assert 0.0 < float(torch.tanh(net_1d.gate_logit).detach()) < 0.2
 
     with torch.no_grad():
         d_f, q_f = net_1d(ab1, ab2, ag1, ag2, xo, xe)
@@ -711,9 +711,9 @@ def test_logica_antisymmetry_and_grad_flow() -> None:
 
     # Explicit gate_init=0.0 remains supported when opted in
     net_zero = _DualLMLogiCANet(ab_dim=64, ag_dim=48, odd_dim=16, even_dim=20, gate_init=0.0)
-    assert float(torch.tanh(net_zero.gate_ab)) == 0.0
-    assert float(torch.tanh(net_zero.gate_ag)) == 0.0
-    assert float(torch.tanh(net_zero.gate_logit)) == 0.0
+    assert float(torch.tanh(net_zero.gate_ab).detach()) == 0.0
+    assert float(torch.tanh(net_zero.gate_ag).detach()) == 0.0
+    assert float(torch.tanh(net_zero.gate_logit).detach()) == 0.0
 
 
 def test_kaggle_data_dir_resolution(tmp_path: Path) -> None:

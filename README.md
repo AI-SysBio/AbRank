@@ -30,6 +30,8 @@ To standardize comparison across papers without sifting through dozens of sub-sp
 | **`AbRank-Generative`** (`--suite generative`) | **`1,354` Wet-Lab Generative AI Designs** (`20` panels, `5,069` pairs across `IgDesign`, `Origin1`, `BoltzGen_VHH`, `Germinal`, `AIntibody`, `Shanker`) | Conditional generative log-likelihood (`AbAgID,pred_score`) or 3-state DPO verifier (`pair_id,pred_diff`) | **`Generative Ordinal AUC`**, **`Precision@Top-20%`**, & **`Top-20% Regret` ($\Delta\text{p}K_d \downarrow$)** | **1D**: **`0.614` Ord** (`Biophys+AAC`), **`0.606` Ord / `0.686` Sign** (`ESMC 3-State`), **`0.236` Prec@20%** (`ESMC Binary DPO`)<br>**3D**: **`0.589` Ord / `0.252` Regret** (`AntiFold`), **`0.573` Ord / `0.635` Sign / `0.604` Imp** (`GearBind`), **`0.308` Prec@20%** (`ESM-IF1`) |
 | **`AbRank-Transfer`** (`--suite transfer`) | **Biochemical $\to$ Functional Adaptation** (`Viral IC50`, `RBD Escape`, `AbAgym 45-DMS`, `ELISA`, `ΔΔG`) | `0%` zero-shot vs. `10%` few-shot (`~200` target pairs) under 5-fold GroupCV | Per-Antigen Macro **3-Class Ordinal AUC** & **Sign AUC** | $IC_{50}$: `0.438` (`0%` ZS) $\to$ **`0.702` Ord / `0.808` Sign** ($L^2$-SP); SKEMPI $\Delta\Delta G$: **`0.625` Ord / `0.708` Sign** (`Adapter`) |
 
+> **Scope note (`30` open baselines vs. manuscript `31`):** This repository ships the full curation/evaluation pipeline and all **30 open published baselines** (reported in [`results/`](results/)). The [manuscript PDF](manuscript/AbRank_manuscript.pdf) additionally evaluates the companion 3D logit-graph model (`Node-LogiCA`) on the exact same benchmark splits and evaluator.
+
 ```bash
 # Score any pointwise (AbAgID, pred_score) or pairwise (pair_id, pred_diff) predictions in one command
 # (automatically uses local data/benchmark/, ABRANK_DATA_DIR, --data-dir, or --kaggle-dataset):
@@ -38,6 +40,22 @@ python -m abrank.evaluate --suite maturation --track wt-3d       --preds my_3d_p
 python -m abrank.evaluate --suite discovery                      --preds my_pointwise_scores.tsv
 python -m abrank.evaluate --suite generative                     --preds my_gen_loglik_or_verifier.tsv
 python -m abrank.evaluate --suite transfer                       --preds my_transfer_preds.tsv
+```
+
+**Expected `predictions.tsv` schema** (tab-separated; higher score always means tighter binding / stronger potency):
+
+```tsv
+# Option A — Pairwise predictions (`pred_impact` optional; defaults to |pred_diff|)
+pair_id	pred_diff	pred_impact
+L1_AgClust-001_00001	+0.84	0.92
+L1_AgClust-001_00002	-0.11	0.15
+```
+
+```tsv
+# Option B — Pointwise predictions (works directly on all 4 suites, including panels & pairwise tasks)
+AbAgID	pred_score
+ABAG_000142	8.73
+ABAG_000143	7.12
 ```
 
 ---
