@@ -2,7 +2,7 @@
 """Stage a clean Kaggle dataset upload directory for AbRank v2.
 
 Packages:
-  1. `benchmark/`     — Full curated `data/benchmark/` release (4 `assays_*.tsv`, all 5 zero-leakage
+  1. `benchmark/`     — Full curated `data/benchmark/` release (4 `assays_*.tsv`, all 5 grouped
                         3-state split suites, deduplicated FASTAs, and summary JSON/MD; ~802 MB)
   2. `metadata/`      — Complete `metadata/` directory (Croissant 1.0, `sources_manifest.yaml`,
                         `cofolding_manifest.tsv`, antigen catalog, PDB mappings, constructs; ~0.6 MB)
@@ -47,29 +47,9 @@ def _human_size(n_bytes: int) -> str:
 
 
 def build_dataset_metadata(slug: str, title: str) -> dict:
-    return {
-        "title": title,
-        "id": slug,
-        "licenses": [{"name": "CC-BY-NC-SA-4.0"}],
-        "subtitle": "Sequence- and Lineage-Disjoint 3-State Antibody-Antigen Affinity Ranking Benchmark (v2)",
-        "description": (
-            "AbRank v2 is a standardized, sequence- and lineage-disjoint (<50% antigen identity, "
-            "<80% antibody clonal-lineage identity) benchmark for antibody-antigen and single-domain "
-            "nanobody (VHH) affinity ranking across 4 Core Community Suites: AbRank-Maturation "
-            "(22-cluster LOACO local L1-L3 edits), AbRank-Discovery (25 unfiltered continuous panels + VHH), "
-            "AbRank-Generative (1,354 wet-lab generative AI designs), and AbRank-Transfer (Viral IC50, "
-            "RBD Escape, ELISA, DDG, and AbAgym DMS). See https://github.com/AI-SysBio/AbRank for full "
-            "code, evaluation CLI (`python -m abrank.evaluate`), and curation scripts, and "
-            "https://github.com/AI-SysBio/LogiCA/tree/main/applications/antibodies-abrank for the AbLang2 + ESM-2 LogiCA baseline."
-        ),
-        "keywords": [
-            "biology",
-            "chemistry",
-            "computer science",
-            "deep learning",
-            "healthcare",
-        ],
-    }
+    path = Path(__file__).resolve().parents[1] / "metadata" / "kaggle-dataset-metadata.json"
+    metadata = json.loads(path.read_text(encoding="utf-8"))
+    return dict(metadata, id=slug, title=title)
 
 
 def main() -> None:
@@ -101,7 +81,7 @@ def main() -> None:
     parser.add_argument(
         "--title",
         type=str,
-        default="AbRank: Antibody Affinity Ranking",
+        default="AbRank: Antibody–Antigen Binding Prediction",
         help="Kaggle dataset title.",
     )
     parser.add_argument(

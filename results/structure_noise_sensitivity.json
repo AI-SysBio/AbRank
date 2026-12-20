@@ -1,9 +1,10 @@
 {
   "n_cocrystal_clusters": 20,
   "n_scaffolds": 47,
+  "n_structural_models": 10,
   "regimes": {
     "native_cocrystal": {
-      "title": "Native WT Co-Crystal (0.0 \u00c5, True Epitope)",
+      "title": "Native WT Co-Crystal (0.0 Å, True Epitope)",
       "geometry_vs_native": {
         "DockQ": 1.0,
         "fnat": 1.0,
@@ -11,7 +12,7 @@
         "LRMSD": 0.0
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.6017,
@@ -78,7 +79,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.6194,
           "auc_impact": 0.6237,
@@ -145,7 +146,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.7013,
           "auc_impact": 0.6212,
@@ -209,73 +210,6 @@
             "cluster_ci95": [
               0.5786,
               0.7023
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.6406,
-          "auc_impact": 0.6165,
-          "auc_ordinal": 0.5875,
-          "auc_selective_hit": 0.5962,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.6406,
-            "sd": 0.2355,
-            "median": 0.611,
-            "iqr": [
-              0.5534,
-              0.7562
-            ],
-            "cluster_ci95": [
-              0.5411,
-              0.7507
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.6165,
-            "sd": 0.0889,
-            "median": 0.6321,
-            "iqr": [
-              0.5288,
-              0.6782
-            ],
-            "cluster_ci95": [
-              0.5749,
-              0.6598
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5875,
-            "sd": 0.1797,
-            "median": 0.5668,
-            "iqr": [
-              0.5292,
-              0.6621
-            ],
-            "cluster_ci95": [
-              0.508,
-              0.6682
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5962,
-            "sd": 0.1885,
-            "median": 0.5726,
-            "iqr": [
-              0.5338,
-              0.6779
-            ],
-            "cluster_ci95": [
-              0.5148,
-              0.6807
             ]
           }
         },
@@ -346,144 +280,479 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.7179,
-          "auc_impact": 0.6331,
-          "auc_ordinal": 0.6514,
-          "auc_selective_hit": 0.6624,
+          "auc_dir": 0.6406,
+          "auc_impact": 0.6165,
+          "auc_ordinal": 0.5875,
+          "auc_selective_hit": 0.5962,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.7179,
-            "sd": 0.2139,
-            "median": 0.7486,
+            "mean": 0.6406,
+            "sd": 0.2355,
+            "median": 0.611,
             "iqr": [
-              0.5458,
-              0.8498
+              0.5534,
+              0.7562
             ],
             "cluster_ci95": [
-              0.6226,
-              0.8147
+              0.5411,
+              0.7507
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6331,
-            "sd": 0.1023,
-            "median": 0.6196,
+            "mean": 0.6165,
+            "sd": 0.0889,
+            "median": 0.6321,
             "iqr": [
-              0.5905,
-              0.7101
+              0.5288,
+              0.6782
             ],
             "cluster_ci95": [
-              0.5842,
-              0.6798
+              0.5749,
+              0.6598
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6514,
-            "sd": 0.1565,
-            "median": 0.6549,
+            "mean": 0.5875,
+            "sd": 0.1797,
+            "median": 0.5668,
             "iqr": [
-              0.5243,
-              0.7214
+              0.5292,
+              0.6621
             ],
             "cluster_ci95": [
-              0.5827,
-              0.7228
+              0.508,
+              0.6682
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6624,
-            "sd": 0.163,
-            "median": 0.6645,
+            "mean": 0.5962,
+            "sd": 0.1885,
+            "median": 0.5726,
             "iqr": [
-              0.526,
-              0.7411
+              0.5338,
+              0.6779
             ],
             "cluster_ci95": [
-              0.5897,
-              0.7378
+              0.5148,
+              0.6807
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "SaProt-650M (3D-Token ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.67,
-          "auc_impact": 0.6318,
-          "auc_ordinal": 0.6072,
-          "auc_selective_hit": 0.6152,
+          "auc_dir": 0.5294,
+          "auc_impact": 0.5411,
+          "auc_ordinal": 0.5304,
+          "auc_selective_hit": 0.5309,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.67,
-            "sd": 0.171,
-            "median": 0.6661,
+            "mean": 0.5294,
+            "sd": 0.2175,
+            "median": 0.483,
             "iqr": [
-              0.5617,
-              0.7298
+              0.4267,
+              0.6708
             ],
             "cluster_ci95": [
-              0.5914,
-              0.7471
+              0.4319,
+              0.6286
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6318,
-            "sd": 0.0863,
-            "median": 0.6332,
+            "mean": 0.5411,
+            "sd": 0.0923,
+            "median": 0.5559,
             "iqr": [
-              0.5645,
-              0.6843
+              0.5363,
+              0.6015
             ],
             "cluster_ci95": [
-              0.5923,
-              0.6712
+              0.4968,
+              0.5813
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6072,
-            "sd": 0.1228,
-            "median": 0.6053,
+            "mean": 0.5304,
+            "sd": 0.149,
+            "median": 0.4907,
             "iqr": [
-              0.5445,
-              0.6516
+              0.4525,
+              0.6251
             ],
             "cluster_ci95": [
-              0.5527,
-              0.6632
+              0.4619,
+              0.596
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6152,
-            "sd": 0.1286,
-            "median": 0.6117,
+            "mean": 0.5309,
+            "sd": 0.1585,
+            "median": 0.4894,
             "iqr": [
-              0.5477,
-              0.667
+              0.449,
+              0.6331
             ],
             "cluster_ci95": [
-              0.5563,
-              0.6731
+              0.4577,
+              0.6057
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6276,
+          "auc_impact": 0.5858,
+          "auc_ordinal": 0.596,
+          "auc_selective_hit": 0.5998,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6276,
+            "sd": 0.2444,
+            "median": 0.6192,
+            "iqr": [
+              0.4516,
+              0.8118
+            ],
+            "cluster_ci95": [
+              0.5194,
+              0.7344
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5858,
+            "sd": 0.1051,
+            "median": 0.5583,
+            "iqr": [
+              0.5264,
+              0.6646
+            ],
+            "cluster_ci95": [
+              0.5384,
+              0.6374
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.596,
+            "sd": 0.1842,
+            "median": 0.5677,
+            "iqr": [
+              0.4709,
+              0.6906
+            ],
+            "cluster_ci95": [
+              0.5128,
+              0.6737
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5998,
+            "sd": 0.1913,
+            "median": 0.5758,
+            "iqr": [
+              0.468,
+              0.7086
+            ],
+            "cluster_ci95": [
+              0.5181,
+              0.6892
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.7169,
+          "auc_impact": 0.6336,
+          "auc_ordinal": 0.6516,
+          "auc_selective_hit": 0.6623,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.7169,
+            "sd": 0.2148,
+            "median": 0.7486,
+            "iqr": [
+              0.5404,
+              0.8498
+            ],
+            "cluster_ci95": [
+              0.6218,
+              0.8144
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6336,
+            "sd": 0.1009,
+            "median": 0.6196,
+            "iqr": [
+              0.5917,
+              0.7101
+            ],
+            "cluster_ci95": [
+              0.586,
+              0.6796
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6516,
+            "sd": 0.157,
+            "median": 0.6549,
+            "iqr": [
+              0.523,
+              0.7214
+            ],
+            "cluster_ci95": [
+              0.5828,
+              0.7231
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6623,
+            "sd": 0.1636,
+            "median": 0.6645,
+            "iqr": [
+              0.5241,
+              0.7411
+            ],
+            "cluster_ci95": [
+              0.5892,
+              0.7379
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6413,
+          "auc_impact": 0.6316,
+          "auc_ordinal": 0.5806,
+          "auc_selective_hit": 0.588,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6413,
+            "sd": 0.1729,
+            "median": 0.6388,
+            "iqr": [
+              0.5747,
+              0.7397
+            ],
+            "cluster_ci95": [
+              0.5614,
+              0.7176
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6316,
+            "sd": 0.1031,
+            "median": 0.6305,
+            "iqr": [
+              0.5635,
+              0.6925
+            ],
+            "cluster_ci95": [
+              0.5844,
+              0.6784
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5806,
+            "sd": 0.1314,
+            "median": 0.5804,
+            "iqr": [
+              0.5411,
+              0.6484
+            ],
+            "cluster_ci95": [
+              0.5209,
+              0.6419
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.588,
+            "sd": 0.1385,
+            "median": 0.5867,
+            "iqr": [
+              0.5442,
+              0.6614
+            ],
+            "cluster_ci95": [
+              0.5256,
+              0.6475
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5928,
+          "auc_impact": 0.5701,
+          "auc_ordinal": 0.5631,
+          "auc_selective_hit": 0.5663,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5928,
+            "sd": 0.1737,
+            "median": 0.5644,
+            "iqr": [
+              0.4875,
+              0.7287
+            ],
+            "cluster_ci95": [
+              0.5122,
+              0.6748
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5701,
+            "sd": 0.1151,
+            "median": 0.5804,
+            "iqr": [
+              0.5046,
+              0.6539
+            ],
+            "cluster_ci95": [
+              0.5185,
+              0.6225
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5631,
+            "sd": 0.1091,
+            "median": 0.5382,
+            "iqr": [
+              0.479,
+              0.6391
+            ],
+            "cluster_ci95": [
+              0.5126,
+              0.6141
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5663,
+            "sd": 0.1154,
+            "median": 0.5422,
+            "iqr": [
+              0.4805,
+              0.6426
+            ],
+            "cluster_ci95": [
+              0.5185,
+              0.6199
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.7693,
+          "auc_impact": 0.6336,
+          "auc_ordinal": 0.6861,
+          "auc_selective_hit": 0.6978,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.7693,
+            "sd": 0.1611,
+            "median": 0.775,
+            "iqr": [
+              0.6569,
+              0.8994
+            ],
+            "cluster_ci95": [
+              0.6942,
+              0.8424
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6336,
+            "sd": 0.0817,
+            "median": 0.6465,
+            "iqr": [
+              0.5834,
+              0.6789
+            ],
+            "cluster_ci95": [
+              0.597,
+              0.6716
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6861,
+            "sd": 0.1287,
+            "median": 0.6706,
+            "iqr": [
+              0.6019,
+              0.7746
+            ],
+            "cluster_ci95": [
+              0.629,
+              0.7442
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6978,
+            "sd": 0.1331,
+            "median": 0.685,
+            "iqr": [
+              0.6109,
+              0.7972
+            ],
+            "cluster_ci95": [
+              0.6391,
+              0.7599
             ]
           }
         }
       }
     },
     "local_noise_0p5A": {
-      "title": "Local Contact Jitter (0.5 \u00c5, 3\u00b0)",
+      "title": "Local Contact Jitter (0.5 Å, 3°)",
       "geometry_vs_native": {
         "DockQ": 0.93,
         "fnat": 0.893,
@@ -491,7 +760,7 @@
         "LRMSD": 0.52
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.604,
@@ -558,7 +827,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.6172,
           "auc_impact": 0.6248,
@@ -625,7 +894,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.6527,
           "auc_impact": 0.6326,
@@ -689,73 +958,6 @@
             "cluster_ci95": [
               0.5479,
               0.6785
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.6431,
-          "auc_impact": 0.5897,
-          "auc_ordinal": 0.6016,
-          "auc_selective_hit": 0.609,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.6431,
-            "sd": 0.1995,
-            "median": 0.5799,
-            "iqr": [
-              0.5188,
-              0.8172
-            ],
-            "cluster_ci95": [
-              0.562,
-              0.7379
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.5897,
-            "sd": 0.0853,
-            "median": 0.5909,
-            "iqr": [
-              0.5337,
-              0.6107
-            ],
-            "cluster_ci95": [
-              0.5498,
-              0.6303
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.6016,
-            "sd": 0.1414,
-            "median": 0.5455,
-            "iqr": [
-              0.511,
-              0.7209
-            ],
-            "cluster_ci95": [
-              0.5415,
-              0.6662
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.609,
-            "sd": 0.15,
-            "median": 0.5504,
-            "iqr": [
-              0.5123,
-              0.7362
-            ],
-            "cluster_ci95": [
-              0.5445,
-              0.681
             ]
           }
         },
@@ -826,144 +1028,479 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6912,
-          "auc_impact": 0.6263,
-          "auc_ordinal": 0.6342,
-          "auc_selective_hit": 0.6445,
+          "auc_dir": 0.6431,
+          "auc_impact": 0.5897,
+          "auc_ordinal": 0.6016,
+          "auc_selective_hit": 0.609,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6912,
-            "sd": 0.1962,
-            "median": 0.6958,
+            "mean": 0.6431,
+            "sd": 0.1995,
+            "median": 0.5799,
             "iqr": [
-              0.6088,
-              0.8098
+              0.5188,
+              0.8172
             ],
             "cluster_ci95": [
-              0.6007,
-              0.7811
+              0.562,
+              0.7379
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6263,
-            "sd": 0.0942,
-            "median": 0.6288,
+            "mean": 0.5897,
+            "sd": 0.0853,
+            "median": 0.5909,
             "iqr": [
-              0.577,
-              0.6852
+              0.5337,
+              0.6107
             ],
             "cluster_ci95": [
-              0.5827,
-              0.669
+              0.5498,
+              0.6303
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6342,
-            "sd": 0.1319,
-            "median": 0.6241,
+            "mean": 0.6016,
+            "sd": 0.1414,
+            "median": 0.5455,
             "iqr": [
-              0.5742,
-              0.7221
+              0.511,
+              0.7209
             ],
             "cluster_ci95": [
-              0.5773,
-              0.6922
+              0.5415,
+              0.6662
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6445,
-            "sd": 0.1388,
-            "median": 0.6341,
+            "mean": 0.609,
+            "sd": 0.15,
+            "median": 0.5504,
             "iqr": [
-              0.5809,
-              0.7406
+              0.5123,
+              0.7362
             ],
             "cluster_ci95": [
-              0.58,
-              0.7066
+              0.5445,
+              0.681
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "SaProt-650M (3D-Token ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6444,
-          "auc_impact": 0.6273,
-          "auc_ordinal": 0.5951,
-          "auc_selective_hit": 0.6013,
+          "auc_dir": 0.4978,
+          "auc_impact": 0.5467,
+          "auc_ordinal": 0.5024,
+          "auc_selective_hit": 0.5027,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6444,
-            "sd": 0.1718,
-            "median": 0.6435,
+            "mean": 0.4978,
+            "sd": 0.2154,
+            "median": 0.4283,
             "iqr": [
-              0.5429,
-              0.7489
+              0.3725,
+              0.6309
             ],
             "cluster_ci95": [
-              0.5614,
-              0.7213
+              0.4039,
+              0.5973
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6273,
-            "sd": 0.0902,
-            "median": 0.6254,
+            "mean": 0.5467,
+            "sd": 0.0756,
+            "median": 0.5547,
             "iqr": [
-              0.5721,
-              0.6954
+              0.5286,
+              0.603
             ],
             "cluster_ci95": [
-              0.5879,
-              0.6699
+              0.5107,
+              0.5797
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5951,
-            "sd": 0.1132,
-            "median": 0.5846,
+            "mean": 0.5024,
+            "sd": 0.1485,
+            "median": 0.4612,
             "iqr": [
-              0.5273,
-              0.6885
+              0.4087,
+              0.5847
             ],
             "cluster_ci95": [
-              0.5431,
-              0.6477
+              0.4379,
+              0.5712
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6013,
-            "sd": 0.1207,
-            "median": 0.5932,
+            "mean": 0.5027,
+            "sd": 0.1573,
+            "median": 0.4587,
             "iqr": [
-              0.5285,
-              0.6889
+              0.402,
+              0.593
             ],
             "cluster_ci95": [
-              0.5434,
-              0.6568
+              0.4355,
+              0.578
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6082,
+          "auc_impact": 0.5788,
+          "auc_ordinal": 0.5772,
+          "auc_selective_hit": 0.5808,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6082,
+            "sd": 0.2148,
+            "median": 0.5878,
+            "iqr": [
+              0.4906,
+              0.7332
+            ],
+            "cluster_ci95": [
+              0.5102,
+              0.7042
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5788,
+            "sd": 0.1321,
+            "median": 0.5638,
+            "iqr": [
+              0.4966,
+              0.6765
+            ],
+            "cluster_ci95": [
+              0.5174,
+              0.6428
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5772,
+            "sd": 0.155,
+            "median": 0.5503,
+            "iqr": [
+              0.4977,
+              0.6511
+            ],
+            "cluster_ci95": [
+              0.5044,
+              0.6478
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5808,
+            "sd": 0.1616,
+            "median": 0.5577,
+            "iqr": [
+              0.4968,
+              0.6569
+            ],
+            "cluster_ci95": [
+              0.509,
+              0.6584
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6919,
+          "auc_impact": 0.6275,
+          "auc_ordinal": 0.6346,
+          "auc_selective_hit": 0.6449,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6919,
+            "sd": 0.1975,
+            "median": 0.6982,
+            "iqr": [
+              0.6267,
+              0.8089
+            ],
+            "cluster_ci95": [
+              0.6013,
+              0.7827
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6275,
+            "sd": 0.0943,
+            "median": 0.6212,
+            "iqr": [
+              0.5762,
+              0.6888
+            ],
+            "cluster_ci95": [
+              0.5841,
+              0.67
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6346,
+            "sd": 0.1321,
+            "median": 0.6219,
+            "iqr": [
+              0.5773,
+              0.7253
+            ],
+            "cluster_ci95": [
+              0.5777,
+              0.6935
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6449,
+            "sd": 0.139,
+            "median": 0.6312,
+            "iqr": [
+              0.585,
+              0.7436
+            ],
+            "cluster_ci95": [
+              0.5803,
+              0.7074
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6299,
+          "auc_impact": 0.6034,
+          "auc_ordinal": 0.5819,
+          "auc_selective_hit": 0.5885,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6299,
+            "sd": 0.1304,
+            "median": 0.6154,
+            "iqr": [
+              0.5581,
+              0.6703
+            ],
+            "cluster_ci95": [
+              0.574,
+              0.6918
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6034,
+            "sd": 0.083,
+            "median": 0.6217,
+            "iqr": [
+              0.5604,
+              0.6537
+            ],
+            "cluster_ci95": [
+              0.5654,
+              0.6426
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5819,
+            "sd": 0.0943,
+            "median": 0.5755,
+            "iqr": [
+              0.5268,
+              0.6111
+            ],
+            "cluster_ci95": [
+              0.5428,
+              0.6283
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5885,
+            "sd": 0.1002,
+            "median": 0.5757,
+            "iqr": [
+              0.5305,
+              0.6192
+            ],
+            "cluster_ci95": [
+              0.5468,
+              0.6383
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.59,
+          "auc_impact": 0.5626,
+          "auc_ordinal": 0.5654,
+          "auc_selective_hit": 0.5685,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.59,
+            "sd": 0.1984,
+            "median": 0.6121,
+            "iqr": [
+              0.4812,
+              0.7081
+            ],
+            "cluster_ci95": [
+              0.4983,
+              0.6776
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5626,
+            "sd": 0.1327,
+            "median": 0.5807,
+            "iqr": [
+              0.4962,
+              0.63
+            ],
+            "cluster_ci95": [
+              0.5033,
+              0.6238
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5654,
+            "sd": 0.1249,
+            "median": 0.5599,
+            "iqr": [
+              0.4882,
+              0.6432
+            ],
+            "cluster_ci95": [
+              0.5094,
+              0.6236
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5685,
+            "sd": 0.1327,
+            "median": 0.5666,
+            "iqr": [
+              0.487,
+              0.6576
+            ],
+            "cluster_ci95": [
+              0.5132,
+              0.6294
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.7452,
+          "auc_impact": 0.6299,
+          "auc_ordinal": 0.6715,
+          "auc_selective_hit": 0.6822,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.7452,
+            "sd": 0.1893,
+            "median": 0.7916,
+            "iqr": [
+              0.62,
+              0.9164
+            ],
+            "cluster_ci95": [
+              0.6553,
+              0.8305
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6299,
+            "sd": 0.0946,
+            "median": 0.6235,
+            "iqr": [
+              0.5721,
+              0.6655
+            ],
+            "cluster_ci95": [
+              0.5881,
+              0.6745
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6715,
+            "sd": 0.1469,
+            "median": 0.679,
+            "iqr": [
+              0.5787,
+              0.7687
+            ],
+            "cluster_ci95": [
+              0.6064,
+              0.7383
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6822,
+            "sd": 0.1519,
+            "median": 0.6873,
+            "iqr": [
+              0.587,
+              0.7855
+            ],
+            "cluster_ci95": [
+              0.614,
+              0.7542
             ]
           }
         }
       }
     },
     "local_noise_1p0A": {
-      "title": "Local Contact Jitter (1.0 \u00c5, 7\u00b0)",
+      "title": "Local Contact Jitter (1.0 Å, 7°)",
       "geometry_vs_native": {
         "DockQ": 0.841,
         "fnat": 0.834,
@@ -971,7 +1508,7 @@
         "LRMSD": 1.05
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.5974,
@@ -1038,7 +1575,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.6122,
           "auc_impact": 0.6146,
@@ -1105,7 +1642,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.4822,
           "auc_impact": 0.5755,
@@ -1169,73 +1706,6 @@
             "cluster_ci95": [
               0.4215,
               0.5491
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.5979,
-          "auc_impact": 0.574,
-          "auc_ordinal": 0.5654,
-          "auc_selective_hit": 0.5701,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5979,
-            "sd": 0.2299,
-            "median": 0.5942,
-            "iqr": [
-              0.3708,
-              0.8061
-            ],
-            "cluster_ci95": [
-              0.4927,
-              0.7016
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.574,
-            "sd": 0.093,
-            "median": 0.5571,
-            "iqr": [
-              0.5143,
-              0.6481
-            ],
-            "cluster_ci95": [
-              0.5296,
-              0.6166
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5654,
-            "sd": 0.153,
-            "median": 0.5574,
-            "iqr": [
-              0.4295,
-              0.6996
-            ],
-            "cluster_ci95": [
-              0.4942,
-              0.6311
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5701,
-            "sd": 0.162,
-            "median": 0.5628,
-            "iqr": [
-              0.4271,
-              0.7075
-            ],
-            "cluster_ci95": [
-              0.4993,
-              0.6431
             ]
           }
         },
@@ -1306,144 +1776,479 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.5898,
-          "auc_impact": 0.6227,
-          "auc_ordinal": 0.5594,
-          "auc_selective_hit": 0.564,
+          "auc_dir": 0.5979,
+          "auc_impact": 0.574,
+          "auc_ordinal": 0.5654,
+          "auc_selective_hit": 0.5701,
           "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5898,
-            "sd": 0.1863,
-            "median": 0.6307,
-            "iqr": [
-              0.4299,
-              0.684
-            ],
-            "cluster_ci95": [
-              0.5081,
-              0.6739
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.6227,
-            "sd": 0.0945,
-            "median": 0.6429,
-            "iqr": [
-              0.5592,
-              0.6667
-            ],
-            "cluster_ci95": [
-              0.58,
-              0.6664
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5594,
-            "sd": 0.1337,
-            "median": 0.5761,
-            "iqr": [
-              0.4582,
-              0.6192
-            ],
-            "cluster_ci95": [
-              0.5001,
-              0.6191
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.564,
-            "sd": 0.1407,
-            "median": 0.5827,
-            "iqr": [
-              0.4536,
-              0.6307
-            ],
-            "cluster_ci95": [
-              0.4996,
-              0.629
-            ]
-          }
-        },
-        "GearBind (3D GNN)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.6372,
-          "auc_impact": 0.6221,
-          "auc_ordinal": 0.5922,
-          "auc_selective_hit": 0.5979,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.6372,
-            "sd": 0.2365,
-            "median": 0.5907,
-            "iqr": [
-              0.5453,
-              0.8331
-            ],
-            "cluster_ci95": [
-              0.5241,
-              0.7371
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.6221,
-            "sd": 0.0958,
-            "median": 0.5966,
-            "iqr": [
-              0.5642,
-              0.6832
-            ],
-            "cluster_ci95": [
-              0.58,
-              0.668
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5922,
-            "sd": 0.1824,
-            "median": 0.5531,
-            "iqr": [
-              0.5333,
-              0.6918
-            ],
-            "cluster_ci95": [
-              0.5092,
-              0.6742
-            ]
-          },
-          "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
             "mean": 0.5979,
-            "sd": 0.1889,
-            "median": 0.5602,
+            "sd": 0.2299,
+            "median": 0.5942,
             "iqr": [
-              0.5349,
-              0.6954
+              0.3708,
+              0.8061
             ],
             "cluster_ci95": [
-              0.5101,
-              0.6808
+              0.4927,
+              0.7016
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.574,
+            "sd": 0.093,
+            "median": 0.5571,
+            "iqr": [
+              0.5143,
+              0.6481
+            ],
+            "cluster_ci95": [
+              0.5296,
+              0.6166
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5654,
+            "sd": 0.153,
+            "median": 0.5574,
+            "iqr": [
+              0.4295,
+              0.6996
+            ],
+            "cluster_ci95": [
+              0.4942,
+              0.6311
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5701,
+            "sd": 0.162,
+            "median": 0.5628,
+            "iqr": [
+              0.4271,
+              0.7075
+            ],
+            "cluster_ci95": [
+              0.4993,
+              0.6431
+            ]
+          }
+        },
+        "SaProt-650M (3D-Token ZS)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5278,
+          "auc_impact": 0.5396,
+          "auc_ordinal": 0.5219,
+          "auc_selective_hit": 0.5238,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5278,
+            "sd": 0.2051,
+            "median": 0.4904,
+            "iqr": [
+              0.4194,
+              0.6534
+            ],
+            "cluster_ci95": [
+              0.4403,
+              0.6217
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5396,
+            "sd": 0.0892,
+            "median": 0.5495,
+            "iqr": [
+              0.528,
+              0.6012
+            ],
+            "cluster_ci95": [
+              0.4943,
+              0.576
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5219,
+            "sd": 0.1434,
+            "median": 0.4947,
+            "iqr": [
+              0.4519,
+              0.5918
+            ],
+            "cluster_ci95": [
+              0.4584,
+              0.5883
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5238,
+            "sd": 0.1517,
+            "median": 0.494,
+            "iqr": [
+              0.4466,
+              0.6043
+            ],
+            "cluster_ci95": [
+              0.4562,
+              0.598
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6179,
+          "auc_impact": 0.5624,
+          "auc_ordinal": 0.5871,
+          "auc_selective_hit": 0.59,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6179,
+            "sd": 0.2443,
+            "median": 0.5734,
+            "iqr": [
+              0.4656,
+              0.7984
+            ],
+            "cluster_ci95": [
+              0.5037,
+              0.7283
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5624,
+            "sd": 0.1372,
+            "median": 0.5183,
+            "iqr": [
+              0.4735,
+              0.6562
+            ],
+            "cluster_ci95": [
+              0.4975,
+              0.6233
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5871,
+            "sd": 0.1922,
+            "median": 0.5388,
+            "iqr": [
+              0.4698,
+              0.6736
+            ],
+            "cluster_ci95": [
+              0.4954,
+              0.6716
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.59,
+            "sd": 0.1983,
+            "median": 0.5436,
+            "iqr": [
+              0.4693,
+              0.6794
+            ],
+            "cluster_ci95": [
+              0.5074,
+              0.6829
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5924,
+          "auc_impact": 0.6212,
+          "auc_ordinal": 0.562,
+          "auc_selective_hit": 0.5666,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5924,
+            "sd": 0.1829,
+            "median": 0.6246,
+            "iqr": [
+              0.4497,
+              0.68
+            ],
+            "cluster_ci95": [
+              0.5118,
+              0.6752
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6212,
+            "sd": 0.0929,
+            "median": 0.6345,
+            "iqr": [
+              0.5568,
+              0.6638
+            ],
+            "cluster_ci95": [
+              0.5793,
+              0.6643
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.562,
+            "sd": 0.1308,
+            "median": 0.5739,
+            "iqr": [
+              0.4722,
+              0.616
+            ],
+            "cluster_ci95": [
+              0.5042,
+              0.6206
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5666,
+            "sd": 0.1375,
+            "median": 0.5799,
+            "iqr": [
+              0.4686,
+              0.6272
+            ],
+            "cluster_ci95": [
+              0.5031,
+              0.6295
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5772,
+          "auc_impact": 0.6135,
+          "auc_ordinal": 0.5531,
+          "auc_selective_hit": 0.5574,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5772,
+            "sd": 0.228,
+            "median": 0.5971,
+            "iqr": [
+              0.4602,
+              0.7225
+            ],
+            "cluster_ci95": [
+              0.4748,
+              0.6792
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6135,
+            "sd": 0.0882,
+            "median": 0.6239,
+            "iqr": [
+              0.5323,
+              0.6779
+            ],
+            "cluster_ci95": [
+              0.5732,
+              0.6541
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5531,
+            "sd": 0.1692,
+            "median": 0.5553,
+            "iqr": [
+              0.4822,
+              0.6326
+            ],
+            "cluster_ci95": [
+              0.4765,
+              0.6291
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5574,
+            "sd": 0.1772,
+            "median": 0.561,
+            "iqr": [
+              0.4798,
+              0.6474
+            ],
+            "cluster_ci95": [
+              0.4775,
+              0.6405
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5838,
+          "auc_impact": 0.5553,
+          "auc_ordinal": 0.5573,
+          "auc_selective_hit": 0.5595,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5838,
+            "sd": 0.1783,
+            "median": 0.5828,
+            "iqr": [
+              0.4745,
+              0.6933
+            ],
+            "cluster_ci95": [
+              0.5046,
+              0.665
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5553,
+            "sd": 0.1235,
+            "median": 0.5557,
+            "iqr": [
+              0.4926,
+              0.6408
+            ],
+            "cluster_ci95": [
+              0.4986,
+              0.6093
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5573,
+            "sd": 0.1092,
+            "median": 0.5414,
+            "iqr": [
+              0.4973,
+              0.6344
+            ],
+            "cluster_ci95": [
+              0.5088,
+              0.6085
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5595,
+            "sd": 0.1148,
+            "median": 0.546,
+            "iqr": [
+              0.4934,
+              0.6472
+            ],
+            "cluster_ci95": [
+              0.5113,
+              0.6128
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6839,
+          "auc_impact": 0.6309,
+          "auc_ordinal": 0.6354,
+          "auc_selective_hit": 0.6425,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6839,
+            "sd": 0.2504,
+            "median": 0.6734,
+            "iqr": [
+              0.5872,
+              0.8984
+            ],
+            "cluster_ci95": [
+              0.5687,
+              0.7947
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6309,
+            "sd": 0.0868,
+            "median": 0.6317,
+            "iqr": [
+              0.578,
+              0.669
+            ],
+            "cluster_ci95": [
+              0.5931,
+              0.6712
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6354,
+            "sd": 0.1914,
+            "median": 0.606,
+            "iqr": [
+              0.5575,
+              0.775
+            ],
+            "cluster_ci95": [
+              0.5461,
+              0.7207
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6425,
+            "sd": 0.1979,
+            "median": 0.6195,
+            "iqr": [
+              0.5628,
+              0.7949
+            ],
+            "cluster_ci95": [
+              0.5534,
+              0.7327
             ]
           }
         }
       }
     },
     "local_noise_2p0A": {
-      "title": "Local Contact Jitter (2.0 \u00c5, 14\u00b0)",
+      "title": "Local Contact Jitter (2.0 Å, 14°)",
       "geometry_vs_native": {
         "DockQ": 0.658,
         "fnat": 0.659,
@@ -1451,7 +2256,7 @@
         "LRMSD": 2.08
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.5737,
@@ -1518,7 +2323,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5894,
           "auc_impact": 0.6138,
@@ -1585,7 +2390,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.4223,
           "auc_impact": 0.5854,
@@ -1649,73 +2454,6 @@
             "cluster_ci95": [
               0.3869,
               0.5161
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.4664,
-          "auc_impact": 0.5677,
-          "auc_ordinal": 0.4593,
-          "auc_selective_hit": 0.458,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4664,
-            "sd": 0.1877,
-            "median": 0.4713,
-            "iqr": [
-              0.3664,
-              0.5617
-            ],
-            "cluster_ci95": [
-              0.3809,
-              0.5528
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.5677,
-            "sd": 0.1048,
-            "median": 0.5767,
-            "iqr": [
-              0.5288,
-              0.6452
-            ],
-            "cluster_ci95": [
-              0.5156,
-              0.614
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4593,
-            "sd": 0.1432,
-            "median": 0.4821,
-            "iqr": [
-              0.4228,
-              0.5357
-            ],
-            "cluster_ci95": [
-              0.39,
-              0.5148
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.458,
-            "sd": 0.1464,
-            "median": 0.4787,
-            "iqr": [
-              0.4146,
-              0.5394
-            ],
-            "cluster_ci95": [
-              0.3882,
-              0.5173
             ]
           }
         },
@@ -1786,144 +2524,479 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.591,
-          "auc_impact": 0.5917,
-          "auc_ordinal": 0.5657,
-          "auc_selective_hit": 0.5706,
+          "auc_dir": 0.4664,
+          "auc_impact": 0.5677,
+          "auc_ordinal": 0.4593,
+          "auc_selective_hit": 0.458,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.591,
-            "sd": 0.2432,
-            "median": 0.6142,
+            "mean": 0.4664,
+            "sd": 0.1877,
+            "median": 0.4713,
             "iqr": [
-              0.3814,
-              0.7842
+              0.3664,
+              0.5617
             ],
             "cluster_ci95": [
-              0.4809,
-              0.701
+              0.3809,
+              0.5528
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.5917,
-            "sd": 0.1077,
-            "median": 0.5814,
+            "mean": 0.5677,
+            "sd": 0.1048,
+            "median": 0.5767,
             "iqr": [
-              0.5377,
-              0.656
+              0.5288,
+              0.6452
             ],
             "cluster_ci95": [
-              0.5423,
-              0.6429
+              0.5156,
+              0.614
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5657,
-            "sd": 0.1805,
-            "median": 0.5611,
+            "mean": 0.4593,
+            "sd": 0.1432,
+            "median": 0.4821,
             "iqr": [
-              0.4456,
-              0.6716
+              0.4228,
+              0.5357
             ],
             "cluster_ci95": [
-              0.4869,
-              0.6457
+              0.39,
+              0.5148
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5706,
-            "sd": 0.1886,
-            "median": 0.5674,
+            "mean": 0.458,
+            "sd": 0.1464,
+            "median": 0.4787,
             "iqr": [
-              0.4431,
-              0.6848
+              0.4146,
+              0.5394
             ],
             "cluster_ci95": [
-              0.4871,
-              0.6555
+              0.3882,
+              0.5173
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "SaProt-650M (3D-Token ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.5714,
-          "auc_impact": 0.6043,
-          "auc_ordinal": 0.547,
-          "auc_selective_hit": 0.5502,
+          "auc_dir": 0.4691,
+          "auc_impact": 0.5301,
+          "auc_ordinal": 0.4806,
+          "auc_selective_hit": 0.4799,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5714,
-            "sd": 0.2273,
-            "median": 0.5489,
+            "mean": 0.4691,
+            "sd": 0.1943,
+            "median": 0.4423,
             "iqr": [
-              0.4808,
-              0.6762
+              0.3231,
+              0.5973
             ],
             "cluster_ci95": [
-              0.4665,
-              0.6726
+              0.3881,
+              0.5626
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6043,
-            "sd": 0.0737,
-            "median": 0.6182,
+            "mean": 0.5301,
+            "sd": 0.1028,
+            "median": 0.537,
             "iqr": [
-              0.5379,
-              0.6589
+              0.502,
+              0.5982
             ],
             "cluster_ci95": [
-              0.5707,
-              0.6389
+              0.4804,
+              0.5764
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.547,
-            "sd": 0.1522,
-            "median": 0.5271,
+            "mean": 0.4806,
+            "sd": 0.1457,
+            "median": 0.4762,
             "iqr": [
-              0.4838,
-              0.6245
+              0.3917,
+              0.5578
             ],
             "cluster_ci95": [
-              0.4777,
-              0.6146
+              0.4141,
+              0.5475
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5502,
-            "sd": 0.1633,
-            "median": 0.5274,
+            "mean": 0.4799,
+            "sd": 0.1526,
+            "median": 0.4747,
             "iqr": [
-              0.4836,
-              0.6266
+              0.3788,
+              0.5631
             ],
             "cluster_ci95": [
-              0.4727,
-              0.6232
+              0.414,
+              0.5554
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5493,
+          "auc_impact": 0.5706,
+          "auc_ordinal": 0.5343,
+          "auc_selective_hit": 0.5359,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5493,
+            "sd": 0.2059,
+            "median": 0.5793,
+            "iqr": [
+              0.4945,
+              0.6711
+            ],
+            "cluster_ci95": [
+              0.4521,
+              0.6374
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5706,
+            "sd": 0.115,
+            "median": 0.5462,
+            "iqr": [
+              0.5019,
+              0.6152
+            ],
+            "cluster_ci95": [
+              0.5187,
+              0.6258
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5343,
+            "sd": 0.1353,
+            "median": 0.5527,
+            "iqr": [
+              0.4871,
+              0.6017
+            ],
+            "cluster_ci95": [
+              0.4653,
+              0.5906
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5359,
+            "sd": 0.1433,
+            "median": 0.5578,
+            "iqr": [
+              0.4888,
+              0.6068
+            ],
+            "cluster_ci95": [
+              0.4716,
+              0.5994
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5794,
+          "auc_impact": 0.5913,
+          "auc_ordinal": 0.557,
+          "auc_selective_hit": 0.5612,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5794,
+            "sd": 0.2483,
+            "median": 0.583,
+            "iqr": [
+              0.38,
+              0.7698
+            ],
+            "cluster_ci95": [
+              0.4677,
+              0.6959
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5913,
+            "sd": 0.1066,
+            "median": 0.5804,
+            "iqr": [
+              0.5361,
+              0.6576
+            ],
+            "cluster_ci95": [
+              0.5432,
+              0.6423
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.557,
+            "sd": 0.1816,
+            "median": 0.5447,
+            "iqr": [
+              0.4377,
+              0.6803
+            ],
+            "cluster_ci95": [
+              0.4757,
+              0.6373
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5612,
+            "sd": 0.1901,
+            "median": 0.5493,
+            "iqr": [
+              0.4306,
+              0.697
+            ],
+            "cluster_ci95": [
+              0.4778,
+              0.6459
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5591,
+          "auc_impact": 0.5894,
+          "auc_ordinal": 0.5482,
+          "auc_selective_hit": 0.5497,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5591,
+            "sd": 0.2233,
+            "median": 0.5711,
+            "iqr": [
+              0.3939,
+              0.6911
+            ],
+            "cluster_ci95": [
+              0.4607,
+              0.6596
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5894,
+            "sd": 0.0579,
+            "median": 0.5962,
+            "iqr": [
+              0.5476,
+              0.6375
+            ],
+            "cluster_ci95": [
+              0.5625,
+              0.6162
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5482,
+            "sd": 0.1637,
+            "median": 0.5444,
+            "iqr": [
+              0.4481,
+              0.6006
+            ],
+            "cluster_ci95": [
+              0.4784,
+              0.6255
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5497,
+            "sd": 0.172,
+            "median": 0.5476,
+            "iqr": [
+              0.4379,
+              0.6089
+            ],
+            "cluster_ci95": [
+              0.4745,
+              0.6289
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5716,
+          "auc_impact": 0.5565,
+          "auc_ordinal": 0.5474,
+          "auc_selective_hit": 0.5498,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5716,
+            "sd": 0.1638,
+            "median": 0.601,
+            "iqr": [
+              0.4565,
+              0.667
+            ],
+            "cluster_ci95": [
+              0.4971,
+              0.6452
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5565,
+            "sd": 0.1144,
+            "median": 0.5404,
+            "iqr": [
+              0.4917,
+              0.6466
+            ],
+            "cluster_ci95": [
+              0.5047,
+              0.6076
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5474,
+            "sd": 0.0953,
+            "median": 0.5575,
+            "iqr": [
+              0.4748,
+              0.6042
+            ],
+            "cluster_ci95": [
+              0.5051,
+              0.5928
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5498,
+            "sd": 0.1022,
+            "median": 0.5631,
+            "iqr": [
+              0.4716,
+              0.6098
+            ],
+            "cluster_ci95": [
+              0.5069,
+              0.596
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6543,
+          "auc_impact": 0.6221,
+          "auc_ordinal": 0.6097,
+          "auc_selective_hit": 0.6161,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6543,
+            "sd": 0.2161,
+            "median": 0.6395,
+            "iqr": [
+              0.4661,
+              0.8699
+            ],
+            "cluster_ci95": [
+              0.5592,
+              0.7541
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6221,
+            "sd": 0.0885,
+            "median": 0.6206,
+            "iqr": [
+              0.5568,
+              0.654
+            ],
+            "cluster_ci95": [
+              0.5833,
+              0.6641
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6097,
+            "sd": 0.1605,
+            "median": 0.5742,
+            "iqr": [
+              0.5163,
+              0.749
+            ],
+            "cluster_ci95": [
+              0.5389,
+              0.684
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6161,
+            "sd": 0.1677,
+            "median": 0.5796,
+            "iqr": [
+              0.5157,
+              0.7683
+            ],
+            "cluster_ci95": [
+              0.5437,
+              0.6937
             ]
           }
         }
       }
     },
     "local_noise_3p5A": {
-      "title": "Local Contact Jitter (3.5 \u00c5, 22\u00b0)",
+      "title": "Local Contact Jitter (3.5 Å, 22°)",
       "geometry_vs_native": {
         "DockQ": 0.515,
         "fnat": 0.532,
@@ -1931,7 +3004,7 @@
         "LRMSD": 3.62
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.5567,
@@ -1998,7 +3071,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.6091,
           "auc_impact": 0.5914,
@@ -2065,7 +3138,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.3985,
           "auc_impact": 0.5886,
@@ -2129,73 +3202,6 @@
             "cluster_ci95": [
               0.351,
               0.5058
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.4316,
-          "auc_impact": 0.5672,
-          "auc_ordinal": 0.4549,
-          "auc_selective_hit": 0.451,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4316,
-            "sd": 0.1689,
-            "median": 0.4457,
-            "iqr": [
-              0.3085,
-              0.5556
-            ],
-            "cluster_ci95": [
-              0.3515,
-              0.5034
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.5672,
-            "sd": 0.0819,
-            "median": 0.5635,
-            "iqr": [
-              0.5236,
-              0.6113
-            ],
-            "cluster_ci95": [
-              0.5296,
-              0.6049
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4549,
-            "sd": 0.1016,
-            "median": 0.4582,
-            "iqr": [
-              0.3882,
-              0.5383
-            ],
-            "cluster_ci95": [
-              0.409,
-              0.4998
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.451,
-            "sd": 0.1111,
-            "median": 0.4564,
-            "iqr": [
-              0.3761,
-              0.5408
-            ],
-            "cluster_ci95": [
-              0.3988,
-              0.498
             ]
           }
         },
@@ -2266,144 +3272,479 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.5796,
-          "auc_impact": 0.5811,
-          "auc_ordinal": 0.5617,
-          "auc_selective_hit": 0.5658,
+          "auc_dir": 0.4316,
+          "auc_impact": 0.5672,
+          "auc_ordinal": 0.4549,
+          "auc_selective_hit": 0.451,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5796,
-            "sd": 0.2447,
-            "median": 0.5862,
+            "mean": 0.4316,
+            "sd": 0.1689,
+            "median": 0.4457,
             "iqr": [
-              0.4179,
-              0.7884
+              0.3085,
+              0.5556
             ],
             "cluster_ci95": [
-              0.4713,
-              0.6921
+              0.3515,
+              0.5034
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.5811,
-            "sd": 0.093,
-            "median": 0.5831,
+            "mean": 0.5672,
+            "sd": 0.0819,
+            "median": 0.5635,
             "iqr": [
-              0.525,
-              0.6363
+              0.5236,
+              0.6113
             ],
             "cluster_ci95": [
-              0.542,
-              0.6254
+              0.5296,
+              0.6049
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5617,
-            "sd": 0.1749,
-            "median": 0.5517,
+            "mean": 0.4549,
+            "sd": 0.1016,
+            "median": 0.4582,
             "iqr": [
-              0.4565,
-              0.6871
+              0.3882,
+              0.5383
             ],
             "cluster_ci95": [
-              0.4868,
-              0.6393
+              0.409,
+              0.4998
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5658,
-            "sd": 0.1836,
-            "median": 0.5566,
+            "mean": 0.451,
+            "sd": 0.1111,
+            "median": 0.4564,
             "iqr": [
-              0.4556,
-              0.7028
+              0.3761,
+              0.5408
             ],
             "cluster_ci95": [
-              0.4843,
-              0.6496
+              0.3988,
+              0.498
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "SaProt-650M (3D-Token ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6022,
-          "auc_impact": 0.5659,
-          "auc_ordinal": 0.563,
-          "auc_selective_hit": 0.567,
+          "auc_dir": 0.4546,
+          "auc_impact": 0.5213,
+          "auc_ordinal": 0.4718,
+          "auc_selective_hit": 0.4714,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6022,
-            "sd": 0.2251,
-            "median": 0.5928,
+            "mean": 0.4546,
+            "sd": 0.211,
+            "median": 0.4398,
             "iqr": [
-              0.4185,
-              0.7674
+              0.3382,
+              0.549
             ],
             "cluster_ci95": [
-              0.4963,
-              0.7092
+              0.3684,
+              0.5562
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.5659,
-            "sd": 0.0781,
-            "median": 0.5701,
+            "mean": 0.5213,
+            "sd": 0.0962,
+            "median": 0.5166,
             "iqr": [
-              0.5217,
-              0.6255
+              0.4853,
+              0.5736
             ],
             "cluster_ci95": [
-              0.5317,
-              0.6021
+              0.4747,
+              0.5659
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.563,
-            "sd": 0.1476,
-            "median": 0.5619,
+            "mean": 0.4718,
+            "sd": 0.1472,
+            "median": 0.4667,
             "iqr": [
-              0.4561,
-              0.6531
+              0.393,
+              0.5331
             ],
             "cluster_ci95": [
-              0.4956,
-              0.6268
+              0.407,
+              0.5377
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.567,
-            "sd": 0.157,
-            "median": 0.5682,
+            "mean": 0.4714,
+            "sd": 0.1547,
+            "median": 0.4649,
             "iqr": [
-              0.4512,
-              0.6595
+              0.3871,
+              0.5361
             ],
             "cluster_ci95": [
-              0.4945,
-              0.6351
+              0.4049,
+              0.5524
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5474,
+          "auc_impact": 0.5529,
+          "auc_ordinal": 0.5237,
+          "auc_selective_hit": 0.526,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5474,
+            "sd": 0.2129,
+            "median": 0.5447,
+            "iqr": [
+              0.4618,
+              0.7151
+            ],
+            "cluster_ci95": [
+              0.4493,
+              0.6399
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5529,
+            "sd": 0.1234,
+            "median": 0.5465,
+            "iqr": [
+              0.4912,
+              0.6239
+            ],
+            "cluster_ci95": [
+              0.498,
+              0.6135
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5237,
+            "sd": 0.1432,
+            "median": 0.5151,
+            "iqr": [
+              0.4798,
+              0.6365
+            ],
+            "cluster_ci95": [
+              0.4547,
+              0.5823
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.526,
+            "sd": 0.1523,
+            "median": 0.5201,
+            "iqr": [
+              0.4766,
+              0.6518
+            ],
+            "cluster_ci95": [
+              0.4516,
+              0.5899
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5742,
+          "auc_impact": 0.5796,
+          "auc_ordinal": 0.5542,
+          "auc_selective_hit": 0.558,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5742,
+            "sd": 0.2411,
+            "median": 0.5569,
+            "iqr": [
+              0.4967,
+              0.7914
+            ],
+            "cluster_ci95": [
+              0.4655,
+              0.6844
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5796,
+            "sd": 0.095,
+            "median": 0.5837,
+            "iqr": [
+              0.524,
+              0.6321
+            ],
+            "cluster_ci95": [
+              0.5404,
+              0.625
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5542,
+            "sd": 0.1705,
+            "median": 0.5348,
+            "iqr": [
+              0.4927,
+              0.6844
+            ],
+            "cluster_ci95": [
+              0.4799,
+              0.6287
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.558,
+            "sd": 0.1797,
+            "median": 0.5381,
+            "iqr": [
+              0.4928,
+              0.7001
+            ],
+            "cluster_ci95": [
+              0.477,
+              0.6401
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5627,
+          "auc_impact": 0.5829,
+          "auc_ordinal": 0.5458,
+          "auc_selective_hit": 0.5474,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5627,
+            "sd": 0.2448,
+            "median": 0.5117,
+            "iqr": [
+              0.4303,
+              0.7651
+            ],
+            "cluster_ci95": [
+              0.4485,
+              0.6758
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5829,
+            "sd": 0.0967,
+            "median": 0.5742,
+            "iqr": [
+              0.5133,
+              0.6601
+            ],
+            "cluster_ci95": [
+              0.5407,
+              0.6296
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5458,
+            "sd": 0.157,
+            "median": 0.5098,
+            "iqr": [
+              0.4638,
+              0.7067
+            ],
+            "cluster_ci95": [
+              0.4749,
+              0.6181
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5474,
+            "sd": 0.1676,
+            "median": 0.5093,
+            "iqr": [
+              0.461,
+              0.7302
+            ],
+            "cluster_ci95": [
+              0.4728,
+              0.6229
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5718,
+          "auc_impact": 0.5446,
+          "auc_ordinal": 0.5504,
+          "auc_selective_hit": 0.5525,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5718,
+            "sd": 0.1909,
+            "median": 0.5521,
+            "iqr": [
+              0.4809,
+              0.6996
+            ],
+            "cluster_ci95": [
+              0.4852,
+              0.6596
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5446,
+            "sd": 0.1208,
+            "median": 0.5278,
+            "iqr": [
+              0.4702,
+              0.6114
+            ],
+            "cluster_ci95": [
+              0.4884,
+              0.5971
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5504,
+            "sd": 0.1063,
+            "median": 0.5295,
+            "iqr": [
+              0.4807,
+              0.6381
+            ],
+            "cluster_ci95": [
+              0.5038,
+              0.5994
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5525,
+            "sd": 0.1141,
+            "median": 0.5328,
+            "iqr": [
+              0.4808,
+              0.6489
+            ],
+            "cluster_ci95": [
+              0.5042,
+              0.6034
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6181,
+          "auc_impact": 0.6002,
+          "auc_ordinal": 0.5795,
+          "auc_selective_hit": 0.5841,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6181,
+            "sd": 0.22,
+            "median": 0.5758,
+            "iqr": [
+              0.4409,
+              0.8155
+            ],
+            "cluster_ci95": [
+              0.5229,
+              0.7176
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6002,
+            "sd": 0.0954,
+            "median": 0.5802,
+            "iqr": [
+              0.5436,
+              0.6444
+            ],
+            "cluster_ci95": [
+              0.5589,
+              0.6469
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5795,
+            "sd": 0.1618,
+            "median": 0.5403,
+            "iqr": [
+              0.456,
+              0.6905
+            ],
+            "cluster_ci95": [
+              0.5091,
+              0.6565
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5841,
+            "sd": 0.168,
+            "median": 0.5445,
+            "iqr": [
+              0.4527,
+              0.7085
+            ],
+            "cluster_ci95": [
+              0.5142,
+              0.663
             ]
           }
         }
       }
     },
     "dock_jitter_2A_10deg": {
-      "title": "Rigid Dock Jitter (2 \u00c5 + 10\u00b0, True Epitope)",
+      "title": "Rigid Dock Jitter (2 Å + 10°, True Epitope)",
       "geometry_vs_native": {
         "DockQ": 0.637,
         "fnat": 0.593,
@@ -2411,7 +3752,7 @@
         "LRMSD": 4.25
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.5788,
@@ -2478,7 +3819,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.6271,
           "auc_impact": 0.624,
@@ -2545,7 +3886,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5224,
           "auc_impact": 0.5869,
@@ -2609,73 +3950,6 @@
             "cluster_ci95": [
               0.444,
               0.5946
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.4844,
-          "auc_impact": 0.6019,
-          "auc_ordinal": 0.4903,
-          "auc_selective_hit": 0.492,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4844,
-            "sd": 0.2535,
-            "median": 0.4709,
-            "iqr": [
-              0.3417,
-              0.5479
-            ],
-            "cluster_ci95": [
-              0.3809,
-              0.6065
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.6019,
-            "sd": 0.0752,
-            "median": 0.6098,
-            "iqr": [
-              0.5632,
-              0.6327
-            ],
-            "cluster_ci95": [
-              0.5699,
-              0.6383
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4903,
-            "sd": 0.1793,
-            "median": 0.4853,
-            "iqr": [
-              0.406,
-              0.5252
-            ],
-            "cluster_ci95": [
-              0.414,
-              0.5715
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.492,
-            "sd": 0.1877,
-            "median": 0.4821,
-            "iqr": [
-              0.3957,
-              0.5284
-            ],
-            "cluster_ci95": [
-              0.4124,
-              0.5794
             ]
           }
         },
@@ -2746,144 +4020,479 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6102,
-          "auc_impact": 0.6247,
-          "auc_ordinal": 0.5853,
-          "auc_selective_hit": 0.5907,
+          "auc_dir": 0.4844,
+          "auc_impact": 0.6019,
+          "auc_ordinal": 0.4903,
+          "auc_selective_hit": 0.492,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6102,
-            "sd": 0.2553,
-            "median": 0.6378,
+            "mean": 0.4844,
+            "sd": 0.2535,
+            "median": 0.4709,
             "iqr": [
-              0.4182,
-              0.7943
+              0.3417,
+              0.5479
             ],
             "cluster_ci95": [
-              0.4957,
-              0.7257
+              0.3809,
+              0.6065
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6247,
-            "sd": 0.1084,
-            "median": 0.6132,
+            "mean": 0.6019,
+            "sd": 0.0752,
+            "median": 0.6098,
             "iqr": [
-              0.5705,
-              0.6782
+              0.5632,
+              0.6327
             ],
             "cluster_ci95": [
-              0.5777,
-              0.6747
+              0.5699,
+              0.6383
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5853,
-            "sd": 0.1878,
-            "median": 0.5867,
+            "mean": 0.4903,
+            "sd": 0.1793,
+            "median": 0.4853,
             "iqr": [
-              0.4488,
-              0.6997
+              0.406,
+              0.5252
             ],
             "cluster_ci95": [
-              0.5043,
-              0.6686
+              0.414,
+              0.5715
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5907,
-            "sd": 0.1956,
-            "median": 0.5943,
+            "mean": 0.492,
+            "sd": 0.1877,
+            "median": 0.4821,
             "iqr": [
-              0.4425,
-              0.7156
+              0.3957,
+              0.5284
             ],
             "cluster_ci95": [
-              0.5027,
-              0.681
+              0.4124,
+              0.5794
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "SaProt-650M (3D-Token ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6012,
-          "auc_impact": 0.6011,
-          "auc_ordinal": 0.5606,
-          "auc_selective_hit": 0.5661,
+          "auc_dir": 0.5294,
+          "auc_impact": 0.5411,
+          "auc_ordinal": 0.5304,
+          "auc_selective_hit": 0.5309,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6012,
-            "sd": 0.217,
-            "median": 0.5884,
+            "mean": 0.5294,
+            "sd": 0.2175,
+            "median": 0.483,
             "iqr": [
-              0.4424,
-              0.804
+              0.4267,
+              0.6708
             ],
             "cluster_ci95": [
-              0.506,
-              0.6994
+              0.4319,
+              0.6286
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6011,
-            "sd": 0.0743,
-            "median": 0.5988,
+            "mean": 0.5411,
+            "sd": 0.0923,
+            "median": 0.5559,
             "iqr": [
-              0.5385,
-              0.6572
+              0.5363,
+              0.6015
             ],
             "cluster_ci95": [
-              0.5673,
-              0.6363
+              0.4968,
+              0.5813
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5606,
-            "sd": 0.155,
-            "median": 0.5534,
+            "mean": 0.5304,
+            "sd": 0.149,
+            "median": 0.4907,
             "iqr": [
-              0.4706,
-              0.6953
+              0.4525,
+              0.6251
             ],
             "cluster_ci95": [
-              0.4901,
-              0.6285
+              0.4619,
+              0.596
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5661,
-            "sd": 0.163,
-            "median": 0.5578,
+            "mean": 0.5309,
+            "sd": 0.1585,
+            "median": 0.4894,
             "iqr": [
-              0.4672,
-              0.7112
+              0.449,
+              0.6331
             ],
             "cluster_ci95": [
-              0.4911,
-              0.6366
+              0.4577,
+              0.6057
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6281,
+          "auc_impact": 0.5926,
+          "auc_ordinal": 0.5966,
+          "auc_selective_hit": 0.6002,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6281,
+            "sd": 0.2427,
+            "median": 0.6164,
+            "iqr": [
+              0.4537,
+              0.8105
+            ],
+            "cluster_ci95": [
+              0.5215,
+              0.7342
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5926,
+            "sd": 0.1192,
+            "median": 0.5511,
+            "iqr": [
+              0.5115,
+              0.6762
+            ],
+            "cluster_ci95": [
+              0.537,
+              0.6483
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5966,
+            "sd": 0.1836,
+            "median": 0.5656,
+            "iqr": [
+              0.4723,
+              0.6911
+            ],
+            "cluster_ci95": [
+              0.5142,
+              0.6746
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6002,
+            "sd": 0.1906,
+            "median": 0.5735,
+            "iqr": [
+              0.4694,
+              0.7034
+            ],
+            "cluster_ci95": [
+              0.5189,
+              0.6902
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6095,
+          "auc_impact": 0.624,
+          "auc_ordinal": 0.5849,
+          "auc_selective_hit": 0.5902,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6095,
+            "sd": 0.2557,
+            "median": 0.6396,
+            "iqr": [
+              0.4159,
+              0.7943
+            ],
+            "cluster_ci95": [
+              0.4944,
+              0.7248
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.624,
+            "sd": 0.1063,
+            "median": 0.6132,
+            "iqr": [
+              0.5705,
+              0.6784
+            ],
+            "cluster_ci95": [
+              0.5777,
+              0.674
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5849,
+            "sd": 0.1882,
+            "median": 0.5875,
+            "iqr": [
+              0.448,
+              0.6997
+            ],
+            "cluster_ci95": [
+              0.5035,
+              0.6687
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5902,
+            "sd": 0.196,
+            "median": 0.5954,
+            "iqr": [
+              0.4414,
+              0.7156
+            ],
+            "cluster_ci95": [
+              0.502,
+              0.6814
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5448,
+          "auc_impact": 0.6184,
+          "auc_ordinal": 0.5252,
+          "auc_selective_hit": 0.5289,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5448,
+            "sd": 0.225,
+            "median": 0.5461,
+            "iqr": [
+              0.434,
+              0.6542
+            ],
+            "cluster_ci95": [
+              0.4462,
+              0.6471
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6184,
+            "sd": 0.1028,
+            "median": 0.5954,
+            "iqr": [
+              0.5392,
+              0.7028
+            ],
+            "cluster_ci95": [
+              0.5745,
+              0.6669
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5252,
+            "sd": 0.1569,
+            "median": 0.5292,
+            "iqr": [
+              0.439,
+              0.598
+            ],
+            "cluster_ci95": [
+              0.4559,
+              0.5997
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5289,
+            "sd": 0.1675,
+            "median": 0.5308,
+            "iqr": [
+              0.4366,
+              0.6076
+            ],
+            "cluster_ci95": [
+              0.4569,
+              0.601
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5285,
+          "auc_impact": 0.5742,
+          "auc_ordinal": 0.5248,
+          "auc_selective_hit": 0.5251,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5285,
+            "sd": 0.1828,
+            "median": 0.52,
+            "iqr": [
+              0.391,
+              0.6262
+            ],
+            "cluster_ci95": [
+              0.4455,
+              0.6153
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5742,
+            "sd": 0.1047,
+            "median": 0.5702,
+            "iqr": [
+              0.5132,
+              0.6396
+            ],
+            "cluster_ci95": [
+              0.5269,
+              0.6207
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5248,
+            "sd": 0.1134,
+            "median": 0.512,
+            "iqr": [
+              0.4502,
+              0.5971
+            ],
+            "cluster_ci95": [
+              0.4741,
+              0.5767
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5251,
+            "sd": 0.1203,
+            "median": 0.5132,
+            "iqr": [
+              0.4425,
+              0.6027
+            ],
+            "cluster_ci95": [
+              0.4765,
+              0.5811
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6294,
+          "auc_impact": 0.6289,
+          "auc_ordinal": 0.5966,
+          "auc_selective_hit": 0.6019,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6294,
+            "sd": 0.2115,
+            "median": 0.5873,
+            "iqr": [
+              0.4759,
+              0.8031
+            ],
+            "cluster_ci95": [
+              0.5376,
+              0.7267
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6289,
+            "sd": 0.1044,
+            "median": 0.5985,
+            "iqr": [
+              0.5463,
+              0.6866
+            ],
+            "cluster_ci95": [
+              0.5829,
+              0.6793
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5966,
+            "sd": 0.153,
+            "median": 0.5573,
+            "iqr": [
+              0.4857,
+              0.6955
+            ],
+            "cluster_ci95": [
+              0.5293,
+              0.6636
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6019,
+            "sd": 0.1617,
+            "median": 0.5622,
+            "iqr": [
+              0.4845,
+              0.7127
+            ],
+            "cluster_ci95": [
+              0.5342,
+              0.6763
             ]
           }
         }
       }
     },
     "dock_shift_5A_25deg": {
-      "title": "Rigid Dock Shift (5 \u00c5 + 25\u00b0, Shifted Pose)",
+      "title": "Rigid Dock Shift (5 Å + 25°, Shifted Pose)",
       "geometry_vs_native": {
         "DockQ": 0.289,
         "fnat": 0.286,
@@ -2891,7 +4500,7 @@
         "LRMSD": 10.29
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.5327,
@@ -2958,7 +4567,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.6225,
           "auc_impact": 0.6242,
@@ -3025,7 +4634,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.4964,
           "auc_impact": 0.6009,
@@ -3089,73 +4698,6 @@
             "cluster_ci95": [
               0.4444,
               0.5645
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.4838,
-          "auc_impact": 0.5923,
-          "auc_ordinal": 0.4901,
-          "auc_selective_hit": 0.4891,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4838,
-            "sd": 0.1882,
-            "median": 0.4474,
-            "iqr": [
-              0.4296,
-              0.4732
-            ],
-            "cluster_ci95": [
-              0.4102,
-              0.5734
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.5923,
-            "sd": 0.0709,
-            "median": 0.575,
-            "iqr": [
-              0.5504,
-              0.6439
-            ],
-            "cluster_ci95": [
-              0.5584,
-              0.6257
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4901,
-            "sd": 0.1187,
-            "median": 0.468,
-            "iqr": [
-              0.4551,
-              0.4836
-            ],
-            "cluster_ci95": [
-              0.4416,
-              0.5487
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4891,
-            "sd": 0.1258,
-            "median": 0.4652,
-            "iqr": [
-              0.4503,
-              0.4819
-            ],
-            "cluster_ci95": [
-              0.4373,
-              0.5466
             ]
           }
         },
@@ -3226,40 +4768,241 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.5742,
-          "auc_impact": 0.6025,
-          "auc_ordinal": 0.5577,
-          "auc_selective_hit": 0.5609,
+          "auc_dir": 0.4838,
+          "auc_impact": 0.5923,
+          "auc_ordinal": 0.4901,
+          "auc_selective_hit": 0.4891,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5742,
-            "sd": 0.2365,
-            "median": 0.5866,
+            "mean": 0.4838,
+            "sd": 0.1882,
+            "median": 0.4474,
             "iqr": [
-              0.4539,
-              0.6827
+              0.4296,
+              0.4732
             ],
             "cluster_ci95": [
-              0.477,
-              0.6841
+              0.4102,
+              0.5734
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6025,
-            "sd": 0.11,
-            "median": 0.5936,
+            "mean": 0.5923,
+            "sd": 0.0709,
+            "median": 0.575,
             "iqr": [
-              0.5042,
-              0.6875
+              0.5504,
+              0.6439
             ],
             "cluster_ci95": [
-              0.5533,
-              0.6569
+              0.5584,
+              0.6257
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.4901,
+            "sd": 0.1187,
+            "median": 0.468,
+            "iqr": [
+              0.4551,
+              0.4836
+            ],
+            "cluster_ci95": [
+              0.4416,
+              0.5487
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.4891,
+            "sd": 0.1258,
+            "median": 0.4652,
+            "iqr": [
+              0.4503,
+              0.4819
+            ],
+            "cluster_ci95": [
+              0.4373,
+              0.5466
+            ]
+          }
+        },
+        "SaProt-650M (3D-Token ZS)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5294,
+          "auc_impact": 0.5411,
+          "auc_ordinal": 0.5304,
+          "auc_selective_hit": 0.5309,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5294,
+            "sd": 0.2175,
+            "median": 0.483,
+            "iqr": [
+              0.4267,
+              0.6708
+            ],
+            "cluster_ci95": [
+              0.4319,
+              0.6286
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5411,
+            "sd": 0.0923,
+            "median": 0.5559,
+            "iqr": [
+              0.5363,
+              0.6015
+            ],
+            "cluster_ci95": [
+              0.4968,
+              0.5813
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5304,
+            "sd": 0.149,
+            "median": 0.4907,
+            "iqr": [
+              0.4525,
+              0.6251
+            ],
+            "cluster_ci95": [
+              0.4619,
+              0.596
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5309,
+            "sd": 0.1585,
+            "median": 0.4894,
+            "iqr": [
+              0.449,
+              0.6331
+            ],
+            "cluster_ci95": [
+              0.4577,
+              0.6057
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6252,
+          "auc_impact": 0.5731,
+          "auc_ordinal": 0.595,
+          "auc_selective_hit": 0.5985,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6252,
+            "sd": 0.2447,
+            "median": 0.6171,
+            "iqr": [
+              0.4516,
+              0.8097
+            ],
+            "cluster_ci95": [
+              0.5184,
+              0.7337
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5731,
+            "sd": 0.1007,
+            "median": 0.5369,
+            "iqr": [
+              0.5185,
+              0.6212
+            ],
+            "cluster_ci95": [
+              0.5272,
+              0.6219
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.595,
+            "sd": 0.1842,
+            "median": 0.5648,
+            "iqr": [
+              0.4715,
+              0.691
+            ],
+            "cluster_ci95": [
+              0.5119,
+              0.6737
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5985,
+            "sd": 0.1914,
+            "median": 0.5726,
+            "iqr": [
+              0.4686,
+              0.7006
+            ],
+            "cluster_ci95": [
+              0.5162,
+              0.6894
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5738,
+          "auc_impact": 0.6043,
+          "auc_ordinal": 0.5577,
+          "auc_selective_hit": 0.5608,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5738,
+            "sd": 0.2367,
+            "median": 0.5866,
+            "iqr": [
+              0.4521,
+              0.6827
+            ],
+            "cluster_ci95": [
+              0.4765,
+              0.6838
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6043,
+            "sd": 0.1097,
+            "median": 0.5936,
+            "iqr": [
+              0.5135,
+              0.7019
+            ],
+            "cluster_ci95": [
+              0.5556,
+              0.6592
             ]
           },
           "ordinal": {
@@ -3269,7 +5012,7 @@
             "sd": 0.1737,
             "median": 0.5404,
             "iqr": [
-              0.4667,
+              0.4664,
               0.6143
             ],
             "cluster_ci95": [
@@ -3280,83 +5023,217 @@
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5609,
+            "mean": 0.5608,
             "sd": 0.1798,
             "median": 0.5477,
             "iqr": [
-              0.4642,
+              0.4636,
               0.6179
             ],
             "cluster_ci95": [
-              0.4825,
-              0.643
+              0.4822,
+              0.6431
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "GearBind (3D Geometric GNN)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.5966,
-          "auc_impact": 0.5586,
-          "auc_ordinal": 0.5539,
-          "auc_selective_hit": 0.5585,
+          "auc_dir": 0.5612,
+          "auc_impact": 0.5972,
+          "auc_ordinal": 0.5324,
+          "auc_selective_hit": 0.5365,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5966,
-            "sd": 0.2313,
-            "median": 0.5731,
+            "mean": 0.5612,
+            "sd": 0.2193,
+            "median": 0.5573,
             "iqr": [
-              0.4396,
-              0.7804
+              0.5052,
+              0.6961
             ],
             "cluster_ci95": [
-              0.497,
-              0.7022
+              0.4671,
+              0.6582
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.5586,
-            "sd": 0.0856,
-            "median": 0.5563,
+            "mean": 0.5972,
+            "sd": 0.0866,
+            "median": 0.5776,
             "iqr": [
-              0.5096,
-              0.6168
+              0.5433,
+              0.6564
             ],
             "cluster_ci95": [
-              0.5194,
-              0.5977
+              0.5596,
+              0.6388
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5539,
-            "sd": 0.1468,
-            "median": 0.5529,
+            "mean": 0.5324,
+            "sd": 0.1382,
+            "median": 0.5312,
             "iqr": [
-              0.4831,
-              0.6755
+              0.5064,
+              0.6247
             ],
             "cluster_ci95": [
-              0.4881,
-              0.6188
+              0.47,
+              0.5963
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5585,
-            "sd": 0.1553,
-            "median": 0.5568,
+            "mean": 0.5365,
+            "sd": 0.1474,
+            "median": 0.5339,
             "iqr": [
-              0.4774,
-              0.6908
+              0.5068,
+              0.6347
             ],
             "cluster_ci95": [
-              0.4892,
-              0.6288
+              0.4705,
+              0.5993
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5509,
+          "auc_impact": 0.5677,
+          "auc_ordinal": 0.5352,
+          "auc_selective_hit": 0.5366,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5509,
+            "sd": 0.1659,
+            "median": 0.5421,
+            "iqr": [
+              0.4669,
+              0.6177
+            ],
+            "cluster_ci95": [
+              0.4771,
+              0.6287
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5677,
+            "sd": 0.0927,
+            "median": 0.5633,
+            "iqr": [
+              0.506,
+              0.6213
+            ],
+            "cluster_ci95": [
+              0.5246,
+              0.6096
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5352,
+            "sd": 0.1024,
+            "median": 0.5152,
+            "iqr": [
+              0.4756,
+              0.5806
+            ],
+            "cluster_ci95": [
+              0.4905,
+              0.5816
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5366,
+            "sd": 0.1088,
+            "median": 0.5162,
+            "iqr": [
+              0.4748,
+              0.5871
+            ],
+            "cluster_ci95": [
+              0.4926,
+              0.5865
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5939,
+          "auc_impact": 0.635,
+          "auc_ordinal": 0.5678,
+          "auc_selective_hit": 0.5705,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5939,
+            "sd": 0.21,
+            "median": 0.5424,
+            "iqr": [
+              0.4577,
+              0.6891
+            ],
+            "cluster_ci95": [
+              0.5069,
+              0.6905
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.635,
+            "sd": 0.0909,
+            "median": 0.6193,
+            "iqr": [
+              0.56,
+              0.6873
+            ],
+            "cluster_ci95": [
+              0.5948,
+              0.6771
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5678,
+            "sd": 0.1488,
+            "median": 0.5222,
+            "iqr": [
+              0.4729,
+              0.6132
+            ],
+            "cluster_ci95": [
+              0.5051,
+              0.635
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5705,
+            "sd": 0.1556,
+            "median": 0.5238,
+            "iqr": [
+              0.4711,
+              0.6257
+            ],
+            "cluster_ci95": [
+              0.506,
+              0.6416
             ]
           }
         }
@@ -3371,7 +5248,7 @@
         "LRMSD": 18.61
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.5238,
@@ -3438,7 +5315,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5938,
           "auc_impact": 0.5659,
@@ -3505,7 +5382,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5417,
           "auc_impact": 0.5884,
@@ -3569,73 +5446,6 @@
             "cluster_ci95": [
               0.4751,
               0.5898
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.4936,
-          "auc_impact": 0.5588,
-          "auc_ordinal": 0.4975,
-          "auc_selective_hit": 0.4966,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4936,
-            "sd": 0.2111,
-            "median": 0.5295,
-            "iqr": [
-              0.3553,
-              0.6276
-            ],
-            "cluster_ci95": [
-              0.3958,
-              0.5885
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.5588,
-            "sd": 0.0907,
-            "median": 0.531,
-            "iqr": [
-              0.5095,
-              0.6112
-            ],
-            "cluster_ci95": [
-              0.5189,
-              0.6028
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4975,
-            "sd": 0.1309,
-            "median": 0.5255,
-            "iqr": [
-              0.415,
-              0.5961
-            ],
-            "cluster_ci95": [
-              0.4356,
-              0.5553
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4966,
-            "sd": 0.1422,
-            "median": 0.5289,
-            "iqr": [
-              0.4126,
-              0.6001
-            ],
-            "cluster_ci95": [
-              0.4322,
-              0.5583
             ]
           }
         },
@@ -3706,137 +5516,472 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6497,
-          "auc_impact": 0.6062,
-          "auc_ordinal": 0.6032,
-          "auc_selective_hit": 0.609,
+          "auc_dir": 0.4936,
+          "auc_impact": 0.5588,
+          "auc_ordinal": 0.4975,
+          "auc_selective_hit": 0.4966,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6497,
-            "sd": 0.2168,
-            "median": 0.6376,
+            "mean": 0.4936,
+            "sd": 0.211,
+            "median": 0.5295,
             "iqr": [
-              0.4986,
-              0.8288
+              0.3553,
+              0.6276
             ],
             "cluster_ci95": [
-              0.5513,
-              0.7518
+              0.3958,
+              0.5885
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6062,
-            "sd": 0.1099,
-            "median": 0.5816,
+            "mean": 0.5588,
+            "sd": 0.0907,
+            "median": 0.531,
             "iqr": [
-              0.5491,
-              0.6578
+              0.5095,
+              0.6112
             ],
             "cluster_ci95": [
-              0.557,
-              0.6586
+              0.5189,
+              0.6028
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6032,
-            "sd": 0.1537,
-            "median": 0.5798,
+            "mean": 0.4975,
+            "sd": 0.1309,
+            "median": 0.5255,
             "iqr": [
-              0.4972,
-              0.7388
+              0.415,
+              0.5961
             ],
             "cluster_ci95": [
-              0.535,
-              0.6742
+              0.4356,
+              0.5553
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.609,
-            "sd": 0.1621,
-            "median": 0.5856,
+            "mean": 0.4966,
+            "sd": 0.1422,
+            "median": 0.5289,
             "iqr": [
-              0.4975,
-              0.7446
+              0.4126,
+              0.6001
             ],
             "cluster_ci95": [
-              0.5363,
-              0.6848
+              0.4322,
+              0.5583
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "SaProt-650M (3D-Token ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6144,
-          "auc_impact": 0.536,
-          "auc_ordinal": 0.5746,
-          "auc_selective_hit": 0.5794,
+          "auc_dir": 0.4948,
+          "auc_impact": 0.4967,
+          "auc_ordinal": 0.5103,
+          "auc_selective_hit": 0.5077,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6144,
-            "sd": 0.1578,
-            "median": 0.6141,
+            "mean": 0.4948,
+            "sd": 0.2013,
+            "median": 0.4667,
             "iqr": [
-              0.4891,
-              0.6998
+              0.3555,
+              0.6168
             ],
             "cluster_ci95": [
-              0.5433,
-              0.6949
+              0.4057,
+              0.5873
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.536,
-            "sd": 0.0762,
-            "median": 0.5108,
+            "mean": 0.4967,
+            "sd": 0.0857,
+            "median": 0.5185,
             "iqr": [
-              0.4878,
-              0.5979
+              0.4429,
+              0.5385
             ],
             "cluster_ci95": [
-              0.5016,
-              0.5699
+              0.4558,
+              0.5348
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5746,
-            "sd": 0.1096,
-            "median": 0.5676,
+            "mean": 0.5103,
+            "sd": 0.1325,
+            "median": 0.4833,
             "iqr": [
-              0.4921,
-              0.6189
+              0.4226,
+              0.5747
             ],
             "cluster_ci95": [
-              0.5298,
-              0.6275
+              0.4544,
+              0.575
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5794,
-            "sd": 0.1162,
-            "median": 0.5739,
+            "mean": 0.5077,
+            "sd": 0.1428,
+            "median": 0.4816,
             "iqr": [
-              0.4887,
-              0.6312
+              0.4143,
+              0.5824
             ],
             "cluster_ci95": [
-              0.5307,
-              0.6381
+              0.4461,
+              0.578
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5205,
+          "auc_impact": 0.5459,
+          "auc_ordinal": 0.5169,
+          "auc_selective_hit": 0.5163,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5205,
+            "sd": 0.2854,
+            "median": 0.5443,
+            "iqr": [
+              0.3881,
+              0.7221
+            ],
+            "cluster_ci95": [
+              0.3838,
+              0.6406
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5459,
+            "sd": 0.1161,
+            "median": 0.5393,
+            "iqr": [
+              0.478,
+              0.6154
+            ],
+            "cluster_ci95": [
+              0.4917,
+              0.6009
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5169,
+            "sd": 0.2043,
+            "median": 0.5397,
+            "iqr": [
+              0.4232,
+              0.633
+            ],
+            "cluster_ci95": [
+              0.4232,
+              0.6096
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5163,
+            "sd": 0.2141,
+            "median": 0.5413,
+            "iqr": [
+              0.4157,
+              0.6423
+            ],
+            "cluster_ci95": [
+              0.4192,
+              0.6096
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6423,
+          "auc_impact": 0.602,
+          "auc_ordinal": 0.5977,
+          "auc_selective_hit": 0.603,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6423,
+            "sd": 0.2118,
+            "median": 0.6544,
+            "iqr": [
+              0.4633,
+              0.7749
+            ],
+            "cluster_ci95": [
+              0.5483,
+              0.7436
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.602,
+            "sd": 0.1033,
+            "median": 0.5816,
+            "iqr": [
+              0.5452,
+              0.6541
+            ],
+            "cluster_ci95": [
+              0.5544,
+              0.6508
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5977,
+            "sd": 0.1478,
+            "median": 0.5893,
+            "iqr": [
+              0.4798,
+              0.6908
+            ],
+            "cluster_ci95": [
+              0.5315,
+              0.6648
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.603,
+            "sd": 0.1558,
+            "median": 0.5954,
+            "iqr": [
+              0.4774,
+              0.7056
+            ],
+            "cluster_ci95": [
+              0.5311,
+              0.6749
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5892,
+          "auc_impact": 0.5508,
+          "auc_ordinal": 0.55,
+          "auc_selective_hit": 0.5541,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5892,
+            "sd": 0.2436,
+            "median": 0.6609,
+            "iqr": [
+              0.3732,
+              0.795
+            ],
+            "cluster_ci95": [
+              0.4696,
+              0.6997
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5508,
+            "sd": 0.0767,
+            "median": 0.5399,
+            "iqr": [
+              0.51,
+              0.6298
+            ],
+            "cluster_ci95": [
+              0.5164,
+              0.586
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.55,
+            "sd": 0.1637,
+            "median": 0.5999,
+            "iqr": [
+              0.4261,
+              0.6598
+            ],
+            "cluster_ci95": [
+              0.4801,
+              0.6204
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5541,
+            "sd": 0.1747,
+            "median": 0.6103,
+            "iqr": [
+              0.419,
+              0.6736
+            ],
+            "cluster_ci95": [
+              0.4712,
+              0.6306
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5962,
+          "auc_impact": 0.5102,
+          "auc_ordinal": 0.5655,
+          "auc_selective_hit": 0.5688,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5962,
+            "sd": 0.1662,
+            "median": 0.5841,
+            "iqr": [
+              0.514,
+              0.7279
+            ],
+            "cluster_ci95": [
+              0.5191,
+              0.6718
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5102,
+            "sd": 0.1028,
+            "median": 0.5211,
+            "iqr": [
+              0.4496,
+              0.6085
+            ],
+            "cluster_ci95": [
+              0.4636,
+              0.5556
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5655,
+            "sd": 0.1044,
+            "median": 0.5475,
+            "iqr": [
+              0.5132,
+              0.636
+            ],
+            "cluster_ci95": [
+              0.5153,
+              0.6134
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5688,
+            "sd": 0.1098,
+            "median": 0.5527,
+            "iqr": [
+              0.5133,
+              0.6494
+            ],
+            "cluster_ci95": [
+              0.5197,
+              0.6187
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6545,
+          "auc_impact": 0.5579,
+          "auc_ordinal": 0.6005,
+          "auc_selective_hit": 0.6067,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6545,
+            "sd": 0.192,
+            "median": 0.634,
+            "iqr": [
+              0.4996,
+              0.7712
+            ],
+            "cluster_ci95": [
+              0.5681,
+              0.7427
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5579,
+            "sd": 0.0965,
+            "median": 0.5795,
+            "iqr": [
+              0.5155,
+              0.6182
+            ],
+            "cluster_ci95": [
+              0.5103,
+              0.6012
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6005,
+            "sd": 0.1218,
+            "median": 0.5778,
+            "iqr": [
+              0.5063,
+              0.6611
+            ],
+            "cluster_ci95": [
+              0.5464,
+              0.6586
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6067,
+            "sd": 0.1301,
+            "median": 0.5857,
+            "iqr": [
+              0.5057,
+              0.6722
+            ],
+            "cluster_ci95": [
+              0.5507,
+              0.6682
             ]
           }
         }
@@ -3851,7 +5996,7 @@
         "LRMSD": 71.27
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.5372,
@@ -3918,7 +6063,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.6,
           "auc_impact": 0.5448,
@@ -3985,7 +6130,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5417,
           "auc_impact": 0.5882,
@@ -4049,73 +6194,6 @@
             "cluster_ci95": [
               0.4752,
               0.5898
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.4946,
-          "auc_impact": 0.5583,
-          "auc_ordinal": 0.4983,
-          "auc_selective_hit": 0.4974,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4946,
-            "sd": 0.21,
-            "median": 0.5315,
-            "iqr": [
-              0.3568,
-              0.6278
-            ],
-            "cluster_ci95": [
-              0.3978,
-              0.5892
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.5583,
-            "sd": 0.0894,
-            "median": 0.5357,
-            "iqr": [
-              0.5157,
-              0.6178
-            ],
-            "cluster_ci95": [
-              0.5191,
-              0.6017
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4983,
-            "sd": 0.1307,
-            "median": 0.5269,
-            "iqr": [
-              0.4169,
-              0.5949
-            ],
-            "cluster_ci95": [
-              0.4366,
-              0.5556
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.4974,
-            "sd": 0.1418,
-            "median": 0.53,
-            "iqr": [
-              0.4145,
-              0.5984
-            ],
-            "cluster_ci95": [
-              0.433,
-              0.5584
             ]
           }
         },
@@ -4186,137 +6264,472 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6321,
-          "auc_impact": 0.5843,
-          "auc_ordinal": 0.5917,
-          "auc_selective_hit": 0.5963,
+          "auc_dir": 0.4946,
+          "auc_impact": 0.5583,
+          "auc_ordinal": 0.4983,
+          "auc_selective_hit": 0.4974,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6321,
-            "sd": 0.2086,
-            "median": 0.6617,
+            "mean": 0.4946,
+            "sd": 0.21,
+            "median": 0.5315,
             "iqr": [
-              0.4487,
-              0.766
+              0.3568,
+              0.6278
             ],
             "cluster_ci95": [
-              0.5393,
-              0.7267
+              0.3978,
+              0.5892
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.5843,
-            "sd": 0.0896,
-            "median": 0.57,
+            "mean": 0.5583,
+            "sd": 0.0894,
+            "median": 0.5357,
             "iqr": [
-              0.5354,
-              0.6193
+              0.5157,
+              0.6178
             ],
             "cluster_ci95": [
-              0.5431,
-              0.627
+              0.5191,
+              0.6017
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5917,
-            "sd": 0.1477,
-            "median": 0.5955,
+            "mean": 0.4983,
+            "sd": 0.1307,
+            "median": 0.5269,
             "iqr": [
-              0.4701,
-              0.6691
+              0.4169,
+              0.5949
             ],
             "cluster_ci95": [
-              0.527,
-              0.6596
+              0.4366,
+              0.5556
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5963,
-            "sd": 0.1551,
-            "median": 0.6016,
+            "mean": 0.4974,
+            "sd": 0.1418,
+            "median": 0.53,
             "iqr": [
-              0.4668,
-              0.6805
+              0.4145,
+              0.5984
             ],
             "cluster_ci95": [
-              0.5265,
-              0.6662
+              0.433,
+              0.5584
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "SaProt-650M (3D-Token ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6413,
-          "auc_impact": 0.5151,
-          "auc_ordinal": 0.5868,
-          "auc_selective_hit": 0.5934,
+          "auc_dir": 0.5016,
+          "auc_impact": 0.4967,
+          "auc_ordinal": 0.5171,
+          "auc_selective_hit": 0.5145,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6413,
-            "sd": 0.1311,
-            "median": 0.6319,
+            "mean": 0.5016,
+            "sd": 0.2096,
+            "median": 0.4667,
             "iqr": [
-              0.5426,
-              0.7136
+              0.3555,
+              0.6168
             ],
             "cluster_ci95": [
-              0.5818,
-              0.7078
+              0.408,
+              0.6023
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.5151,
-            "sd": 0.0736,
-            "median": 0.5096,
+            "mean": 0.4967,
+            "sd": 0.0857,
+            "median": 0.5185,
             "iqr": [
-              0.473,
-              0.5462
+              0.4429,
+              0.5385
             ],
             "cluster_ci95": [
-              0.4816,
-              0.5497
+              0.4558,
+              0.5348
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5868,
-            "sd": 0.0813,
-            "median": 0.5766,
+            "mean": 0.5171,
+            "sd": 0.144,
+            "median": 0.4833,
             "iqr": [
-              0.5268,
-              0.6141
+              0.4226,
+              0.5747
             ],
             "cluster_ci95": [
-              0.5523,
-              0.6262
+              0.456,
+              0.5838
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5934,
-            "sd": 0.0876,
-            "median": 0.5823,
+            "mean": 0.5145,
+            "sd": 0.1537,
+            "median": 0.4816,
             "iqr": [
-              0.5293,
-              0.627
+              0.4143,
+              0.5824
             ],
             "cluster_ci95": [
-              0.5551,
-              0.6374
+              0.4473,
+              0.5933
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5229,
+          "auc_impact": 0.5403,
+          "auc_ordinal": 0.5187,
+          "auc_selective_hit": 0.5182,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5229,
+            "sd": 0.2877,
+            "median": 0.5432,
+            "iqr": [
+              0.3943,
+              0.7235
+            ],
+            "cluster_ci95": [
+              0.3853,
+              0.6427
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5403,
+            "sd": 0.1285,
+            "median": 0.539,
+            "iqr": [
+              0.4794,
+              0.61
+            ],
+            "cluster_ci95": [
+              0.4795,
+              0.6016
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5187,
+            "sd": 0.2071,
+            "median": 0.5389,
+            "iqr": [
+              0.4289,
+              0.6334
+            ],
+            "cluster_ci95": [
+              0.4237,
+              0.6133
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5182,
+            "sd": 0.2168,
+            "median": 0.5413,
+            "iqr": [
+              0.4215,
+              0.6426
+            ],
+            "cluster_ci95": [
+              0.4202,
+              0.6125
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.641,
+          "auc_impact": 0.5863,
+          "auc_ordinal": 0.5977,
+          "auc_selective_hit": 0.6028,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.641,
+            "sd": 0.2124,
+            "median": 0.656,
+            "iqr": [
+              0.4622,
+              0.7903
+            ],
+            "cluster_ci95": [
+              0.5455,
+              0.742
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5863,
+            "sd": 0.0904,
+            "median": 0.57,
+            "iqr": [
+              0.5351,
+              0.6203
+            ],
+            "cluster_ci95": [
+              0.5446,
+              0.6294
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5977,
+            "sd": 0.1488,
+            "median": 0.5957,
+            "iqr": [
+              0.4803,
+              0.6952
+            ],
+            "cluster_ci95": [
+              0.5308,
+              0.6652
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6028,
+            "sd": 0.1568,
+            "median": 0.6018,
+            "iqr": [
+              0.4779,
+              0.7111
+            ],
+            "cluster_ci95": [
+              0.5311,
+              0.675
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6171,
+          "auc_impact": 0.548,
+          "auc_ordinal": 0.5692,
+          "auc_selective_hit": 0.5741,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6171,
+            "sd": 0.2574,
+            "median": 0.6758,
+            "iqr": [
+              0.3919,
+              0.8348
+            ],
+            "cluster_ci95": [
+              0.4952,
+              0.7359
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.548,
+            "sd": 0.0789,
+            "median": 0.5405,
+            "iqr": [
+              0.4863,
+              0.6026
+            ],
+            "cluster_ci95": [
+              0.5116,
+              0.5831
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5692,
+            "sd": 0.1673,
+            "median": 0.6049,
+            "iqr": [
+              0.4397,
+              0.6942
+            ],
+            "cluster_ci95": [
+              0.4988,
+              0.6425
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5741,
+            "sd": 0.1796,
+            "median": 0.6096,
+            "iqr": [
+              0.4335,
+              0.7099
+            ],
+            "cluster_ci95": [
+              0.4939,
+              0.6529
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6018,
+          "auc_impact": 0.5254,
+          "auc_ordinal": 0.5688,
+          "auc_selective_hit": 0.5724,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6018,
+            "sd": 0.1575,
+            "median": 0.5762,
+            "iqr": [
+              0.5216,
+              0.7281
+            ],
+            "cluster_ci95": [
+              0.5293,
+              0.6728
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5254,
+            "sd": 0.1164,
+            "median": 0.53,
+            "iqr": [
+              0.4439,
+              0.6202
+            ],
+            "cluster_ci95": [
+              0.4731,
+              0.5771
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5688,
+            "sd": 0.1013,
+            "median": 0.5436,
+            "iqr": [
+              0.5092,
+              0.6369
+            ],
+            "cluster_ci95": [
+              0.522,
+              0.6151
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5724,
+            "sd": 0.1062,
+            "median": 0.5495,
+            "iqr": [
+              0.5122,
+              0.6505
+            ],
+            "cluster_ci95": [
+              0.525,
+              0.6209
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6572,
+          "auc_impact": 0.5635,
+          "auc_ordinal": 0.6048,
+          "auc_selective_hit": 0.6109,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6572,
+            "sd": 0.204,
+            "median": 0.6212,
+            "iqr": [
+              0.4882,
+              0.7808
+            ],
+            "cluster_ci95": [
+              0.5676,
+              0.7525
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5635,
+            "sd": 0.0892,
+            "median": 0.5625,
+            "iqr": [
+              0.4981,
+              0.6183
+            ],
+            "cluster_ci95": [
+              0.5231,
+              0.6049
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6048,
+            "sd": 0.1291,
+            "median": 0.5666,
+            "iqr": [
+              0.5062,
+              0.6703
+            ],
+            "cluster_ci95": [
+              0.5465,
+              0.6669
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6109,
+            "sd": 0.1381,
+            "median": 0.573,
+            "iqr": [
+              0.5023,
+              0.6847
+            ],
+            "cluster_ci95": [
+              0.5513,
+              0.6759
             ]
           }
         }
@@ -4331,7 +6744,7 @@
         "LRMSD": 112.0
       },
       "models": {
-        "WT 3D Contact (-min C\u03b2)": {
+        "WT 3D Contact (-min Cβ)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5,
           "auc_impact": 0.5554,
@@ -4398,7 +6811,7 @@
             ]
           }
         },
-        "PRODIGY+SASA (3D ZS)": {
+        "PRODIGY+SASA (3D Energy ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.628,
           "auc_impact": 0.5391,
@@ -4465,7 +6878,7 @@
             ]
           }
         },
-        "ProteinMPNN (3D ZS)": {
+        "ProteinMPNN (3D Complex ZS)": {
           "n_eligible_clusters": 20,
           "auc_dir": 0.5137,
           "auc_impact": 0.5779,
@@ -4529,73 +6942,6 @@
             "cluster_ci95": [
               0.4502,
               0.5825
-            ]
-          }
-        },
-        "ESM-IF1 (3D ZS)": {
-          "n_eligible_clusters": 20,
-          "auc_dir": 0.5437,
-          "auc_impact": 0.5607,
-          "auc_ordinal": 0.5294,
-          "auc_selective_hit": 0.5341,
-          "sign": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5437,
-            "sd": 0.2091,
-            "median": 0.5618,
-            "iqr": [
-              0.4663,
-              0.6632
-            ],
-            "cluster_ci95": [
-              0.4472,
-              0.6346
-            ]
-          },
-          "impact": {
-            "n_clusters": 17,
-            "coverage": "17/20",
-            "mean": 0.5607,
-            "sd": 0.0901,
-            "median": 0.5731,
-            "iqr": [
-              0.5198,
-              0.6023
-            ],
-            "cluster_ci95": [
-              0.5168,
-              0.5995
-            ]
-          },
-          "ordinal": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5294,
-            "sd": 0.1256,
-            "median": 0.5513,
-            "iqr": [
-              0.4801,
-              0.5999
-            ],
-            "cluster_ci95": [
-              0.4726,
-              0.5851
-            ]
-          },
-          "hit": {
-            "n_clusters": 18,
-            "coverage": "18/20",
-            "mean": 0.5341,
-            "sd": 0.1342,
-            "median": 0.553,
-            "iqr": [
-              0.4773,
-              0.6063
-            ],
-            "cluster_ci95": [
-              0.4695,
-              0.5928
             ]
           }
         },
@@ -4666,141 +7012,797 @@
             ]
           }
         },
-        "ANTIPASTI (3D CNN)": {
+        "ESM-IF1 (3D Complex ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.6156,
-          "auc_impact": 0.6127,
-          "auc_ordinal": 0.5891,
-          "auc_selective_hit": 0.5951,
+          "auc_dir": 0.5437,
+          "auc_impact": 0.5607,
+          "auc_ordinal": 0.5294,
+          "auc_selective_hit": 0.5341,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.6156,
-            "sd": 0.2245,
-            "median": 0.5895,
+            "mean": 0.5437,
+            "sd": 0.2091,
+            "median": 0.5618,
             "iqr": [
-              0.4691,
-              0.7742
+              0.4663,
+              0.6632
             ],
             "cluster_ci95": [
-              0.5144,
-              0.722
+              0.4472,
+              0.6346
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.6127,
-            "sd": 0.0989,
-            "median": 0.6092,
+            "mean": 0.5607,
+            "sd": 0.0901,
+            "median": 0.5731,
             "iqr": [
-              0.5287,
-              0.7017
+              0.5198,
+              0.6023
             ],
             "cluster_ci95": [
-              0.5681,
-              0.6578
+              0.5168,
+              0.5995
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5891,
-            "sd": 0.1609,
-            "median": 0.5539,
+            "mean": 0.5294,
+            "sd": 0.1256,
+            "median": 0.5513,
             "iqr": [
-              0.4787,
-              0.665
+              0.4801,
+              0.5999
             ],
             "cluster_ci95": [
-              0.5208,
-              0.6644
+              0.4726,
+              0.5851
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5951,
-            "sd": 0.1685,
-            "median": 0.5581,
+            "mean": 0.5341,
+            "sd": 0.1342,
+            "median": 0.553,
             "iqr": [
               0.4773,
-              0.6777
+              0.6063
             ],
             "cluster_ci95": [
-              0.5219,
-              0.6737
+              0.4695,
+              0.5928
             ]
           }
         },
-        "GearBind (3D GNN)": {
+        "SaProt-650M (3D-Token ZS)": {
           "n_eligible_clusters": 20,
-          "auc_dir": 0.5528,
-          "auc_impact": 0.5507,
+          "auc_dir": 0.5294,
+          "auc_impact": 0.5411,
           "auc_ordinal": 0.5304,
-          "auc_selective_hit": 0.534,
+          "auc_selective_hit": 0.5309,
           "sign": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.5528,
-            "sd": 0.1663,
-            "median": 0.5561,
+            "mean": 0.5294,
+            "sd": 0.2175,
+            "median": 0.483,
             "iqr": [
-              0.4944,
-              0.6106
+              0.4267,
+              0.6708
             ],
             "cluster_ci95": [
-              0.4813,
-              0.6301
+              0.4319,
+              0.6286
             ]
           },
           "impact": {
             "n_clusters": 17,
             "coverage": "17/20",
-            "mean": 0.5507,
-            "sd": 0.1016,
-            "median": 0.5714,
+            "mean": 0.5411,
+            "sd": 0.0923,
+            "median": 0.5559,
             "iqr": [
-              0.4807,
-              0.6138
+              0.5363,
+              0.6015
             ],
             "cluster_ci95": [
-              0.5047,
-              0.5984
+              0.4968,
+              0.5813
             ]
           },
           "ordinal": {
             "n_clusters": 18,
             "coverage": "18/20",
             "mean": 0.5304,
-            "sd": 0.1154,
-            "median": 0.5334,
+            "sd": 0.149,
+            "median": 0.4907,
             "iqr": [
-              0.4874,
-              0.5654
+              0.4525,
+              0.6251
             ],
             "cluster_ci95": [
-              0.4787,
-              0.5818
+              0.4619,
+              0.596
             ]
           },
           "hit": {
             "n_clusters": 18,
             "coverage": "18/20",
-            "mean": 0.534,
-            "sd": 0.1226,
-            "median": 0.5367,
+            "mean": 0.5309,
+            "sd": 0.1585,
+            "median": 0.4894,
             "iqr": [
-              0.4881,
-              0.5719
+              0.449,
+              0.6331
             ],
             "cluster_ci95": [
-              0.4808,
-              0.5904
+              0.4577,
+              0.6057
+            ]
+          }
+        },
+        "SaProt-650M (3-State Hurdle)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6242,
+          "auc_impact": 0.5314,
+          "auc_ordinal": 0.5939,
+          "auc_selective_hit": 0.5976,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6242,
+            "sd": 0.246,
+            "median": 0.6149,
+            "iqr": [
+              0.4487,
+              0.8135
+            ],
+            "cluster_ci95": [
+              0.5145,
+              0.7324
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5314,
+            "sd": 0.1116,
+            "median": 0.5299,
+            "iqr": [
+              0.5083,
+              0.6029
+            ],
+            "cluster_ci95": [
+              0.4784,
+              0.5851
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5939,
+            "sd": 0.1828,
+            "median": 0.5643,
+            "iqr": [
+              0.4699,
+              0.6877
+            ],
+            "cluster_ci95": [
+              0.5117,
+              0.671
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5976,
+            "sd": 0.1902,
+            "median": 0.5725,
+            "iqr": [
+              0.4668,
+              0.7087
+            ],
+            "cluster_ci95": [
+              0.5169,
+              0.6862
+            ]
+          }
+        },
+        "ANTIPASTI (Normal-Mode 3D CNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.615,
+          "auc_impact": 0.6122,
+          "auc_ordinal": 0.5882,
+          "auc_selective_hit": 0.5942,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.615,
+            "sd": 0.2239,
+            "median": 0.5895,
+            "iqr": [
+              0.4691,
+              0.7742
+            ],
+            "cluster_ci95": [
+              0.5141,
+              0.7215
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.6122,
+            "sd": 0.0961,
+            "median": 0.6091,
+            "iqr": [
+              0.535,
+              0.7017
+            ],
+            "cluster_ci95": [
+              0.5686,
+              0.6556
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5882,
+            "sd": 0.1594,
+            "median": 0.5539,
+            "iqr": [
+              0.4787,
+              0.665
+            ],
+            "cluster_ci95": [
+              0.5207,
+              0.6626
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5942,
+            "sd": 0.1671,
+            "median": 0.5581,
+            "iqr": [
+              0.4773,
+              0.6777
+            ],
+            "cluster_ci95": [
+              0.5217,
+              0.6721
+            ]
+          }
+        },
+        "GearBind (3D Geometric GNN)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5491,
+          "auc_impact": 0.5559,
+          "auc_ordinal": 0.5228,
+          "auc_selective_hit": 0.5274,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5491,
+            "sd": 0.2242,
+            "median": 0.5616,
+            "iqr": [
+              0.3779,
+              0.6951
+            ],
+            "cluster_ci95": [
+              0.4463,
+              0.6487
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5559,
+            "sd": 0.1075,
+            "median": 0.5736,
+            "iqr": [
+              0.4667,
+              0.6189
+            ],
+            "cluster_ci95": [
+              0.5069,
+              0.6063
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5228,
+            "sd": 0.1588,
+            "median": 0.5361,
+            "iqr": [
+              0.4221,
+              0.6106
+            ],
+            "cluster_ci95": [
+              0.4525,
+              0.5924
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5274,
+            "sd": 0.1672,
+            "median": 0.5402,
+            "iqr": [
+              0.4153,
+              0.6224
+            ],
+            "cluster_ci95": [
+              0.4542,
+              0.6015
+            ]
+          }
+        },
+        "WALLE-Affinity (3-State 3D Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.6006,
+          "auc_impact": 0.5151,
+          "auc_ordinal": 0.5675,
+          "auc_selective_hit": 0.571,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.6006,
+            "sd": 0.1668,
+            "median": 0.5814,
+            "iqr": [
+              0.4925,
+              0.7288
+            ],
+            "cluster_ci95": [
+              0.5236,
+              0.6771
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5151,
+            "sd": 0.1158,
+            "median": 0.5212,
+            "iqr": [
+              0.4333,
+              0.5766
+            ],
+            "cluster_ci95": [
+              0.4646,
+              0.5679
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5675,
+            "sd": 0.1072,
+            "median": 0.5489,
+            "iqr": [
+              0.4872,
+              0.6561
+            ],
+            "cluster_ci95": [
+              0.5189,
+              0.6192
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.571,
+            "sd": 0.1124,
+            "median": 0.5538,
+            "iqr": [
+              0.4884,
+              0.6687
+            ],
+            "cluster_ci95": [
+              0.5225,
+              0.6239
+            ]
+          }
+        },
+        "Node-LogiCA (3D Logit Graph)": {
+          "n_eligible_clusters": 20,
+          "auc_dir": 0.5914,
+          "auc_impact": 0.5593,
+          "auc_ordinal": 0.5572,
+          "auc_selective_hit": 0.5628,
+          "sign": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5914,
+            "sd": 0.1872,
+            "median": 0.5568,
+            "iqr": [
+              0.4925,
+              0.6532
+            ],
+            "cluster_ci95": [
+              0.5093,
+              0.6814
+            ]
+          },
+          "impact": {
+            "n_clusters": 17,
+            "coverage": "17/20",
+            "mean": 0.5593,
+            "sd": 0.0899,
+            "median": 0.5689,
+            "iqr": [
+              0.5385,
+              0.6026
+            ],
+            "cluster_ci95": [
+              0.5159,
+              0.5984
+            ]
+          },
+          "ordinal": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5572,
+            "sd": 0.1159,
+            "median": 0.5381,
+            "iqr": [
+              0.4947,
+              0.5836
+            ],
+            "cluster_ci95": [
+              0.5061,
+              0.6096
+            ]
+          },
+          "hit": {
+            "n_clusters": 18,
+            "coverage": "18/20",
+            "mean": 0.5628,
+            "sd": 0.1256,
+            "median": 0.5433,
+            "iqr": [
+              0.4943,
+              0.5928
+            ],
+            "cluster_ci95": [
+              0.5087,
+              0.6211
             ]
           }
         }
       }
+    }
+  },
+  "dockq_vs_performance_across_10_regimes": {
+    "WT 3D Contact (-min Cβ)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": 0.0,
+        "spearman_p": 1.0,
+        "pearson_r": 0.0,
+        "pearson_p": 1.0
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": 0.0,
+        "spearman_p": 1.0,
+        "pearson_r": 0.0,
+        "pearson_p": 1.0
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.8667,
+        "spearman_p": 0.0012,
+        "pearson_r": 0.8817,
+        "pearson_p": 0.0007
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": 0.0,
+        "spearman_p": 1.0,
+        "pearson_r": 0.0,
+        "pearson_p": 1.0
+      },
+      "native_ord": 0.5,
+      "wrong_epitope_ord": 0.5,
+      "delta_native_to_wrong_ord": 0.0
+    },
+    "PRODIGY+SASA (3D Energy ZS)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": 0.5394,
+        "spearman_p": 0.1076,
+        "pearson_r": 0.4574,
+        "pearson_p": 0.1838
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": -0.0424,
+        "spearman_p": 0.9074,
+        "pearson_r": 0.1126,
+        "pearson_p": 0.7568
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.7091,
+        "spearman_p": 0.0217,
+        "pearson_r": 0.8381,
+        "pearson_p": 0.0025
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": 0.5394,
+        "spearman_p": 0.1076,
+        "pearson_r": 0.4437,
+        "pearson_p": 0.1989
+      },
+      "native_ord": 0.5775,
+      "wrong_epitope_ord": 0.573,
+      "delta_native_to_wrong_ord": 0.0045
+    },
+    "ProteinMPNN (3D Complex ZS)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": 0.1945,
+        "spearman_p": 0.5902,
+        "pearson_r": 0.3279,
+        "pearson_p": 0.355
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": 0.1945,
+        "spearman_p": 0.5902,
+        "pearson_r": 0.3584,
+        "pearson_p": 0.3092
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.3333,
+        "spearman_p": 0.3466,
+        "pearson_r": 0.531,
+        "pearson_p": 0.1142
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": 0.1945,
+        "spearman_p": 0.5902,
+        "pearson_r": 0.3077,
+        "pearson_p": 0.3871
+      },
+      "native_ord": 0.6321,
+      "wrong_epitope_ord": 0.5135,
+      "delta_native_to_wrong_ord": 0.1186
+    },
+    "AntiFold (3D Ab-Ag ZS)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": -0.0788,
+        "spearman_p": 0.8287,
+        "pearson_r": -0.1221,
+        "pearson_p": 0.7369
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": -0.2121,
+        "spearman_p": 0.5563,
+        "pearson_r": -0.2768,
+        "pearson_p": 0.4388
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.6121,
+        "spearman_p": 0.06,
+        "pearson_r": 0.74,
+        "pearson_p": 0.0144
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": -0.0788,
+        "spearman_p": 0.8287,
+        "pearson_r": -0.12,
+        "pearson_p": 0.7413
+      },
+      "native_ord": 0.4999,
+      "wrong_epitope_ord": 0.5023,
+      "delta_native_to_wrong_ord": -0.0024
+    },
+    "ESM-IF1 (3D Complex ZS)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": 0.3697,
+        "spearman_p": 0.2931,
+        "pearson_r": 0.5217,
+        "pearson_p": 0.122
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": 0.3697,
+        "spearman_p": 0.2931,
+        "pearson_r": 0.5694,
+        "pearson_p": 0.0858
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.7333,
+        "spearman_p": 0.0158,
+        "pearson_r": 0.6728,
+        "pearson_p": 0.033
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": 0.3697,
+        "spearman_p": 0.2931,
+        "pearson_r": 0.5096,
+        "pearson_p": 0.1324
+      },
+      "native_ord": 0.5875,
+      "wrong_epitope_ord": 0.5294,
+      "delta_native_to_wrong_ord": 0.0581
+    },
+    "SaProt-650M (3D-Token ZS)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": -0.1,
+        "spearman_p": 0.7833,
+        "pearson_r": -0.1375,
+        "pearson_p": 0.7047
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": -0.025,
+        "spearman_p": 0.9453,
+        "pearson_r": 0.0084,
+        "pearson_p": 0.9816
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.4454,
+        "spearman_p": 0.197,
+        "pearson_r": 0.5661,
+        "pearson_p": 0.0881
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": -0.1,
+        "spearman_p": 0.7833,
+        "pearson_r": -0.1566,
+        "pearson_p": 0.6657
+      },
+      "native_ord": 0.5304,
+      "wrong_epitope_ord": 0.5304,
+      "delta_native_to_wrong_ord": 0.0
+    },
+    "SaProt-650M (3-State Hurdle)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": 0.3576,
+        "spearman_p": 0.3104,
+        "pearson_r": 0.3597,
+        "pearson_p": 0.3073
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": 0.3576,
+        "spearman_p": 0.3104,
+        "pearson_r": 0.4073,
+        "pearson_p": 0.2427
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.7697,
+        "spearman_p": 0.0092,
+        "pearson_r": 0.7846,
+        "pearson_p": 0.0072
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": 0.3576,
+        "spearman_p": 0.3104,
+        "pearson_r": 0.3498,
+        "pearson_p": 0.3217
+      },
+      "native_ord": 0.596,
+      "wrong_epitope_ord": 0.5939,
+      "delta_native_to_wrong_ord": 0.0021
+    },
+    "ANTIPASTI (Normal-Mode 3D CNN)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": 0.1824,
+        "spearman_p": 0.6141,
+        "pearson_r": 0.3284,
+        "pearson_p": 0.3543
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": 0.2364,
+        "spearman_p": 0.5109,
+        "pearson_r": 0.3509,
+        "pearson_p": 0.3201
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.6121,
+        "spearman_p": 0.06,
+        "pearson_r": 0.5874,
+        "pearson_p": 0.0741
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": 0.1824,
+        "spearman_p": 0.6141,
+        "pearson_r": 0.3109,
+        "pearson_p": 0.382
+      },
+      "native_ord": 0.6516,
+      "wrong_epitope_ord": 0.5882,
+      "delta_native_to_wrong_ord": 0.0634
+    },
+    "GearBind (3D Geometric GNN)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": 0.5758,
+        "spearman_p": 0.0816,
+        "pearson_r": 0.4927,
+        "pearson_p": 0.1479
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": 0.4061,
+        "spearman_p": 0.2443,
+        "pearson_r": 0.361,
+        "pearson_p": 0.3055
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.8303,
+        "spearman_p": 0.0029,
+        "pearson_r": 0.8765,
+        "pearson_p": 0.0009
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": 0.5758,
+        "spearman_p": 0.0816,
+        "pearson_r": 0.4971,
+        "pearson_p": 0.1438
+      },
+      "native_ord": 0.5806,
+      "wrong_epitope_ord": 0.5228,
+      "delta_native_to_wrong_ord": 0.0578
+    },
+    "WALLE-Affinity (3-State 3D Graph)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": -0.3818,
+        "spearman_p": 0.2763,
+        "pearson_r": -0.1548,
+        "pearson_p": 0.6694
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": -0.3697,
+        "spearman_p": 0.2931,
+        "pearson_r": -0.198,
+        "pearson_p": 0.5835
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.6727,
+        "spearman_p": 0.033,
+        "pearson_r": 0.7552,
+        "pearson_p": 0.0115
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": -0.3818,
+        "spearman_p": 0.2763,
+        "pearson_r": -0.1468,
+        "pearson_p": 0.6858
+      },
+      "native_ord": 0.5631,
+      "wrong_epitope_ord": 0.5675,
+      "delta_native_to_wrong_ord": -0.0044
+    },
+    "Node-LogiCA (3D Logit Graph)": {
+      "dockq_vs_ordinal": {
+        "spearman_rho": 0.8061,
+        "spearman_p": 0.0049,
+        "pearson_r": 0.8024,
+        "pearson_p": 0.0052
+      },
+      "dockq_vs_sign": {
+        "spearman_rho": 0.697,
+        "spearman_p": 0.0251,
+        "pearson_r": 0.7444,
+        "pearson_p": 0.0135
+      },
+      "dockq_vs_impact": {
+        "spearman_rho": 0.6848,
+        "spearman_p": 0.0289,
+        "pearson_r": 0.8161,
+        "pearson_p": 0.004
+      },
+      "fnat_vs_ordinal": {
+        "spearman_rho": 0.8061,
+        "spearman_p": 0.0049,
+        "pearson_r": 0.7966,
+        "pearson_p": 0.0058
+      },
+      "native_ord": 0.6861,
+      "wrong_epitope_ord": 0.5572,
+      "delta_native_to_wrong_ord": 0.1289
     }
   }
 }

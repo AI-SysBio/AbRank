@@ -46,16 +46,16 @@
     "transform": "cr:transform"
   },
   "@type": "sc:Dataset",
-  "name": "AbRank: A Sequence- and Lineage-Disjoint 3-State Antibody-Antigen Mutation Effect and Affinity Ranking Benchmark",
+  "name": "AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction",
   "conformsTo": [
     "http://mlcommons.org/croissant/1.0",
     "http://mlcommons.org/croissant/RAI/1.0"
   ],
   "version": "2.0.0",
   "datePublished": "2026-05-01",
-  "description": "AbRank standardizes 20-amino-acid sequence-complete antibody-antigen and single-domain nanobody (VHH) binding measurements across 24 public experimental sources spanning 192 cataloged antigen groups (161 non-viral, 31 viral; 47 core Kd groups with >=5 measurements, 22 <50%-identity LOACO local mutation clusters, 19 candidate clusters, and 25 unfiltered variant panels) and 851 3D structural scaffolds (340 experimental RCSB PDB co-crystals + 511 unbound IgFold Fv/VHH + RCSB antigen scaffolds) under empirically calibrated 3-state noise-buffered ranking ({-1: Depleted, 0: Neutral, +1: Improved}).",
+  "description": "AbRank brings together 430,636 measurements from 24 resources, covering 192 antigen groups and 851 parental scaffolds. The paired-chain affinity subset contains 120,721 measurements. Of the antigen groups, 47 have at least five core measurements. The 47 experimental scaffolds in Track 1B are a separate count. The three tasks are affinity maturation, candidate selection and transfer across assays and antibody formats.",
   "url": "https://github.com/AI-SysBio/AbRank",
-  "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.en",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
   "isLiveDataset": false,
   "keywords": [
     "antibody-antigen binding",
@@ -79,7 +79,7 @@
   ],
   "rai:personalSensitiveInformation": "None. All records consist exclusively of non-personal molecular amino acid sequences (recombinant or in vitro-assayed antibodies, nanobodies, and purified protein antigens) and biochemical binding measurements.",
   "rai:dataBiases": "Public antibody binding databases overrepresent viral surface glycoproteins (Influenza HA, SARS-CoV-2 Spike, HIV-1 Env) and oncology targets (HER2, EGFR, PD-1/PD-L1). AbRank mitigates target-volume skew via sublinear sqrt(N) pair sampling caps, equal-weight per-antigen macro-averaging (>=5 pairs), and 22-cluster Leave-One-Antigen-Cluster-Out (LOACO) evaluation.",
-  "rai:dataLimitations": "3D inverse-folding scores are strongest when wild-type experimental co-crystal coordinates are available (Regime I); de novo candidate panels without solved co-crystals rely on unbound IgFold Fv/VHH models (Regime II). Dual-use biosafety note: viral neutralization and escape tracks include published historical HIV-1 and coronavirus strain sequences solely for defensive vaccine/therapeutic research.",
+  "rai:dataLimitations": "Group holdouts do not exclude all possible training exposure. See the release audit for the distinction between the fixed split and LOACO and the differences between Table S5 and version 7 labels. Dual-use biosafety note: viral neutralization and escape tracks include published historical HIV-1 and coronavirus strain sequences solely for defensive vaccine/therapeutic research.",
   "rai:dataUseCases": [
     "Benchmarking sequence-based and 3D structure-conditioned antibody/nanobody affinity predictors",
     "Evaluating hot-spot impact detection (neutral vs. consequential mutations) and directional affinity ranking on unseen biological targets",
@@ -132,7 +132,7 @@
       "name": "unseen_ag_splits",
       "encodingFormat": "text/tab-separated-values",
       "includes": "data/benchmark/splits/unseen_ag/*.tsv",
-      "description": "Canonical zero-leakage unseen-antigen (<50% Ag identity, <80% Ab identity) 3-state pairwise splits and unfiltered pointwise variant panels."
+      "description": "Fixed development unseen-antigen (<50% Ag identity, <80% Ab identity) 3-state pairwise splits and unfiltered pointwise variant panels."
     }
   ],
   "recordSet": [
@@ -142,15 +142,133 @@
       "name": "kd_assays",
       "description": "Standardized pointwise antibody-antigen Kd complexes.",
       "field": [
-        {"@type": "cr:Field", "@id": "kd_assays/AbAgID", "name": "AbAgID", "dataType": "sc:Text", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "AbAgID"}}},
-        {"@type": "cr:Field", "@id": "kd_assays/Dataset", "name": "Dataset", "dataType": "sc:Text", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "Dataset"}}},
-        {"@type": "cr:Field", "@id": "kd_assays/Ag_group", "name": "Ag_group", "dataType": "sc:Text", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "Ag_group"}}},
-        {"@type": "cr:Field", "@id": "kd_assays/Ag_cluster", "name": "Ag_cluster", "dataType": "sc:Text", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "Ag_cluster"}}},
-        {"@type": "cr:Field", "@id": "kd_assays/Ab_lineage", "name": "Ab_lineage", "dataType": "sc:Text", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "Ab_lineage"}}},
-        {"@type": "cr:Field", "@id": "kd_assays/binding_score", "name": "binding_score", "dataType": "sc:Float", "description": "Standardized pKd = 9 - log10(Kd [nM]), higher means stronger binding.", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "binding_score"}}},
-        {"@type": "cr:Field", "@id": "kd_assays/Ab_heavy_chain_seq", "name": "Ab_heavy_chain_seq", "dataType": "sc:Text", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "Ab_heavy_chain_seq"}}},
-        {"@type": "cr:Field", "@id": "kd_assays/Ab_light_chain_seq", "name": "Ab_light_chain_seq", "dataType": "sc:Text", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "Ab_light_chain_seq"}}},
-        {"@type": "cr:Field", "@id": "kd_assays/Ag_seq", "name": "Ag_seq", "dataType": "sc:Text", "source": {"fileObject": {"@id": "assays_kd.tsv"}, "extract": {"column": "Ag_seq"}}}
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/AbAgID",
+          "name": "AbAgID",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "AbAgID"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/Dataset",
+          "name": "Dataset",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "Dataset"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/Ag_group",
+          "name": "Ag_group",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "Ag_group"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/Ag_cluster",
+          "name": "Ag_cluster",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "Ag_cluster"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/Ab_lineage",
+          "name": "Ab_lineage",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "Ab_lineage"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/binding_score",
+          "name": "binding_score",
+          "dataType": "sc:Float",
+          "description": "Standardized pKd = 9 - log10(Kd [nM]), higher means stronger binding.",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "binding_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/Ab_heavy_chain_seq",
+          "name": "Ab_heavy_chain_seq",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "Ab_heavy_chain_seq"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/Ab_light_chain_seq",
+          "name": "Ab_light_chain_seq",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "Ab_light_chain_seq"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "kd_assays/Ag_seq",
+          "name": "Ag_seq",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "assays_kd.tsv"
+            },
+            "extract": {
+              "column": "Ag_seq"
+            }
+          }
+        }
       ]
     },
     {
@@ -159,13 +277,93 @@
       "name": "three_state_pairs",
       "description": "3-state noise-buffered pairwise comparisons ({-1: Depleted, 0: Neutral, +1: Improved}).",
       "field": [
-        {"@type": "cr:Field", "@id": "three_state_pairs/pair_id", "name": "pair_id", "dataType": "sc:Text", "source": {"fileSet": {"@id": "unseen_ag_splits"}, "extract": {"column": "pair_id"}}},
-        {"@type": "cr:Field", "@id": "three_state_pairs/AbAgID_1", "name": "AbAgID_1", "dataType": "sc:Text", "source": {"fileSet": {"@id": "unseen_ag_splits"}, "extract": {"column": "AbAgID_1"}}},
-        {"@type": "cr:Field", "@id": "three_state_pairs/AbAgID_2", "name": "AbAgID_2", "dataType": "sc:Text", "source": {"fileSet": {"@id": "unseen_ag_splits"}, "extract": {"column": "AbAgID_2"}}},
-        {"@type": "cr:Field", "@id": "three_state_pairs/binding_diff", "name": "binding_diff", "dataType": "sc:Float", "source": {"fileSet": {"@id": "unseen_ag_splits"}, "extract": {"column": "binding_diff"}}},
-        {"@type": "cr:Field", "@id": "three_state_pairs/label", "name": "label", "dataType": "sc:Integer", "description": "3-state label in {-1, 0, +1}.", "source": {"fileSet": {"@id": "unseen_ag_splits"}, "extract": {"column": "label"}}},
-        {"@type": "cr:Field", "@id": "three_state_pairs/Category", "name": "Category", "dataType": "sc:Text", "source": {"fileSet": {"@id": "unseen_ag_splits"}, "extract": {"column": "Category"}}}
+        {
+          "@type": "cr:Field",
+          "@id": "three_state_pairs/pair_id",
+          "name": "pair_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unseen_ag_splits"
+            },
+            "extract": {
+              "column": "pair_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "three_state_pairs/AbAgID_1",
+          "name": "AbAgID_1",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unseen_ag_splits"
+            },
+            "extract": {
+              "column": "AbAgID_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "three_state_pairs/AbAgID_2",
+          "name": "AbAgID_2",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unseen_ag_splits"
+            },
+            "extract": {
+              "column": "AbAgID_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "three_state_pairs/binding_diff",
+          "name": "binding_diff",
+          "dataType": "sc:Float",
+          "source": {
+            "fileSet": {
+              "@id": "unseen_ag_splits"
+            },
+            "extract": {
+              "column": "binding_diff"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "three_state_pairs/label",
+          "name": "label",
+          "dataType": "sc:Integer",
+          "description": "3-state label in {-1, 0, +1}.",
+          "source": {
+            "fileSet": {
+              "@id": "unseen_ag_splits"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "three_state_pairs/Category",
+          "name": "Category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileSet": {
+              "@id": "unseen_ag_splits"
+            },
+            "extract": {
+              "column": "Category"
+            }
+          }
+        }
       ]
     }
-  ]
+  ],
+  "citeAs": "Pelissier et al. (2026). AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction. https://github.com/AI-SysBio/AbRank"
 }

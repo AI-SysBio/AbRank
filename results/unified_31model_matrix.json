@@ -1,0 +1,5612 @@
+{
+  "benchmark": "AbRank v2.0.0",
+  "n_canonical_models": 31,
+  "n_sequence_plus_random": 21,
+  "n_structural_models": 10,
+  "n_trainable_models": 19,
+  "coverage_audit": {
+    "fixed_joint_holdout": "31/31",
+    "five_strategy_leakage_ladder": "31/31",
+    "matched_test_rank_reversals": "30/30",
+    "loaco_maturation": "31/31",
+    "candidate_selection_25panels": "31/31",
+    "margin_sensitivity_4grids": "31/31",
+    "cutoff_sensitivity_3cutoffs": "31/31",
+    "generative_full_cohort_1354": "21/21",
+    "generative_matched_3d_351": "31/31",
+    "matched_bound_unbound_3d": "10/10",
+    "structural_noise_sensitivity_3d": "10/10",
+    "cofolding_matched_18cl_3d": "10/10",
+    "cofolding_full_22cl_3d": "10/10",
+    "grouped_transfer_direct_3d_tracks": "31/31",
+    "grouped_transfer_direct_viral_tracks": "21/21",
+    "grouped_transfer_scratch_trainable": "19/19"
+  },
+  "fixed_split_pointwise_panel_audit": {
+    "total_heldout_variants": 363,
+    "total_ag_dataset_groups": 29,
+    "evaluated_panels_ge10_count": 6,
+    "evaluated_panels_ge10_variants": 320,
+    "excluded_small_groups_lt10_count": 23,
+    "excluded_small_groups_lt10_variants": 43,
+    "max_excluded_group_size": 5,
+    "evaluated_panels": {
+      "TSLP::IgDesign": 127,
+      "IL23R::Kothiwal": 70,
+      "LOX1::Kothiwal": 53,
+      "PDL1::Kothiwal": 29,
+      "HCMV_gB::SKEMPIv2": 21,
+      "DKK1::Kothiwal": 20
+    }
+  },
+  "macro_vs_pooled_aggregation": {
+    "fixed_unseen_ag_rank_corr": {
+      "n_models": 30,
+      "spearman_rho": 0.7495,
+      "spearman_p": 0.0,
+      "kendall_tau": 0.554
+    },
+    "loaco_local_rank_corr": {
+      "n_models": 30,
+      "spearman_rho": 0.2289,
+      "spearman_p": 0.2238,
+      "kendall_tau": 0.1544
+    },
+    "fixed_unseen_ag_31models": [
+      {
+        "model": "Random Baseline",
+        "macro_ord": 0.5,
+        "pooled_ord": 0.5,
+        "delta_pooled_minus_macro": 0.0
+      },
+      {
+        "model": "Biophys+AAC (Linear)",
+        "macro_ord": 0.6047,
+        "pooled_ord": 0.5293,
+        "delta_pooled_minus_macro": -0.0754
+      },
+      {
+        "model": "k-mer Dipeptide (Ridge)",
+        "macro_ord": 0.5035,
+        "pooled_ord": 0.4757,
+        "delta_pooled_minus_macro": -0.0278
+      },
+      {
+        "model": "ESMC-300M Cosine (Zero-Shot)",
+        "macro_ord": 0.3961,
+        "pooled_ord": 0.4131,
+        "delta_pooled_minus_macro": 0.017
+      },
+      {
+        "model": "ESM2-150M (Zero-Shot)",
+        "macro_ord": 0.4594,
+        "pooled_ord": 0.5032,
+        "delta_pooled_minus_macro": 0.0438
+      },
+      {
+        "model": "AbLang2-Paired (Zero-Shot)",
+        "macro_ord": 0.4861,
+        "pooled_ord": 0.5226,
+        "delta_pooled_minus_macro": 0.0365
+      },
+      {
+        "model": "ESMC-300M (Zero-Shot)",
+        "macro_ord": 0.468,
+        "pooled_ord": 0.4952,
+        "delta_pooled_minus_macro": 0.0272
+      },
+      {
+        "model": "ESMC+AbLang2 (Zero-Shot)",
+        "macro_ord": 0.4932,
+        "pooled_ord": 0.503,
+        "delta_pooled_minus_macro": 0.0098
+      },
+      {
+        "model": "ESM2-150M (Binary Probe)",
+        "macro_ord": 0.5737,
+        "pooled_ord": 0.5047,
+        "delta_pooled_minus_macro": -0.069
+      },
+      {
+        "model": "AbLang2-Paired (Binary Probe)",
+        "macro_ord": 0.4462,
+        "pooled_ord": 0.3703,
+        "delta_pooled_minus_macro": -0.0759
+      },
+      {
+        "model": "ESMC-300M (Raw-Diff Binary Probe)",
+        "macro_ord": 0.5468,
+        "pooled_ord": 0.5691,
+        "delta_pooled_minus_macro": 0.0223
+      },
+      {
+        "model": "ESMC-300M (Multi-Scale Binary)",
+        "macro_ord": 0.7102,
+        "pooled_ord": 0.7009,
+        "delta_pooled_minus_macro": -0.0093
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (Two-Head Binary)",
+        "macro_ord": 0.6816,
+        "pooled_ord": 0.611,
+        "delta_pooled_minus_macro": -0.0706
+      },
+      {
+        "model": "ESMC-300M (3-State Hurdle)",
+        "macro_ord": 0.7112,
+        "pooled_ord": 0.7325,
+        "delta_pooled_minus_macro": 0.0213
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (3-State Hurdle)",
+        "macro_ord": 0.6777,
+        "pooled_ord": 0.6296,
+        "delta_pooled_minus_macro": -0.0481
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (3-State XGBoost)",
+        "macro_ord": 0.6668,
+        "pooled_ord": 0.5869,
+        "delta_pooled_minus_macro": -0.0799
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (3-State Bilinear)",
+        "macro_ord": 0.5981,
+        "pooled_ord": 0.5663,
+        "delta_pooled_minus_macro": -0.0318
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (3-State Siamese)",
+        "macro_ord": 0.5526,
+        "pooled_ord": 0.4889,
+        "delta_pooled_minus_macro": -0.0637
+      },
+      {
+        "model": "MINT-650M (Multi-Chain ZS)",
+        "macro_ord": 0.5548,
+        "pooled_ord": 0.5305,
+        "delta_pooled_minus_macro": -0.0243
+      },
+      {
+        "model": "MINT-650M (3-State Hurdle)",
+        "macro_ord": 0.4375,
+        "pooled_ord": 0.5757,
+        "delta_pooled_minus_macro": 0.1382
+      },
+      {
+        "model": "LogiCA (1D Logit Cross-Attn)",
+        "macro_ord": 0.6192,
+        "pooled_ord": 0.5452,
+        "delta_pooled_minus_macro": -0.074
+      },
+      {
+        "model": "SaProt-650M (3D-Token ZS)",
+        "macro_ord": 0.4976,
+        "pooled_ord": 0.4664,
+        "delta_pooled_minus_macro": -0.0312
+      },
+      {
+        "model": "PRODIGY+SASA (3D Energy ZS)",
+        "macro_ord": 0.6334,
+        "pooled_ord": 0.7605,
+        "delta_pooled_minus_macro": 0.1271
+      },
+      {
+        "model": "ProteinMPNN (3D Complex ZS)",
+        "macro_ord": 0.5719,
+        "pooled_ord": 0.5822,
+        "delta_pooled_minus_macro": 0.0103
+      },
+      {
+        "model": "AntiFold (3D Ab-Ag ZS)",
+        "macro_ord": 0.497,
+        "pooled_ord": 0.5554,
+        "delta_pooled_minus_macro": 0.0584
+      },
+      {
+        "model": "ESM-IF1 (3D Complex ZS)",
+        "macro_ord": 0.4609,
+        "pooled_ord": 0.605,
+        "delta_pooled_minus_macro": 0.1441
+      },
+      {
+        "model": "SaProt-650M (3-State Hurdle)",
+        "macro_ord": 0.7536,
+        "pooled_ord": 0.6412,
+        "delta_pooled_minus_macro": -0.1124
+      },
+      {
+        "model": "ANTIPASTI (Normal-Mode 3D CNN)",
+        "macro_ord": 0.6666,
+        "pooled_ord": 0.7142,
+        "delta_pooled_minus_macro": 0.0476
+      },
+      {
+        "model": "GearBind (3D Geometric GNN)",
+        "macro_ord": 0.723,
+        "pooled_ord": 0.7279,
+        "delta_pooled_minus_macro": 0.0049
+      },
+      {
+        "model": "WALLE-Affinity (3-State 3D Graph)",
+        "macro_ord": 0.5234,
+        "pooled_ord": 0.6095,
+        "delta_pooled_minus_macro": 0.0861
+      },
+      {
+        "model": "Node-LogiCA (3D Logit Graph)",
+        "macro_ord": 0.7179,
+        "pooled_ord": 0.7728,
+        "delta_pooled_minus_macro": 0.0549
+      }
+    ],
+    "loaco_local_31models": [
+      {
+        "model": "Random Baseline",
+        "macro_ord": 0.5,
+        "pooled_ord": 0.5,
+        "delta_pooled_minus_macro": 0.0
+      },
+      {
+        "model": "Biophys+AAC (Linear)",
+        "macro_ord": 0.4835,
+        "pooled_ord": 0.5025,
+        "delta_pooled_minus_macro": 0.019
+      },
+      {
+        "model": "k-mer Dipeptide (Ridge)",
+        "macro_ord": 0.4451,
+        "pooled_ord": 0.5261,
+        "delta_pooled_minus_macro": 0.081
+      },
+      {
+        "model": "ESMC-300M Cosine (Zero-Shot)",
+        "macro_ord": 0.4952,
+        "pooled_ord": 0.5226,
+        "delta_pooled_minus_macro": 0.0274
+      },
+      {
+        "model": "ESM2-150M (Zero-Shot)",
+        "macro_ord": 0.4994,
+        "pooled_ord": 0.487,
+        "delta_pooled_minus_macro": -0.0124
+      },
+      {
+        "model": "AbLang2-Paired (Zero-Shot)",
+        "macro_ord": 0.4841,
+        "pooled_ord": 0.509,
+        "delta_pooled_minus_macro": 0.0249
+      },
+      {
+        "model": "ESMC-300M (Zero-Shot)",
+        "macro_ord": 0.5136,
+        "pooled_ord": 0.499,
+        "delta_pooled_minus_macro": -0.0146
+      },
+      {
+        "model": "ESMC+AbLang2 (Zero-Shot)",
+        "macro_ord": 0.5061,
+        "pooled_ord": 0.5093,
+        "delta_pooled_minus_macro": 0.0032
+      },
+      {
+        "model": "ESM2-150M (Binary Probe)",
+        "macro_ord": 0.4452,
+        "pooled_ord": 0.5022,
+        "delta_pooled_minus_macro": 0.057
+      },
+      {
+        "model": "AbLang2-Paired (Binary Probe)",
+        "macro_ord": 0.4639,
+        "pooled_ord": 0.5259,
+        "delta_pooled_minus_macro": 0.062
+      },
+      {
+        "model": "ESMC-300M (Raw-Diff Binary Probe)",
+        "macro_ord": 0.4715,
+        "pooled_ord": 0.5097,
+        "delta_pooled_minus_macro": 0.0382
+      },
+      {
+        "model": "ESMC-300M (Multi-Scale Binary)",
+        "macro_ord": 0.4972,
+        "pooled_ord": 0.5277,
+        "delta_pooled_minus_macro": 0.0305
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (Two-Head Binary)",
+        "macro_ord": 0.5028,
+        "pooled_ord": 0.4856,
+        "delta_pooled_minus_macro": -0.0172
+      },
+      {
+        "model": "ESMC-300M (3-State Hurdle)",
+        "macro_ord": 0.498,
+        "pooled_ord": 0.524,
+        "delta_pooled_minus_macro": 0.026
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (3-State Hurdle)",
+        "macro_ord": 0.5028,
+        "pooled_ord": 0.487,
+        "delta_pooled_minus_macro": -0.0158
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (3-State XGBoost)",
+        "macro_ord": 0.4042,
+        "pooled_ord": 0.5441,
+        "delta_pooled_minus_macro": 0.1399
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (3-State Bilinear)",
+        "macro_ord": 0.4601,
+        "pooled_ord": 0.5458,
+        "delta_pooled_minus_macro": 0.0857
+      },
+      {
+        "model": "ESMC+AbLang2+LLR (3-State Siamese)",
+        "macro_ord": 0.4733,
+        "pooled_ord": 0.5471,
+        "delta_pooled_minus_macro": 0.0738
+      },
+      {
+        "model": "MINT-650M (Multi-Chain ZS)",
+        "macro_ord": 0.5133,
+        "pooled_ord": 0.6065,
+        "delta_pooled_minus_macro": 0.0932
+      },
+      {
+        "model": "MINT-650M (3-State Hurdle)",
+        "macro_ord": 0.5009,
+        "pooled_ord": 0.5388,
+        "delta_pooled_minus_macro": 0.0379
+      },
+      {
+        "model": "LogiCA (1D Logit Cross-Attn)",
+        "macro_ord": 0.49,
+        "pooled_ord": 0.541,
+        "delta_pooled_minus_macro": 0.051
+      },
+      {
+        "model": "SaProt-650M (3D-Token ZS)",
+        "macro_ord": 0.5335,
+        "pooled_ord": 0.6336,
+        "delta_pooled_minus_macro": 0.1001
+      },
+      {
+        "model": "PRODIGY+SASA (3D Energy ZS)",
+        "macro_ord": 0.5617,
+        "pooled_ord": 0.4909,
+        "delta_pooled_minus_macro": -0.0708
+      },
+      {
+        "model": "ProteinMPNN (3D Complex ZS)",
+        "macro_ord": 0.6158,
+        "pooled_ord": 0.6235,
+        "delta_pooled_minus_macro": 0.0077
+      },
+      {
+        "model": "AntiFold (3D Ab-Ag ZS)",
+        "macro_ord": 0.5032,
+        "pooled_ord": 0.5333,
+        "delta_pooled_minus_macro": 0.0301
+      },
+      {
+        "model": "ESM-IF1 (3D Complex ZS)",
+        "macro_ord": 0.574,
+        "pooled_ord": 0.6426,
+        "delta_pooled_minus_macro": 0.0686
+      },
+      {
+        "model": "SaProt-650M (3-State Hurdle)",
+        "macro_ord": 0.4901,
+        "pooled_ord": 0.5065,
+        "delta_pooled_minus_macro": 0.0164
+      },
+      {
+        "model": "ANTIPASTI (Normal-Mode 3D CNN)",
+        "macro_ord": 0.5283,
+        "pooled_ord": 0.5249,
+        "delta_pooled_minus_macro": -0.0034
+      },
+      {
+        "model": "GearBind (3D Geometric GNN)",
+        "macro_ord": 0.5518,
+        "pooled_ord": 0.5712,
+        "delta_pooled_minus_macro": 0.0194
+      },
+      {
+        "model": "WALLE-Affinity (3-State 3D Graph)",
+        "macro_ord": 0.4914,
+        "pooled_ord": 0.5222,
+        "delta_pooled_minus_macro": 0.0308
+      },
+      {
+        "model": "Node-LogiCA (3D Logit Graph)",
+        "macro_ord": 0.5832,
+        "pooled_ord": 0.6444,
+        "delta_pooled_minus_macro": 0.0612
+      }
+    ]
+  },
+  "cross_task_rank_correlations": {
+    "tasks": [
+      {
+        "label": "Fixed Unseen-Ag (Ord)",
+        "key": "fixed_unseen_ag_ord"
+      },
+      {
+        "label": "Leakage R1 Random (Ord)",
+        "key": "leakage_r1_ord"
+      },
+      {
+        "label": "LOACO-Local 22-cl (Ord)",
+        "key": "loaco_local_ord"
+      },
+      {
+        "label": "LOACO-Cand 19-cl (Ord)",
+        "key": "loaco_cand_ord"
+      },
+      {
+        "label": "Panels 25 Top-Bind",
+        "key": "panels_top_bind"
+      },
+      {
+        "label": "Panels 25 Prec@20%",
+        "key": "panels_p20"
+      },
+      {
+        "label": "Gen Full 1,354 (Ord)",
+        "key": "gen_full_ord"
+      },
+      {
+        "label": "Gen Matched 3D 351 (Ord)",
+        "key": "gen_3d_ord"
+      },
+      {
+        "label": "Bound WT 18-cl (Ord)",
+        "key": "bound_18cl_ord"
+      },
+      {
+        "label": "Co-Fold 40-Pose 18-cl (Ord)",
+        "key": "cofold_40p_ord"
+      },
+      {
+        "label": "Transfer: ELISA (Ord)",
+        "key": "tr_elisa"
+      },
+      {
+        "label": "Transfer: VHH KD (Ord)",
+        "key": "tr_vhh"
+      },
+      {
+        "label": "Transfer: SKEMPI ΔΔG",
+        "key": "tr_skempi"
+      },
+      {
+        "label": "Transfer: AbAgym DMS",
+        "key": "tr_dms"
+      },
+      {
+        "label": "Transfer: Viral IC50",
+        "key": "tr_ic50"
+      },
+      {
+        "label": "Transfer: RBD Escape",
+        "key": "tr_escape"
+      }
+    ],
+    "pairwise": {
+      "fixed_unseen_ag_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.5211,
+          "spearman_p": 0.00315,
+          "kendall_tau": 0.4051
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0774,
+          "spearman_p": 0.68424,
+          "kendall_tau": 0.0552
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0136,
+          "spearman_p": 0.94326,
+          "kendall_tau": 0.0023
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.1257,
+          "spearman_p": 0.50807,
+          "kendall_tau": 0.0759
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.2803,
+          "spearman_p": 0.13348,
+          "kendall_tau": 0.1979
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.3398,
+          "spearman_p": 0.14264,
+          "kendall_tau": 0.2842
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1448,
+          "spearman_p": 0.44511,
+          "kendall_tau": 0.0897
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1697,
+          "spearman_p": 0.36985,
+          "kendall_tau": 0.108
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.6364,
+          "spearman_p": 0.04791,
+          "kendall_tau": 0.4667
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.0127,
+          "spearman_p": 0.94697,
+          "kendall_tau": 0.0299
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": 0.369,
+          "spearman_p": 0.0448,
+          "kendall_tau": 0.2353
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": -0.0567,
+          "spearman_p": 0.76589,
+          "kendall_tau": -0.0667
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.3224,
+          "spearman_p": 0.08233,
+          "kendall_tau": 0.223
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": -0.1714,
+          "spearman_p": 0.46989,
+          "kendall_tau": -0.0947
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.5139,
+          "spearman_p": 0.02045,
+          "kendall_tau": 0.3704
+        }
+      },
+      "leakage_r1_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.5211,
+          "spearman_p": 0.00315,
+          "kendall_tau": 0.4051
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1876,
+          "spearman_p": 0.32089,
+          "kendall_tau": -0.053
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1735,
+          "spearman_p": 0.35907,
+          "kendall_tau": 0.1289
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.4094,
+          "spearman_p": 0.02467,
+          "kendall_tau": 0.313
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.3206,
+          "spearman_p": 0.08406,
+          "kendall_tau": 0.2235
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.4829,
+          "spearman_p": 0.03103,
+          "kendall_tau": 0.3008
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1829,
+          "spearman_p": 0.33337,
+          "kendall_tau": 0.1473
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1406,
+          "spearman_p": 0.4586,
+          "kendall_tau": -0.0598
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.4424,
+          "spearman_p": 0.20042,
+          "kendall_tau": 0.2889
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": -0.0914,
+          "spearman_p": 0.63081,
+          "kendall_tau": -0.0368
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": 0.2676,
+          "spearman_p": 0.15276,
+          "kendall_tau": 0.1455
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": -0.0959,
+          "spearman_p": 0.6142,
+          "kendall_tau": -0.023
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.3573,
+          "spearman_p": 0.05256,
+          "kendall_tau": 0.2716
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.3648,
+          "spearman_p": 0.11378,
+          "kendall_tau": 0.2058
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.3481,
+          "spearman_p": 0.13253,
+          "kendall_tau": 0.2175
+        }
+      },
+      "loaco_local_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0774,
+          "spearman_p": 0.68424,
+          "kendall_tau": 0.0552
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1876,
+          "spearman_p": 0.32089,
+          "kendall_tau": -0.053
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3642,
+          "spearman_p": 0.04785,
+          "kendall_tau": 0.2486
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.3464,
+          "spearman_p": 0.06074,
+          "kendall_tau": 0.2209
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.1384,
+          "spearman_p": 0.46576,
+          "kendall_tau": 0.0806
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.1783,
+          "spearman_p": 0.45209,
+          "kendall_tau": -0.1003
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1455,
+          "spearman_p": 0.44295,
+          "kendall_tau": -0.1059
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.9296,
+          "spearman_p": 0.0,
+          "kendall_tau": 0.8009
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3818,
+          "spearman_p": 0.27626,
+          "kendall_tau": 0.2444
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.5789,
+          "spearman_p": 0.0008,
+          "kendall_tau": 0.4005
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.2493,
+          "spearman_p": 0.18404,
+          "kendall_tau": -0.1501
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.3983,
+          "spearman_p": 0.02927,
+          "kendall_tau": 0.313
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.1713,
+          "spearman_p": 0.36536,
+          "kendall_tau": 0.1151
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": -0.4746,
+          "spearman_p": 0.03448,
+          "kendall_tau": -0.3325
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": -0.1287,
+          "spearman_p": 0.58862,
+          "kendall_tau": -0.0902
+        }
+      },
+      "loaco_cand_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0136,
+          "spearman_p": 0.94326,
+          "kendall_tau": 0.0023
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1735,
+          "spearman_p": 0.35907,
+          "kendall_tau": 0.1289
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3642,
+          "spearman_p": 0.04785,
+          "kendall_tau": 0.2486
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.7103,
+          "spearman_p": 1e-05,
+          "kendall_tau": 0.531
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.4906,
+          "spearman_p": 0.00591,
+          "kendall_tau": 0.3452
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.1744,
+          "spearman_p": 0.46201,
+          "kendall_tau": 0.1368
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1849,
+          "spearman_p": 0.32806,
+          "kendall_tau": 0.1494
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3824,
+          "spearman_p": 0.03701,
+          "kendall_tau": 0.2598
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.2485,
+          "spearman_p": 0.48878,
+          "kendall_tau": 0.0667
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.3713,
+          "spearman_p": 0.04337,
+          "kendall_tau": 0.2736
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.4455,
+          "spearman_p": 0.01361,
+          "kendall_tau": -0.2999
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.4732,
+          "spearman_p": 0.00827,
+          "kendall_tau": 0.3057
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.2423,
+          "spearman_p": 0.19709,
+          "kendall_tau": 0.1724
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.4526,
+          "spearman_p": 0.04508,
+          "kendall_tau": 0.3263
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.0196,
+          "spearman_p": 0.93475,
+          "kendall_tau": 0.0106
+        }
+      },
+      "panels_top_bind": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1257,
+          "spearman_p": 0.50807,
+          "kendall_tau": 0.0759
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4094,
+          "spearman_p": 0.02467,
+          "kendall_tau": 0.313
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3464,
+          "spearman_p": 0.06074,
+          "kendall_tau": 0.2209
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.7103,
+          "spearman_p": 1e-05,
+          "kendall_tau": 0.531
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.6512,
+          "spearman_p": 0.0001,
+          "kendall_tau": 0.4741
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.3639,
+          "spearman_p": 0.11473,
+          "kendall_tau": 0.2211
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1942,
+          "spearman_p": 0.30376,
+          "kendall_tau": 0.131
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4016,
+          "spearman_p": 0.02784,
+          "kendall_tau": 0.269
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3212,
+          "spearman_p": 0.36547,
+          "kendall_tau": 0.2889
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.4283,
+          "spearman_p": 0.01823,
+          "kendall_tau": 0.2828
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.2788,
+          "spearman_p": 0.13565,
+          "kendall_tau": -0.1938
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.3677,
+          "spearman_p": 0.04558,
+          "kendall_tau": 0.223
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.471,
+          "spearman_p": 0.00862,
+          "kendall_tau": 0.3471
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.4241,
+          "spearman_p": 0.06241,
+          "kendall_tau": 0.2211
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.1159,
+          "spearman_p": 0.62662,
+          "kendall_tau": 0.0529
+        }
+      },
+      "panels_p20": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.2803,
+          "spearman_p": 0.13348,
+          "kendall_tau": 0.1979
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3206,
+          "spearman_p": 0.08406,
+          "kendall_tau": 0.2235
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1384,
+          "spearman_p": 0.46576,
+          "kendall_tau": 0.0806
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4906,
+          "spearman_p": 0.00591,
+          "kendall_tau": 0.3452
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.6512,
+          "spearman_p": 0.0001,
+          "kendall_tau": 0.4741
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.6421,
+          "spearman_p": 0.00227,
+          "kendall_tau": 0.3789
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4764,
+          "spearman_p": 0.00779,
+          "kendall_tau": 0.3038
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.2588,
+          "spearman_p": 0.16737,
+          "kendall_tau": 0.1749
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.1702,
+          "spearman_p": 0.63826,
+          "kendall_tau": 0.0899
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.0712,
+          "spearman_p": 0.7085,
+          "kendall_tau": 0.0598
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": 0.1128,
+          "spearman_p": 0.55271,
+          "kendall_tau": 0.0531
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.0903,
+          "spearman_p": 0.63499,
+          "kendall_tau": 0.046
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.0723,
+          "spearman_p": 0.70415,
+          "kendall_tau": 0.0598
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.382,
+          "spearman_p": 0.09654,
+          "kendall_tau": 0.2316
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.0421,
+          "spearman_p": 0.85999,
+          "kendall_tau": 0.0106
+        }
+      },
+      "gen_full_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.3398,
+          "spearman_p": 0.14264,
+          "kendall_tau": 0.2842
+        },
+        "leakage_r1_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.4829,
+          "spearman_p": 0.03103,
+          "kendall_tau": 0.3008
+        },
+        "loaco_local_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.1783,
+          "spearman_p": 0.45209,
+          "kendall_tau": -0.1003
+        },
+        "loaco_cand_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.1744,
+          "spearman_p": 0.46201,
+          "kendall_tau": 0.1368
+        },
+        "panels_top_bind": {
+          "n_shared": 20,
+          "spearman_rho": 0.3639,
+          "spearman_p": 0.11473,
+          "kendall_tau": 0.2211
+        },
+        "panels_p20": {
+          "n_shared": 20,
+          "spearman_rho": 0.6421,
+          "spearman_p": 0.00227,
+          "kendall_tau": 0.3789
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "gen_3d_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.7263,
+          "spearman_p": 0.00029,
+          "kendall_tau": 0.5579
+        },
+        "bound_18cl_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.0045,
+          "spearman_p": 0.98494,
+          "kendall_tau": -0.0211
+        },
+        "cofold_40p_ord": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
+        },
+        "tr_elisa": {
+          "n_shared": 20,
+          "spearman_rho": -0.1444,
+          "spearman_p": 0.5437,
+          "kendall_tau": -0.0526
+        },
+        "tr_vhh": {
+          "n_shared": 20,
+          "spearman_rho": 0.5433,
+          "spearman_p": 0.0133,
+          "kendall_tau": 0.4127
+        },
+        "tr_skempi": {
+          "n_shared": 20,
+          "spearman_rho": -0.1639,
+          "spearman_p": 0.48987,
+          "kendall_tau": -0.1684
+        },
+        "tr_dms": {
+          "n_shared": 20,
+          "spearman_rho": 0.0962,
+          "spearman_p": 0.68649,
+          "kendall_tau": 0.1053
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.4992,
+          "spearman_p": 0.02502,
+          "kendall_tau": 0.3684
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.5312,
+          "spearman_p": 0.01594,
+          "kendall_tau": 0.3704
+        }
+      },
+      "gen_3d_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1448,
+          "spearman_p": 0.44511,
+          "kendall_tau": 0.0897
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1829,
+          "spearman_p": 0.33337,
+          "kendall_tau": 0.1473
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1455,
+          "spearman_p": 0.44295,
+          "kendall_tau": -0.1059
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1849,
+          "spearman_p": 0.32806,
+          "kendall_tau": 0.1494
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.1942,
+          "spearman_p": 0.30376,
+          "kendall_tau": 0.131
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.4764,
+          "spearman_p": 0.00779,
+          "kendall_tau": 0.3038
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.7263,
+          "spearman_p": 0.00029,
+          "kendall_tau": 0.5579
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1039,
+          "spearman_p": 0.58483,
+          "kendall_tau": -0.1126
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": -0.4303,
+          "spearman_p": 0.21449,
+          "kendall_tau": -0.2889
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": -0.1497,
+          "spearman_p": 0.42971,
+          "kendall_tau": -0.0805
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": 0.4575,
+          "spearman_p": 0.01101,
+          "kendall_tau": 0.2953
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.0109,
+          "spearman_p": 0.95441,
+          "kendall_tau": 0.0253
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.0149,
+          "spearman_p": 0.93769,
+          "kendall_tau": 0.0207
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.4466,
+          "spearman_p": 0.04837,
+          "kendall_tau": 0.3053
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.4026,
+          "spearman_p": 0.07846,
+          "kendall_tau": 0.3069
+        }
+      },
+      "bound_18cl_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1697,
+          "spearman_p": 0.36985,
+          "kendall_tau": 0.108
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1406,
+          "spearman_p": 0.4586,
+          "kendall_tau": -0.0598
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.9296,
+          "spearman_p": 0.0,
+          "kendall_tau": 0.8009
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3824,
+          "spearman_p": 0.03701,
+          "kendall_tau": 0.2598
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.4016,
+          "spearman_p": 0.02784,
+          "kendall_tau": 0.269
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.2588,
+          "spearman_p": 0.16737,
+          "kendall_tau": 0.1749
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.0045,
+          "spearman_p": 0.98494,
+          "kendall_tau": -0.0211
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1039,
+          "spearman_p": 0.58483,
+          "kendall_tau": -0.1126
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.4788,
+          "spearman_p": 0.16152,
+          "kendall_tau": 0.2889
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.4331,
+          "spearman_p": 0.0168,
+          "kendall_tau": 0.2966
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.1504,
+          "spearman_p": 0.42748,
+          "kendall_tau": -0.083
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.3633,
+          "spearman_p": 0.04846,
+          "kendall_tau": 0.292
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.1951,
+          "spearman_p": 0.30151,
+          "kendall_tau": 0.1126
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": -0.2496,
+          "spearman_p": 0.28851,
+          "kendall_tau": -0.1474
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": -0.0775,
+          "spearman_p": 0.74535,
+          "kendall_tau": -0.0741
+        }
+      },
+      "cofold_40p_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.6364,
+          "spearman_p": 0.04791,
+          "kendall_tau": 0.4667
+        },
+        "leakage_r1_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.4424,
+          "spearman_p": 0.20042,
+          "kendall_tau": 0.2889
+        },
+        "loaco_local_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3818,
+          "spearman_p": 0.27626,
+          "kendall_tau": 0.2444
+        },
+        "loaco_cand_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.2485,
+          "spearman_p": 0.48878,
+          "kendall_tau": 0.0667
+        },
+        "panels_top_bind": {
+          "n_shared": 10,
+          "spearman_rho": 0.3212,
+          "spearman_p": 0.36547,
+          "kendall_tau": 0.2889
+        },
+        "panels_p20": {
+          "n_shared": 10,
+          "spearman_rho": 0.1702,
+          "spearman_p": 0.63826,
+          "kendall_tau": 0.0899
+        },
+        "gen_full_ord": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
+        },
+        "gen_3d_ord": {
+          "n_shared": 10,
+          "spearman_rho": -0.4303,
+          "spearman_p": 0.21449,
+          "kendall_tau": -0.2889
+        },
+        "bound_18cl_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.4788,
+          "spearman_p": 0.16152,
+          "kendall_tau": 0.2889
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "tr_elisa": {
+          "n_shared": 10,
+          "spearman_rho": 0.3818,
+          "spearman_p": 0.27626,
+          "kendall_tau": 0.2444
+        },
+        "tr_vhh": {
+          "n_shared": 10,
+          "spearman_rho": -0.1636,
+          "spearman_p": 0.65148,
+          "kendall_tau": -0.2
+        },
+        "tr_skempi": {
+          "n_shared": 10,
+          "spearman_rho": 0.6364,
+          "spearman_p": 0.04791,
+          "kendall_tau": 0.3778
+        },
+        "tr_dms": {
+          "n_shared": 10,
+          "spearman_rho": 0.3939,
+          "spearman_p": 0.26,
+          "kendall_tau": 0.2444
+        },
+        "tr_ic50": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
+        },
+        "tr_escape": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
+        }
+      },
+      "tr_elisa": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0127,
+          "spearman_p": 0.94697,
+          "kendall_tau": 0.0299
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.0914,
+          "spearman_p": 0.63081,
+          "kendall_tau": -0.0368
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.5789,
+          "spearman_p": 0.0008,
+          "kendall_tau": 0.4005
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3713,
+          "spearman_p": 0.04337,
+          "kendall_tau": 0.2736
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.4283,
+          "spearman_p": 0.01823,
+          "kendall_tau": 0.2828
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.0712,
+          "spearman_p": 0.7085,
+          "kendall_tau": 0.0598
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.1444,
+          "spearman_p": 0.5437,
+          "kendall_tau": -0.0526
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1497,
+          "spearman_p": 0.42971,
+          "kendall_tau": -0.0805
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4331,
+          "spearman_p": 0.0168,
+          "kendall_tau": 0.2966
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3818,
+          "spearman_p": 0.27626,
+          "kendall_tau": 0.2444
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.4186,
+          "spearman_p": 0.02132,
+          "kendall_tau": -0.2953
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.4047,
+          "spearman_p": 0.02654,
+          "kendall_tau": 0.2782
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.2129,
+          "spearman_p": 0.25865,
+          "kendall_tau": 0.1724
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": -0.2767,
+          "spearman_p": 0.23762,
+          "kendall_tau": -0.2211
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": -0.1723,
+          "spearman_p": 0.46757,
+          "kendall_tau": -0.1164
+        }
+      },
+      "tr_vhh": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.369,
+          "spearman_p": 0.0448,
+          "kendall_tau": 0.2353
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.2676,
+          "spearman_p": 0.15276,
+          "kendall_tau": 0.1455
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.2493,
+          "spearman_p": 0.18404,
+          "kendall_tau": -0.1501
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.4455,
+          "spearman_p": 0.01361,
+          "kendall_tau": -0.2999
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": -0.2788,
+          "spearman_p": 0.13565,
+          "kendall_tau": -0.1938
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.1128,
+          "spearman_p": 0.55271,
+          "kendall_tau": 0.0531
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.5433,
+          "spearman_p": 0.0133,
+          "kendall_tau": 0.4127
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4575,
+          "spearman_p": 0.01101,
+          "kendall_tau": 0.2953
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1504,
+          "spearman_p": 0.42748,
+          "kendall_tau": -0.083
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": -0.1636,
+          "spearman_p": 0.65148,
+          "kendall_tau": -0.2
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": -0.4186,
+          "spearman_p": 0.02132,
+          "kendall_tau": -0.2953
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": -0.2564,
+          "spearman_p": 0.17146,
+          "kendall_tau": -0.2076
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": -0.1716,
+          "spearman_p": 0.36462,
+          "kendall_tau": -0.1061
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.2867,
+          "spearman_p": 0.2204,
+          "kendall_tau": 0.1799
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.3012,
+          "spearman_p": 0.19687,
+          "kendall_tau": 0.1915
+        }
+      },
+      "tr_skempi": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.0567,
+          "spearman_p": 0.76589,
+          "kendall_tau": -0.0667
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.0959,
+          "spearman_p": 0.6142,
+          "kendall_tau": -0.023
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3983,
+          "spearman_p": 0.02927,
+          "kendall_tau": 0.313
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4732,
+          "spearman_p": 0.00827,
+          "kendall_tau": 0.3057
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.3677,
+          "spearman_p": 0.04558,
+          "kendall_tau": 0.223
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.0903,
+          "spearman_p": 0.63499,
+          "kendall_tau": 0.046
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.1639,
+          "spearman_p": 0.48987,
+          "kendall_tau": -0.1684
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0109,
+          "spearman_p": 0.95441,
+          "kendall_tau": 0.0253
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3633,
+          "spearman_p": 0.04846,
+          "kendall_tau": 0.292
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.6364,
+          "spearman_p": 0.04791,
+          "kendall_tau": 0.3778
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.4047,
+          "spearman_p": 0.02654,
+          "kendall_tau": 0.2782
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.2564,
+          "spearman_p": 0.17146,
+          "kendall_tau": -0.2076
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.1666,
+          "spearman_p": 0.37883,
+          "kendall_tau": 0.0943
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.191,
+          "spearman_p": 0.41993,
+          "kendall_tau": 0.1263
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": -0.1708,
+          "spearman_p": 0.47153,
+          "kendall_tau": -0.1376
+        }
+      },
+      "tr_dms": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3224,
+          "spearman_p": 0.08233,
+          "kendall_tau": 0.223
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3573,
+          "spearman_p": 0.05256,
+          "kendall_tau": 0.2716
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1713,
+          "spearman_p": 0.36536,
+          "kendall_tau": 0.1151
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.2423,
+          "spearman_p": 0.19709,
+          "kendall_tau": 0.1724
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.471,
+          "spearman_p": 0.00862,
+          "kendall_tau": 0.3471
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.0723,
+          "spearman_p": 0.70415,
+          "kendall_tau": 0.0598
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.0962,
+          "spearman_p": 0.68649,
+          "kendall_tau": 0.1053
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0149,
+          "spearman_p": 0.93769,
+          "kendall_tau": 0.0207
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1951,
+          "spearman_p": 0.30151,
+          "kendall_tau": 0.1126
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3939,
+          "spearman_p": 0.26,
+          "kendall_tau": 0.2444
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.2129,
+          "spearman_p": 0.25865,
+          "kendall_tau": 0.1724
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.1716,
+          "spearman_p": 0.36462,
+          "kendall_tau": -0.1061
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.1666,
+          "spearman_p": 0.37883,
+          "kendall_tau": 0.0943
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": -0.0316,
+          "spearman_p": 0.89485,
+          "kendall_tau": -0.0421
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.38,
+          "spearman_p": 0.09841,
+          "kendall_tau": 0.3069
+        }
+      },
+      "tr_ic50": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.1714,
+          "spearman_p": 0.46989,
+          "kendall_tau": -0.0947
+        },
+        "leakage_r1_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.3648,
+          "spearman_p": 0.11378,
+          "kendall_tau": 0.2058
+        },
+        "loaco_local_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.4746,
+          "spearman_p": 0.03448,
+          "kendall_tau": -0.3325
+        },
+        "loaco_cand_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.4526,
+          "spearman_p": 0.04508,
+          "kendall_tau": 0.3263
+        },
+        "panels_top_bind": {
+          "n_shared": 20,
+          "spearman_rho": 0.4241,
+          "spearman_p": 0.06241,
+          "kendall_tau": 0.2211
+        },
+        "panels_p20": {
+          "n_shared": 20,
+          "spearman_rho": 0.382,
+          "spearman_p": 0.09654,
+          "kendall_tau": 0.2316
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.4992,
+          "spearman_p": 0.02502,
+          "kendall_tau": 0.3684
+        },
+        "gen_3d_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.4466,
+          "spearman_p": 0.04837,
+          "kendall_tau": 0.3053
+        },
+        "bound_18cl_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.2496,
+          "spearman_p": 0.28851,
+          "kendall_tau": -0.1474
+        },
+        "cofold_40p_ord": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
+        },
+        "tr_elisa": {
+          "n_shared": 20,
+          "spearman_rho": -0.2767,
+          "spearman_p": 0.23762,
+          "kendall_tau": -0.2211
+        },
+        "tr_vhh": {
+          "n_shared": 20,
+          "spearman_rho": 0.2867,
+          "spearman_p": 0.2204,
+          "kendall_tau": 0.1799
+        },
+        "tr_skempi": {
+          "n_shared": 20,
+          "spearman_rho": 0.191,
+          "spearman_p": 0.41993,
+          "kendall_tau": 0.1263
+        },
+        "tr_dms": {
+          "n_shared": 20,
+          "spearman_rho": -0.0316,
+          "spearman_p": 0.89485,
+          "kendall_tau": -0.0421
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.243,
+          "spearman_p": 0.30183,
+          "kendall_tau": 0.1799
+        }
+      },
+      "tr_escape": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.5139,
+          "spearman_p": 0.02045,
+          "kendall_tau": 0.3704
+        },
+        "leakage_r1_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.3481,
+          "spearman_p": 0.13253,
+          "kendall_tau": 0.2175
+        },
+        "loaco_local_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.1287,
+          "spearman_p": 0.58862,
+          "kendall_tau": -0.0902
+        },
+        "loaco_cand_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.0196,
+          "spearman_p": 0.93475,
+          "kendall_tau": 0.0106
+        },
+        "panels_top_bind": {
+          "n_shared": 20,
+          "spearman_rho": 0.1159,
+          "spearman_p": 0.62662,
+          "kendall_tau": 0.0529
+        },
+        "panels_p20": {
+          "n_shared": 20,
+          "spearman_rho": 0.0421,
+          "spearman_p": 0.85999,
+          "kendall_tau": 0.0106
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.5312,
+          "spearman_p": 0.01594,
+          "kendall_tau": 0.3704
+        },
+        "gen_3d_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.4026,
+          "spearman_p": 0.07846,
+          "kendall_tau": 0.3069
+        },
+        "bound_18cl_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.0775,
+          "spearman_p": 0.74535,
+          "kendall_tau": -0.0741
+        },
+        "cofold_40p_ord": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
+        },
+        "tr_elisa": {
+          "n_shared": 20,
+          "spearman_rho": -0.1723,
+          "spearman_p": 0.46757,
+          "kendall_tau": -0.1164
+        },
+        "tr_vhh": {
+          "n_shared": 20,
+          "spearman_rho": 0.3012,
+          "spearman_p": 0.19687,
+          "kendall_tau": 0.1915
+        },
+        "tr_skempi": {
+          "n_shared": 20,
+          "spearman_rho": -0.1708,
+          "spearman_p": 0.47153,
+          "kendall_tau": -0.1376
+        },
+        "tr_dms": {
+          "n_shared": 20,
+          "spearman_rho": 0.38,
+          "spearman_p": 0.09841,
+          "kendall_tau": 0.3069
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.243,
+          "spearman_p": 0.30183,
+          "kendall_tau": 0.1799
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        }
+      }
+    }
+  },
+  "models": {
+    "Random Baseline": {
+      "model_id": "random",
+      "name": "Random Baseline",
+      "family": "Naive / Classical",
+      "input_group": "reference",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5,
+        "local_impact": 0.5,
+        "local_ordinal": 0.5,
+        "local_pooled_ordinal": 0.5,
+        "local_l1_ordinal": 0.5,
+        "local_l2_ordinal": 0.5,
+        "local_l3_ordinal": 0.5,
+        "local_ab_mut_ordinal": 0.5,
+        "local_ag_mut_ordinal": 0.5,
+        "candidates_ordinal": 0.5,
+        "global_ordinal": 0.5,
+        "panels_spearman": 0.0,
+        "panels_top_binder_auc": 0.5,
+        "cross_modal_ordinal": 0.5,
+        "vhh_zs_ordinal": 0.5
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.5,
+        "rung2_complex_disjoint": 0.5,
+        "rung3_lineage_holdout": 0.5,
+        "rung4_antigen_only": 0.5,
+        "rung5_joint_ag_ab": 0.5,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5,
+        "C1_ordinal": 0.5,
+        "C2_ordinal": 0.5,
+        "C3_ordinal": 0.5
+      },
+      "loaco": {
+        "local_sign": 0.5,
+        "local_impact": 0.5,
+        "local_ordinal": 0.5,
+        "local_pooled_ordinal": 0.5,
+        "local_ci95": [
+          0.5,
+          0.5
+        ],
+        "local_l1_ordinal": 0.5,
+        "local_l2_ordinal": 0.5,
+        "local_l3_ordinal": 0.5,
+        "local_ab_mut_ordinal": 0.5,
+        "local_ag_mut_ordinal": 0.5,
+        "candidate_ordinal": 0.5,
+        "bound_18cl_ordinal": 0.5,
+        "unbound_18cl_ordinal": 0.5,
+        "natural_unbound_6cl_ordinal": 0.5
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0,
+        "top_binder_auc": 0.5,
+        "precision_at_20": 0.2141,
+        "enrichment_factor_20": 1.0,
+        "regret_top20_pkd": 0.6068,
+        "precision_at_3": 0.2141,
+        "neutral_or_worse_fdr_20": 0.7294
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5,
+        "neu_0.20_imp_0.75": 0.5,
+        "neu_0.30_imp_1.00": 0.5,
+        "neu_0.40_imp_1.25": 0.5
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5,
+        "Canonical (<50% Ag, <80% Ab)": 0.5,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5,
+        "track_a_1354_top20_ef": 1.0,
+        "track_a_1354_spearman": 0.0,
+        "track_b_351_ordinal": 0.5,
+        "track_b_351_top20_ef": 1.0,
+        "track_b_351_spearman": 0.0
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5,
+        "vhh_kd": 0.5,
+        "ddg_skempiv2": 0.5,
+        "ddg_abdesign": 0.5,
+        "ddg_abagym_dms": 0.5,
+        "ic50": 0.5,
+        "escape_bloom": 0.5
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "Biophys+AAC (Linear)": {
+      "model_id": "biophys_aac",
+      "name": "Biophys+AAC (Linear)",
+      "family": "Naive / Classical",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5886,
+        "local_impact": 0.5106,
+        "local_ordinal": 0.6047,
+        "local_pooled_ordinal": 0.5293,
+        "local_l1_ordinal": 0.7324,
+        "local_l2_ordinal": 0.5382,
+        "local_l3_ordinal": 0.4871,
+        "local_ab_mut_ordinal": 0.4737,
+        "local_ag_mut_ordinal": 0.9072,
+        "candidates_ordinal": 0.5366,
+        "global_ordinal": 0.1503,
+        "panels_spearman": 0.1889,
+        "panels_top_binder_auc": 0.507,
+        "cross_modal_ordinal": 0.5428,
+        "vhh_zs_ordinal": 0.5035
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.6585,
+        "rung2_complex_disjoint": 0.6488,
+        "rung3_lineage_holdout": 0.5384,
+        "rung4_antigen_only": 0.5366,
+        "rung5_joint_ag_ab": 0.5833,
+        "inflation_r1_minus_r5": 0.0752
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5763,
+        "C1_ordinal": 0.4958,
+        "C2_ordinal": 0.6488,
+        "C3_ordinal": 0.6659
+      },
+      "loaco": {
+        "local_sign": 0.4588,
+        "local_impact": 0.5444,
+        "local_ordinal": 0.4835,
+        "local_pooled_ordinal": 0.5025,
+        "local_ci95": [
+          0.4186,
+          0.55
+        ],
+        "local_l1_ordinal": 0.5439,
+        "local_l2_ordinal": 0.4783,
+        "local_l3_ordinal": 0.459,
+        "local_ab_mut_ordinal": 0.4447,
+        "local_ag_mut_ordinal": 0.5219,
+        "candidate_ordinal": 0.4636,
+        "bound_18cl_ordinal": 0.4866,
+        "unbound_18cl_ordinal": 0.4866,
+        "natural_unbound_6cl_ordinal": 0.4557
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0072,
+        "top_binder_auc": 0.4734,
+        "precision_at_20": 0.2215,
+        "enrichment_factor_20": 1.035,
+        "regret_top20_pkd": 0.514,
+        "precision_at_3": 0.2267,
+        "neutral_or_worse_fdr_20": 0.7449
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4826,
+        "neu_0.20_imp_0.75": 0.4819,
+        "neu_0.30_imp_1.00": 0.4832,
+        "neu_0.40_imp_1.25": 0.4998
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5792,
+        "Canonical (<50% Ag, <80% Ab)": 0.6188,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5914
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.6189,
+        "track_a_1354_top20_ef": 0.7911,
+        "track_a_1354_spearman": 0.0566,
+        "track_b_351_ordinal": 0.6436,
+        "track_b_351_top20_ef": 0.6325,
+        "track_b_351_spearman": 0.059
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5655,
+        "vhh_kd": 0.6763,
+        "ddg_skempiv2": 0.5553,
+        "ddg_abdesign": 0.511,
+        "ddg_abagym_dms": 0.5302,
+        "ic50": 0.4561,
+        "escape_bloom": 0.5328
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.4854,
+        "vhh_kd": 0.4036,
+        "ddg_skempiv2": 0.6364,
+        "ddg_abdesign": 0.6686,
+        "ddg_abagym_dms": 0.5156,
+        "ic50": 0.5747,
+        "escape_bloom": 0.6844
+      }
+    },
+    "k-mer Dipeptide (Ridge)": {
+      "model_id": "kmer_ridge",
+      "name": "k-mer Dipeptide (Ridge)",
+      "family": "Naive / Classical",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.467,
+        "local_impact": 0.5932,
+        "local_ordinal": 0.5035,
+        "local_pooled_ordinal": 0.4757,
+        "local_l1_ordinal": 0.5012,
+        "local_l2_ordinal": 0.5469,
+        "local_l3_ordinal": 0.3946,
+        "local_ab_mut_ordinal": 0.4907,
+        "local_ag_mut_ordinal": 0.5864,
+        "candidates_ordinal": 0.5196,
+        "global_ordinal": 0.2313,
+        "panels_spearman": 0.081,
+        "panels_top_binder_auc": 0.5587,
+        "cross_modal_ordinal": 0.5277,
+        "vhh_zs_ordinal": 0.4284
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.7672,
+        "rung2_complex_disjoint": 0.5971,
+        "rung3_lineage_holdout": 0.538,
+        "rung4_antigen_only": 0.5332,
+        "rung5_joint_ag_ab": 0.5598,
+        "inflation_r1_minus_r5": 0.2074
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5792,
+        "C1_ordinal": 0.4973,
+        "C2_ordinal": 0.5971,
+        "C3_ordinal": 0.8378
+      },
+      "loaco": {
+        "local_sign": 0.4189,
+        "local_impact": 0.4986,
+        "local_ordinal": 0.4451,
+        "local_pooled_ordinal": 0.5261,
+        "local_ci95": [
+          0.4011,
+          0.4924
+        ],
+        "local_l1_ordinal": 0.3942,
+        "local_l2_ordinal": 0.4654,
+        "local_l3_ordinal": 0.4276,
+        "local_ab_mut_ordinal": 0.4699,
+        "local_ag_mut_ordinal": 0.5176,
+        "candidate_ordinal": 0.4795,
+        "bound_18cl_ordinal": 0.4392,
+        "unbound_18cl_ordinal": 0.4392,
+        "natural_unbound_6cl_ordinal": 0.4988
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0187,
+        "top_binder_auc": 0.4797,
+        "precision_at_20": 0.1499,
+        "enrichment_factor_20": 0.7,
+        "regret_top20_pkd": 0.8742,
+        "precision_at_3": 0.1467,
+        "neutral_or_worse_fdr_20": 0.7982
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.488,
+        "neu_0.20_imp_0.75": 0.4795,
+        "neu_0.30_imp_1.00": 0.4862,
+        "neu_0.40_imp_1.25": 0.4916
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5421,
+        "Canonical (<50% Ag, <80% Ab)": 0.5586,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5401
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5278,
+        "track_a_1354_top20_ef": 0.8116,
+        "track_a_1354_spearman": 0.0076,
+        "track_b_351_ordinal": 0.5043,
+        "track_b_351_top20_ef": 0.5348,
+        "track_b_351_spearman": -0.0521
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.4433,
+        "vhh_kd": 0.5068,
+        "ddg_skempiv2": 0.5583,
+        "ddg_abdesign": 0.5843,
+        "ddg_abagym_dms": 0.5342,
+        "ic50": 0.4496,
+        "escape_bloom": 0.5271
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.4597,
+        "vhh_kd": 0.4368,
+        "ddg_skempiv2": 0.568,
+        "ddg_abdesign": 0.6738,
+        "ddg_abagym_dms": 0.5202,
+        "ic50": 0.5794,
+        "escape_bloom": 0.8094
+      }
+    },
+    "ESMC-300M Cosine (Zero-Shot)": {
+      "model_id": "esmc_cosine_zs",
+      "name": "ESMC-300M Cosine (Zero-Shot)",
+      "family": "Zero-Shot PLM",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.2759,
+        "local_impact": 0.3712,
+        "local_ordinal": 0.3961,
+        "local_pooled_ordinal": 0.4131,
+        "local_l1_ordinal": 0.5071,
+        "local_l2_ordinal": 0.4322,
+        "local_l3_ordinal": 0.4935,
+        "local_ab_mut_ordinal": 0.3366,
+        "local_ag_mut_ordinal": 0.5578,
+        "candidates_ordinal": 0.5315,
+        "global_ordinal": 0.7355,
+        "panels_spearman": 0.0847,
+        "panels_top_binder_auc": 0.5432,
+        "cross_modal_ordinal": 0.5154,
+        "vhh_zs_ordinal": 0.525
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.5013,
+        "rung2_complex_disjoint": 0.5088,
+        "rung3_lineage_holdout": 0.5372,
+        "rung4_antigen_only": 0.5013,
+        "rung5_joint_ag_ab": 0.5013,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5088,
+        "C1_ordinal": 0.5088,
+        "C2_ordinal": 0.5088,
+        "C3_ordinal": 0.5088
+      },
+      "loaco": {
+        "local_sign": 0.4838,
+        "local_impact": 0.5267,
+        "local_ordinal": 0.4952,
+        "local_pooled_ordinal": 0.5226,
+        "local_ci95": [
+          0.4332,
+          0.5563
+        ],
+        "local_l1_ordinal": 0.4206,
+        "local_l2_ordinal": 0.5103,
+        "local_l3_ordinal": 0.5429,
+        "local_ab_mut_ordinal": 0.4928,
+        "local_ag_mut_ordinal": 0.5513,
+        "candidate_ordinal": 0.5444,
+        "bound_18cl_ordinal": 0.5093,
+        "unbound_18cl_ordinal": 0.5093,
+        "natural_unbound_6cl_ordinal": 0.3683
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0661,
+        "top_binder_auc": 0.5466,
+        "precision_at_20": 0.2841,
+        "enrichment_factor_20": 1.327,
+        "regret_top20_pkd": 0.5209,
+        "precision_at_3": 0.3067,
+        "neutral_or_worse_fdr_20": 0.6222
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5475,
+        "neu_0.20_imp_0.75": 0.5414,
+        "neu_0.30_imp_1.00": 0.55,
+        "neu_0.40_imp_1.25": 0.5392
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.4731,
+        "Canonical (<50% Ag, <80% Ab)": 0.4731,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.4731
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5665,
+        "track_a_1354_top20_ef": 1.4242,
+        "track_a_1354_spearman": 0.0638,
+        "track_b_351_ordinal": 0.5655,
+        "track_b_351_top20_ef": 1.6039,
+        "track_b_351_spearman": 0.0237
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.4346,
+        "vhh_kd": 0.544,
+        "ddg_skempiv2": 0.5156,
+        "ddg_abdesign": 0.513,
+        "ddg_abagym_dms": 0.501,
+        "ic50": 0.5528,
+        "escape_bloom": 0.4364
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "ESM2-150M (Zero-Shot)": {
+      "model_id": "esm2_150m_zs",
+      "name": "ESM2-150M (Zero-Shot)",
+      "family": "Zero-Shot PLM",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.4333,
+        "local_impact": 0.4747,
+        "local_ordinal": 0.4594,
+        "local_pooled_ordinal": 0.5032,
+        "local_l1_ordinal": 0.4789,
+        "local_l2_ordinal": 0.5152,
+        "local_l3_ordinal": 0.3634,
+        "local_ab_mut_ordinal": 0.4639,
+        "local_ag_mut_ordinal": 0.4718,
+        "candidates_ordinal": 0.5009,
+        "global_ordinal": 0.7919,
+        "panels_spearman": -0.0885,
+        "panels_top_binder_auc": 0.455,
+        "cross_modal_ordinal": 0.4986,
+        "vhh_zs_ordinal": 0.527
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.4973,
+        "rung2_complex_disjoint": 0.4871,
+        "rung3_lineage_holdout": 0.4958,
+        "rung4_antigen_only": 0.4973,
+        "rung5_joint_ag_ab": 0.4973,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4871,
+        "C1_ordinal": 0.4871,
+        "C2_ordinal": 0.4871,
+        "C3_ordinal": 0.4871
+      },
+      "loaco": {
+        "local_sign": 0.5023,
+        "local_impact": 0.5341,
+        "local_ordinal": 0.4994,
+        "local_pooled_ordinal": 0.487,
+        "local_ci95": [
+          0.4472,
+          0.548
+        ],
+        "local_l1_ordinal": 0.5581,
+        "local_l2_ordinal": 0.4986,
+        "local_l3_ordinal": 0.468,
+        "local_ab_mut_ordinal": 0.4837,
+        "local_ag_mut_ordinal": 0.6039,
+        "candidate_ordinal": 0.4344,
+        "bound_18cl_ordinal": 0.5063,
+        "unbound_18cl_ordinal": 0.5063,
+        "natural_unbound_6cl_ordinal": 0.4375
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0859,
+        "top_binder_auc": 0.435,
+        "precision_at_20": 0.2098,
+        "enrichment_factor_20": 0.98,
+        "regret_top20_pkd": 0.5227,
+        "precision_at_3": 0.24,
+        "neutral_or_worse_fdr_20": 0.7253
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4701,
+        "neu_0.20_imp_0.75": 0.4717,
+        "neu_0.30_imp_1.00": 0.4676,
+        "neu_0.40_imp_1.25": 0.4612
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.4986,
+        "Canonical (<50% Ag, <80% Ab)": 0.4986,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.4986
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.4399,
+        "track_a_1354_top20_ef": 1.001,
+        "track_a_1354_spearman": -0.0395,
+        "track_b_351_ordinal": 0.4763,
+        "track_b_351_top20_ef": 1.0962,
+        "track_b_351_spearman": -0.0136
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5083,
+        "vhh_kd": 0.5209,
+        "ddg_skempiv2": 0.5151,
+        "ddg_abdesign": 0.4952,
+        "ddg_abagym_dms": 0.5086,
+        "ic50": 0.4058,
+        "escape_bloom": 0.4346
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "AbLang2-Paired (Zero-Shot)": {
+      "model_id": "ablang2_zs",
+      "name": "AbLang2-Paired (Zero-Shot)",
+      "family": "Zero-Shot PLM",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5039,
+        "local_impact": 0.4725,
+        "local_ordinal": 0.4861,
+        "local_pooled_ordinal": 0.5226,
+        "local_l1_ordinal": 0.353,
+        "local_l2_ordinal": 0.4407,
+        "local_l3_ordinal": 0.5527,
+        "local_ab_mut_ordinal": 0.4743,
+        "local_ag_mut_ordinal": 0.5,
+        "candidates_ordinal": 0.4847,
+        "global_ordinal": 0.6802,
+        "panels_spearman": 0.0224,
+        "panels_top_binder_auc": 0.5194,
+        "cross_modal_ordinal": 0.5173,
+        "vhh_zs_ordinal": 0.5
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.4847,
+        "rung2_complex_disjoint": 0.4894,
+        "rung3_lineage_holdout": 0.4793,
+        "rung4_antigen_only": 0.4847,
+        "rung5_joint_ag_ab": 0.4847,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4894,
+        "C1_ordinal": 0.4894,
+        "C2_ordinal": 0.4894,
+        "C3_ordinal": 0.4894
+      },
+      "loaco": {
+        "local_sign": 0.4816,
+        "local_impact": 0.521,
+        "local_ordinal": 0.4841,
+        "local_pooled_ordinal": 0.509,
+        "local_ci95": [
+          0.4321,
+          0.5311
+        ],
+        "local_l1_ordinal": 0.5348,
+        "local_l2_ordinal": 0.4789,
+        "local_l3_ordinal": 0.4474,
+        "local_ab_mut_ordinal": 0.4871,
+        "local_ag_mut_ordinal": 0.5,
+        "candidate_ordinal": 0.4146,
+        "bound_18cl_ordinal": 0.4785,
+        "unbound_18cl_ordinal": 0.4785,
+        "natural_unbound_6cl_ordinal": 0.5349
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0445,
+        "top_binder_auc": 0.4575,
+        "precision_at_20": 0.1621,
+        "enrichment_factor_20": 0.757,
+        "regret_top20_pkd": 0.4941,
+        "precision_at_3": 0.1654,
+        "neutral_or_worse_fdr_20": 0.7771
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.46,
+        "neu_0.20_imp_0.75": 0.4585,
+        "neu_0.30_imp_1.00": 0.4621,
+        "neu_0.40_imp_1.25": 0.4597
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.4983,
+        "Canonical (<50% Ag, <80% Ab)": 0.4983,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.4983
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5274,
+        "track_a_1354_top20_ef": 0.8934,
+        "track_a_1354_spearman": -0.0173,
+        "track_b_351_ordinal": 0.4887,
+        "track_b_351_top20_ef": 0.8569,
+        "track_b_351_spearman": -0.0159
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5964,
+        "vhh_kd": 0.5,
+        "ddg_skempiv2": 0.4819,
+        "ddg_abdesign": 0.4887,
+        "ddg_abagym_dms": 0.4969,
+        "ic50": 0.4237,
+        "escape_bloom": 0.5
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "ESMC-300M (Zero-Shot)": {
+      "model_id": "esmc_300m_zs",
+      "name": "ESMC-300M (Zero-Shot)",
+      "family": "Zero-Shot PLM",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.3838,
+        "local_impact": 0.4879,
+        "local_ordinal": 0.468,
+        "local_pooled_ordinal": 0.4952,
+        "local_l1_ordinal": 0.3958,
+        "local_l2_ordinal": 0.4517,
+        "local_l3_ordinal": 0.5599,
+        "local_ab_mut_ordinal": 0.4445,
+        "local_ag_mut_ordinal": 0.5025,
+        "candidates_ordinal": 0.5146,
+        "global_ordinal": 0.7678,
+        "panels_spearman": -0.0281,
+        "panels_top_binder_auc": 0.4716,
+        "cross_modal_ordinal": 0.5311,
+        "vhh_zs_ordinal": 0.5582
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.5121,
+        "rung2_complex_disjoint": 0.47,
+        "rung3_lineage_holdout": 0.4983,
+        "rung4_antigen_only": 0.5121,
+        "rung5_joint_ag_ab": 0.5121,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.47,
+        "C1_ordinal": 0.47,
+        "C2_ordinal": 0.47,
+        "C3_ordinal": 0.47
+      },
+      "loaco": {
+        "local_sign": 0.5058,
+        "local_impact": 0.5276,
+        "local_ordinal": 0.5136,
+        "local_pooled_ordinal": 0.499,
+        "local_ci95": [
+          0.4637,
+          0.5642
+        ],
+        "local_l1_ordinal": 0.6104,
+        "local_l2_ordinal": 0.5014,
+        "local_l3_ordinal": 0.4634,
+        "local_ab_mut_ordinal": 0.5062,
+        "local_ag_mut_ordinal": 0.6177,
+        "candidate_ordinal": 0.4605,
+        "bound_18cl_ordinal": 0.5169,
+        "unbound_18cl_ordinal": 0.5169,
+        "natural_unbound_6cl_ordinal": 0.4834
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0148,
+        "top_binder_auc": 0.4727,
+        "precision_at_20": 0.1745,
+        "enrichment_factor_20": 0.815,
+        "regret_top20_pkd": 0.741,
+        "precision_at_3": 0.2067,
+        "neutral_or_worse_fdr_20": 0.7622
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5021,
+        "neu_0.20_imp_0.75": 0.5069,
+        "neu_0.30_imp_1.00": 0.4909,
+        "neu_0.40_imp_1.25": 0.4871
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5151,
+        "Canonical (<50% Ag, <80% Ab)": 0.5151,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5151
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.4282,
+        "track_a_1354_top20_ef": 0.9386,
+        "track_a_1354_spearman": -0.0291,
+        "track_b_351_ordinal": 0.4549,
+        "track_b_351_top20_ef": 1.0332,
+        "track_b_351_spearman": -0.0005
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.577,
+        "vhh_kd": 0.5355,
+        "ddg_skempiv2": 0.5402,
+        "ddg_abdesign": 0.5117,
+        "ddg_abagym_dms": 0.5081,
+        "ic50": 0.4127,
+        "escape_bloom": 0.4029
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "ESMC+AbLang2 (Zero-Shot)": {
+      "model_id": "esmc_ablang2_zs",
+      "name": "ESMC+AbLang2 (Zero-Shot)",
+      "family": "Zero-Shot PLM",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.4758,
+        "local_impact": 0.4813,
+        "local_ordinal": 0.4932,
+        "local_pooled_ordinal": 0.503,
+        "local_l1_ordinal": 0.3452,
+        "local_l2_ordinal": 0.4283,
+        "local_l3_ordinal": 0.6238,
+        "local_ab_mut_ordinal": 0.4696,
+        "local_ag_mut_ordinal": 0.5025,
+        "candidates_ordinal": 0.5123,
+        "global_ordinal": 0.7693,
+        "panels_spearman": -0.0206,
+        "panels_top_binder_auc": 0.4763,
+        "cross_modal_ordinal": 0.5382,
+        "vhh_zs_ordinal": 0.5582
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.5054,
+        "rung2_complex_disjoint": 0.4838,
+        "rung3_lineage_holdout": 0.4998,
+        "rung4_antigen_only": 0.5054,
+        "rung5_joint_ag_ab": 0.5054,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4838,
+        "C1_ordinal": 0.4838,
+        "C2_ordinal": 0.4838,
+        "C3_ordinal": 0.4838
+      },
+      "loaco": {
+        "local_sign": 0.5065,
+        "local_impact": 0.5308,
+        "local_ordinal": 0.5061,
+        "local_pooled_ordinal": 0.5093,
+        "local_ci95": [
+          0.4552,
+          0.5522
+        ],
+        "local_l1_ordinal": 0.5934,
+        "local_l2_ordinal": 0.4859,
+        "local_l3_ordinal": 0.4708,
+        "local_ab_mut_ordinal": 0.5015,
+        "local_ag_mut_ordinal": 0.6177,
+        "candidate_ordinal": 0.4328,
+        "bound_18cl_ordinal": 0.5017,
+        "unbound_18cl_ordinal": 0.5017,
+        "natural_unbound_6cl_ordinal": 0.5452
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0416,
+        "top_binder_auc": 0.4583,
+        "precision_at_20": 0.1875,
+        "enrichment_factor_20": 0.876,
+        "regret_top20_pkd": 0.6717,
+        "precision_at_3": 0.1733,
+        "neutral_or_worse_fdr_20": 0.7528
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4847,
+        "neu_0.20_imp_0.75": 0.488,
+        "neu_0.30_imp_1.00": 0.4757,
+        "neu_0.40_imp_1.25": 0.4717
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5119,
+        "Canonical (<50% Ag, <80% Ab)": 0.5119,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5119
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.4889,
+        "track_a_1354_top20_ef": 1.0281,
+        "track_a_1354_spearman": -0.0216,
+        "track_b_351_ordinal": 0.4525,
+        "track_b_351_top20_ef": 0.9991,
+        "track_b_351_spearman": -0.0226
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5956,
+        "vhh_kd": 0.5355,
+        "ddg_skempiv2": 0.5105,
+        "ddg_abdesign": 0.4918,
+        "ddg_abagym_dms": 0.5091,
+        "ic50": 0.4024,
+        "escape_bloom": 0.4029
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "ESM2-150M (Binary Probe)": {
+      "model_id": "esm2_150m_bin",
+      "name": "ESM2-150M (Binary Probe)",
+      "family": "Impact-Blind Binary Probe",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5413,
+        "local_impact": 0.4137,
+        "local_ordinal": 0.5737,
+        "local_pooled_ordinal": 0.5047,
+        "local_l1_ordinal": 0.6604,
+        "local_l2_ordinal": 0.4282,
+        "local_l3_ordinal": 0.3484,
+        "local_ab_mut_ordinal": 0.5356,
+        "local_ag_mut_ordinal": 0.6562,
+        "candidates_ordinal": 0.4791,
+        "global_ordinal": 0.2677,
+        "panels_spearman": 0.0165,
+        "panels_top_binder_auc": 0.5202,
+        "cross_modal_ordinal": 0.548,
+        "vhh_zs_ordinal": 0.6493
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.7846,
+        "rung2_complex_disjoint": 0.6137,
+        "rung3_lineage_holdout": 0.5278,
+        "rung4_antigen_only": 0.5455,
+        "rung5_joint_ag_ab": 0.5822,
+        "inflation_r1_minus_r5": 0.2024
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.6011,
+        "C1_ordinal": 0.5419,
+        "C2_ordinal": 0.6137,
+        "C3_ordinal": 0.876
+      },
+      "loaco": {
+        "local_sign": 0.4163,
+        "local_impact": 0.5165,
+        "local_ordinal": 0.4452,
+        "local_pooled_ordinal": 0.5022,
+        "local_ci95": [
+          0.3832,
+          0.5076
+        ],
+        "local_l1_ordinal": 0.3854,
+        "local_l2_ordinal": 0.4561,
+        "local_l3_ordinal": 0.4906,
+        "local_ab_mut_ordinal": 0.4396,
+        "local_ag_mut_ordinal": 0.5233,
+        "candidate_ordinal": 0.4937,
+        "bound_18cl_ordinal": 0.4473,
+        "unbound_18cl_ordinal": 0.4473,
+        "natural_unbound_6cl_ordinal": 0.4265
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0215,
+        "top_binder_auc": 0.5066,
+        "precision_at_20": 0.2736,
+        "enrichment_factor_20": 1.278,
+        "regret_top20_pkd": 0.5213,
+        "precision_at_3": 0.2467,
+        "neutral_or_worse_fdr_20": 0.6776
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5042,
+        "neu_0.20_imp_0.75": 0.5052,
+        "neu_0.30_imp_1.00": 0.5073,
+        "neu_0.40_imp_1.25": 0.5073
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5389,
+        "Canonical (<50% Ag, <80% Ab)": 0.5627,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5319
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5953,
+        "track_a_1354_top20_ef": 0.9888,
+        "track_a_1354_spearman": 0.1096,
+        "track_b_351_ordinal": 0.6811,
+        "track_b_351_top20_ef": 1.004,
+        "track_b_351_spearman": 0.1622
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5551,
+        "vhh_kd": 0.5103,
+        "ddg_skempiv2": 0.4725,
+        "ddg_abdesign": 0.5795,
+        "ddg_abagym_dms": 0.5233,
+        "ic50": 0.4108,
+        "escape_bloom": 0.4376
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.5226,
+        "vhh_kd": 0.4153,
+        "ddg_skempiv2": 0.5658,
+        "ddg_abdesign": 0.614,
+        "ddg_abagym_dms": 0.4884,
+        "ic50": 0.6786,
+        "escape_bloom": 0.8288
+      }
+    },
+    "AbLang2-Paired (Binary Probe)": {
+      "model_id": "ablang2_bin",
+      "name": "AbLang2-Paired (Binary Probe)",
+      "family": "Impact-Blind Binary Probe",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.4056,
+        "local_impact": 0.5181,
+        "local_ordinal": 0.4462,
+        "local_pooled_ordinal": 0.3703,
+        "local_l1_ordinal": 0.3967,
+        "local_l2_ordinal": 0.3166,
+        "local_l3_ordinal": 0.5395,
+        "local_ab_mut_ordinal": 0.3465,
+        "local_ag_mut_ordinal": 0.5,
+        "candidates_ordinal": 0.3939,
+        "global_ordinal": 0.2145,
+        "panels_spearman": -0.1789,
+        "panels_top_binder_auc": 0.408,
+        "cross_modal_ordinal": 0.5594,
+        "vhh_zs_ordinal": 0.5
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.6915,
+        "rung2_complex_disjoint": 0.5907,
+        "rung3_lineage_holdout": 0.4958,
+        "rung4_antigen_only": 0.5356,
+        "rung5_joint_ag_ab": 0.4746,
+        "inflation_r1_minus_r5": 0.2169
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4367,
+        "C1_ordinal": 0.4996,
+        "C2_ordinal": 0.5907,
+        "C3_ordinal": 0.6851
+      },
+      "loaco": {
+        "local_sign": 0.4365,
+        "local_impact": 0.4903,
+        "local_ordinal": 0.4639,
+        "local_pooled_ordinal": 0.5259,
+        "local_ci95": [
+          0.404,
+          0.5271
+        ],
+        "local_l1_ordinal": 0.4738,
+        "local_l2_ordinal": 0.4721,
+        "local_l3_ordinal": 0.4571,
+        "local_ab_mut_ordinal": 0.4627,
+        "local_ag_mut_ordinal": 0.5,
+        "candidate_ordinal": 0.4968,
+        "bound_18cl_ordinal": 0.4687,
+        "unbound_18cl_ordinal": 0.4687,
+        "natural_unbound_6cl_ordinal": 0.4205
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0306,
+        "top_binder_auc": 0.4723,
+        "precision_at_20": 0.1895,
+        "enrichment_factor_20": 0.885,
+        "regret_top20_pkd": 0.8696,
+        "precision_at_3": 0.1854,
+        "neutral_or_worse_fdr_20": 0.7668
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4816,
+        "neu_0.20_imp_0.75": 0.4771,
+        "neu_0.30_imp_1.00": 0.4739,
+        "neu_0.40_imp_1.25": 0.4917
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5069,
+        "Canonical (<50% Ag, <80% Ab)": 0.5249,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5343
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5224,
+        "track_a_1354_top20_ef": 0.9643,
+        "track_a_1354_spearman": 0.0524,
+        "track_b_351_ordinal": 0.5378,
+        "track_b_351_top20_ef": 1.0648,
+        "track_b_351_spearman": 0.0633
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5053,
+        "vhh_kd": 0.5,
+        "ddg_skempiv2": 0.4466,
+        "ddg_abdesign": 0.5306,
+        "ddg_abagym_dms": 0.5154,
+        "ic50": 0.5287,
+        "escape_bloom": 0.5
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6276,
+        "vhh_kd": 0.5,
+        "ddg_skempiv2": 0.5389,
+        "ddg_abdesign": 0.5619,
+        "ddg_abagym_dms": 0.4981,
+        "ic50": 0.5918,
+        "escape_bloom": 0.5
+      }
+    },
+    "ESMC-300M (Raw-Diff Binary Probe)": {
+      "model_id": "esmc_raw_bin",
+      "name": "ESMC-300M (Raw-Diff Binary Probe)",
+      "family": "Impact-Blind Binary Probe",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5323,
+        "local_impact": 0.4075,
+        "local_ordinal": 0.5468,
+        "local_pooled_ordinal": 0.5691,
+        "local_l1_ordinal": 0.6362,
+        "local_l2_ordinal": 0.5493,
+        "local_l3_ordinal": 0.5169,
+        "local_ab_mut_ordinal": 0.6578,
+        "local_ag_mut_ordinal": 0.447,
+        "candidates_ordinal": 0.4643,
+        "global_ordinal": 0.2193,
+        "panels_spearman": -0.0177,
+        "panels_top_binder_auc": 0.5783,
+        "cross_modal_ordinal": 0.4596,
+        "vhh_zs_ordinal": 0.4635
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.803,
+        "rung2_complex_disjoint": 0.6557,
+        "rung3_lineage_holdout": 0.5518,
+        "rung4_antigen_only": 0.5462,
+        "rung5_joint_ag_ab": 0.5719,
+        "inflation_r1_minus_r5": 0.2311
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5783,
+        "C1_ordinal": 0.5131,
+        "C2_ordinal": 0.6557,
+        "C3_ordinal": 0.8326
+      },
+      "loaco": {
+        "local_sign": 0.4481,
+        "local_impact": 0.4903,
+        "local_ordinal": 0.4715,
+        "local_pooled_ordinal": 0.5097,
+        "local_ci95": [
+          0.416,
+          0.5329
+        ],
+        "local_l1_ordinal": 0.4736,
+        "local_l2_ordinal": 0.4451,
+        "local_l3_ordinal": 0.503,
+        "local_ab_mut_ordinal": 0.4868,
+        "local_ag_mut_ordinal": 0.4731,
+        "candidate_ordinal": 0.4049,
+        "bound_18cl_ordinal": 0.482,
+        "unbound_18cl_ordinal": 0.482,
+        "natural_unbound_6cl_ordinal": 0.3772
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.1205,
+        "top_binder_auc": 0.4659,
+        "precision_at_20": 0.202,
+        "enrichment_factor_20": 0.943,
+        "regret_top20_pkd": 0.6367,
+        "precision_at_3": 0.26,
+        "neutral_or_worse_fdr_20": 0.7823
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4423,
+        "neu_0.20_imp_0.75": 0.4493,
+        "neu_0.30_imp_1.00": 0.4422,
+        "neu_0.40_imp_1.25": 0.4591
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.506,
+        "Canonical (<50% Ag, <80% Ab)": 0.5624,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5625
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5731,
+        "track_a_1354_top20_ef": 1.2933,
+        "track_a_1354_spearman": 0.0376,
+        "track_b_351_ordinal": 0.4809,
+        "track_b_351_top20_ef": 1.1464,
+        "track_b_351_spearman": -0.0752
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.486,
+        "vhh_kd": 0.6539,
+        "ddg_skempiv2": 0.4818,
+        "ddg_abdesign": 0.6026,
+        "ddg_abagym_dms": 0.5146,
+        "ic50": 0.525,
+        "escape_bloom": 0.4458
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6324,
+        "vhh_kd": 0.4628,
+        "ddg_skempiv2": 0.6116,
+        "ddg_abdesign": 0.6507,
+        "ddg_abagym_dms": 0.5074,
+        "ic50": 0.6544,
+        "escape_bloom": 0.8357
+      }
+    },
+    "ESMC-300M (Multi-Scale Binary)": {
+      "model_id": "esmc_ms_bin",
+      "name": "ESMC-300M (Multi-Scale Binary)",
+      "family": "Impact-Blind Binary Probe",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.7984,
+        "local_impact": 0.5956,
+        "local_ordinal": 0.7102,
+        "local_pooled_ordinal": 0.7009,
+        "local_l1_ordinal": 0.6473,
+        "local_l2_ordinal": 0.6904,
+        "local_l3_ordinal": 0.5326,
+        "local_ab_mut_ordinal": 0.6098,
+        "local_ag_mut_ordinal": 0.8713,
+        "candidates_ordinal": 0.4753,
+        "global_ordinal": 0.2023,
+        "panels_spearman": 0.084,
+        "panels_top_binder_auc": 0.6105,
+        "cross_modal_ordinal": 0.4798,
+        "vhh_zs_ordinal": 0.4142
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8029,
+        "rung2_complex_disjoint": 0.6611,
+        "rung3_lineage_holdout": 0.5451,
+        "rung4_antigen_only": 0.5521,
+        "rung5_joint_ag_ab": 0.5743,
+        "inflation_r1_minus_r5": 0.2286
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5587,
+        "C1_ordinal": 0.4973,
+        "C2_ordinal": 0.6611,
+        "C3_ordinal": 0.8354
+      },
+      "loaco": {
+        "local_sign": 0.4938,
+        "local_impact": 0.5015,
+        "local_ordinal": 0.4972,
+        "local_pooled_ordinal": 0.5277,
+        "local_ci95": [
+          0.4497,
+          0.5493
+        ],
+        "local_l1_ordinal": 0.5168,
+        "local_l2_ordinal": 0.4821,
+        "local_l3_ordinal": 0.5132,
+        "local_ab_mut_ordinal": 0.4781,
+        "local_ag_mut_ordinal": 0.5686,
+        "candidate_ordinal": 0.4325,
+        "bound_18cl_ordinal": 0.5075,
+        "unbound_18cl_ordinal": 0.5075,
+        "natural_unbound_6cl_ordinal": 0.4052
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0434,
+        "top_binder_auc": 0.4812,
+        "precision_at_20": 0.2364,
+        "enrichment_factor_20": 1.104,
+        "regret_top20_pkd": 0.4994,
+        "precision_at_3": 0.26,
+        "neutral_or_worse_fdr_20": 0.729
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4875,
+        "neu_0.20_imp_0.75": 0.4858,
+        "neu_0.30_imp_1.00": 0.4828,
+        "neu_0.40_imp_1.25": 0.4776
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5238,
+        "Canonical (<50% Ag, <80% Ab)": 0.5699,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5572
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.6001,
+        "track_a_1354_top20_ef": 1.2183,
+        "track_a_1354_spearman": 0.086,
+        "track_b_351_ordinal": 0.5581,
+        "track_b_351_top20_ef": 1.0154,
+        "track_b_351_spearman": 0.0437
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.4966,
+        "vhh_kd": 0.6177,
+        "ddg_skempiv2": 0.4769,
+        "ddg_abdesign": 0.574,
+        "ddg_abagym_dms": 0.509,
+        "ic50": 0.4377,
+        "escape_bloom": 0.5298
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6475,
+        "vhh_kd": 0.3466,
+        "ddg_skempiv2": 0.5809,
+        "ddg_abdesign": 0.6555,
+        "ddg_abagym_dms": 0.5062,
+        "ic50": 0.6258,
+        "escape_bloom": 0.8333
+      }
+    },
+    "ESMC+AbLang2+LLR (Two-Head Binary)": {
+      "model_id": "hybrid_twohead_bin",
+      "name": "ESMC+AbLang2+LLR (Two-Head Binary)",
+      "family": "Impact-Blind Binary Probe",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.7206,
+        "local_impact": 0.4803,
+        "local_ordinal": 0.6816,
+        "local_pooled_ordinal": 0.611,
+        "local_l1_ordinal": 0.5738,
+        "local_l2_ordinal": 0.6401,
+        "local_l3_ordinal": 0.4666,
+        "local_ab_mut_ordinal": 0.5119,
+        "local_ag_mut_ordinal": 0.8658,
+        "candidates_ordinal": 0.4099,
+        "global_ordinal": 0.4233,
+        "panels_spearman": -0.0247,
+        "panels_top_binder_auc": 0.5355,
+        "cross_modal_ordinal": 0.5054,
+        "vhh_zs_ordinal": 0.3929
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8091,
+        "rung2_complex_disjoint": 0.6399,
+        "rung3_lineage_holdout": 0.5328,
+        "rung4_antigen_only": 0.554,
+        "rung5_joint_ag_ab": 0.5277,
+        "inflation_r1_minus_r5": 0.2814
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4942,
+        "C1_ordinal": 0.5078,
+        "C2_ordinal": 0.6399,
+        "C3_ordinal": 0.86
+      },
+      "loaco": {
+        "local_sign": 0.4945,
+        "local_impact": 0.4888,
+        "local_ordinal": 0.5028,
+        "local_pooled_ordinal": 0.4856,
+        "local_ci95": [
+          0.4446,
+          0.5632
+        ],
+        "local_l1_ordinal": 0.5366,
+        "local_l2_ordinal": 0.4779,
+        "local_l3_ordinal": 0.5079,
+        "local_ab_mut_ordinal": 0.5077,
+        "local_ag_mut_ordinal": 0.576,
+        "candidate_ordinal": 0.4461,
+        "bound_18cl_ordinal": 0.5085,
+        "unbound_18cl_ordinal": 0.5085,
+        "natural_unbound_6cl_ordinal": 0.4515
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0492,
+        "top_binder_auc": 0.4893,
+        "precision_at_20": 0.2378,
+        "enrichment_factor_20": 1.111,
+        "regret_top20_pkd": 0.6361,
+        "precision_at_3": 0.1933,
+        "neutral_or_worse_fdr_20": 0.7176
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4847,
+        "neu_0.20_imp_0.75": 0.4836,
+        "neu_0.30_imp_1.00": 0.4773,
+        "neu_0.40_imp_1.25": 0.4849
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5207,
+        "Canonical (<50% Ag, <80% Ab)": 0.5204,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5268
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5711,
+        "track_a_1354_top20_ef": 0.9574,
+        "track_a_1354_spearman": -0.0122,
+        "track_b_351_ordinal": 0.5666,
+        "track_b_351_top20_ef": 0.6893,
+        "track_b_351_spearman": -0.0713
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5208,
+        "vhh_kd": 0.6048,
+        "ddg_skempiv2": 0.486,
+        "ddg_abdesign": 0.5849,
+        "ddg_abagym_dms": 0.5188,
+        "ic50": 0.4331,
+        "escape_bloom": 0.5266
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6553,
+        "vhh_kd": 0.3691,
+        "ddg_skempiv2": 0.5786,
+        "ddg_abdesign": 0.6459,
+        "ddg_abagym_dms": 0.5034,
+        "ic50": 0.646,
+        "escape_bloom": 0.8348
+      }
+    },
+    "ESMC-300M (3-State Hurdle)": {
+      "model_id": "esmc_3state_hurdle",
+      "name": "ESMC-300M (3-State Hurdle)",
+      "family": "3-State Hurdle / Neural",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.7839,
+        "local_impact": 0.5766,
+        "local_ordinal": 0.7112,
+        "local_pooled_ordinal": 0.7325,
+        "local_l1_ordinal": 0.6417,
+        "local_l2_ordinal": 0.6794,
+        "local_l3_ordinal": 0.5255,
+        "local_ab_mut_ordinal": 0.6046,
+        "local_ag_mut_ordinal": 0.8796,
+        "candidates_ordinal": 0.4952,
+        "global_ordinal": 0.2193,
+        "panels_spearman": 0.0627,
+        "panels_top_binder_auc": 0.6008,
+        "cross_modal_ordinal": 0.4786,
+        "vhh_zs_ordinal": 0.4419
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.7995,
+        "rung2_complex_disjoint": 0.6465,
+        "rung3_lineage_holdout": 0.5445,
+        "rung4_antigen_only": 0.5417,
+        "rung5_joint_ag_ab": 0.5758,
+        "inflation_r1_minus_r5": 0.2237
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5561,
+        "C1_ordinal": 0.4973,
+        "C2_ordinal": 0.6465,
+        "C3_ordinal": 0.8311
+      },
+      "loaco": {
+        "local_sign": 0.4956,
+        "local_impact": 0.4792,
+        "local_ordinal": 0.498,
+        "local_pooled_ordinal": 0.524,
+        "local_ci95": [
+          0.4507,
+          0.5486
+        ],
+        "local_l1_ordinal": 0.5201,
+        "local_l2_ordinal": 0.4816,
+        "local_l3_ordinal": 0.5258,
+        "local_ab_mut_ordinal": 0.4788,
+        "local_ag_mut_ordinal": 0.5831,
+        "candidate_ordinal": 0.4534,
+        "bound_18cl_ordinal": 0.5097,
+        "unbound_18cl_ordinal": 0.5097,
+        "natural_unbound_6cl_ordinal": 0.3926
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.1005,
+        "top_binder_auc": 0.4567,
+        "precision_at_20": 0.2294,
+        "enrichment_factor_20": 1.071,
+        "regret_top20_pkd": 0.5454,
+        "precision_at_3": 0.2067,
+        "neutral_or_worse_fdr_20": 0.756
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4681,
+        "neu_0.20_imp_0.75": 0.4715,
+        "neu_0.30_imp_1.00": 0.4748,
+        "neu_0.40_imp_1.25": 0.4871
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.533,
+        "Canonical (<50% Ag, <80% Ab)": 0.5784,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5617
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.6067,
+        "track_a_1354_top20_ef": 1.1904,
+        "track_a_1354_spearman": 0.0729,
+        "track_b_351_ordinal": 0.5498,
+        "track_b_351_top20_ef": 1.0154,
+        "track_b_351_spearman": -0.0008
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.495,
+        "vhh_kd": 0.6468,
+        "ddg_skempiv2": 0.459,
+        "ddg_abdesign": 0.5838,
+        "ddg_abagym_dms": 0.5069,
+        "ic50": 0.4375,
+        "escape_bloom": 0.5187
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.654,
+        "vhh_kd": 0.3404,
+        "ddg_skempiv2": 0.5749,
+        "ddg_abdesign": 0.6488,
+        "ddg_abagym_dms": 0.5066,
+        "ic50": 0.6323,
+        "escape_bloom": 0.8448
+      }
+    },
+    "ESMC+AbLang2+LLR (3-State Hurdle)": {
+      "model_id": "hybrid_3state_hurdle",
+      "name": "ESMC+AbLang2+LLR (3-State Hurdle)",
+      "family": "3-State Hurdle / Neural",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.7215,
+        "local_impact": 0.4916,
+        "local_ordinal": 0.6777,
+        "local_pooled_ordinal": 0.6296,
+        "local_l1_ordinal": 0.6077,
+        "local_l2_ordinal": 0.6431,
+        "local_l3_ordinal": 0.4902,
+        "local_ab_mut_ordinal": 0.4977,
+        "local_ag_mut_ordinal": 0.8722,
+        "candidates_ordinal": 0.4264,
+        "global_ordinal": 0.4233,
+        "panels_spearman": -0.0657,
+        "panels_top_binder_auc": 0.5254,
+        "cross_modal_ordinal": 0.4811,
+        "vhh_zs_ordinal": 0.4353
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8142,
+        "rung2_complex_disjoint": 0.635,
+        "rung3_lineage_holdout": 0.5308,
+        "rung4_antigen_only": 0.5435,
+        "rung5_joint_ag_ab": 0.5293,
+        "inflation_r1_minus_r5": 0.2849
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4985,
+        "C1_ordinal": 0.5022,
+        "C2_ordinal": 0.635,
+        "C3_ordinal": 0.825
+      },
+      "loaco": {
+        "local_sign": 0.4949,
+        "local_impact": 0.4692,
+        "local_ordinal": 0.5028,
+        "local_pooled_ordinal": 0.487,
+        "local_ci95": [
+          0.4485,
+          0.5615
+        ],
+        "local_l1_ordinal": 0.5338,
+        "local_l2_ordinal": 0.4788,
+        "local_l3_ordinal": 0.521,
+        "local_ab_mut_ordinal": 0.5108,
+        "local_ag_mut_ordinal": 0.5773,
+        "candidate_ordinal": 0.4473,
+        "bound_18cl_ordinal": 0.5079,
+        "unbound_18cl_ordinal": 0.5079,
+        "natural_unbound_6cl_ordinal": 0.4567
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0473,
+        "top_binder_auc": 0.4942,
+        "precision_at_20": 0.2401,
+        "enrichment_factor_20": 1.121,
+        "regret_top20_pkd": 0.6219,
+        "precision_at_3": 0.1933,
+        "neutral_or_worse_fdr_20": 0.7067
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4836,
+        "neu_0.20_imp_0.75": 0.4833,
+        "neu_0.30_imp_1.00": 0.479,
+        "neu_0.40_imp_1.25": 0.4849
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5299,
+        "Canonical (<50% Ag, <80% Ab)": 0.5295,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5289
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5696,
+        "track_a_1354_top20_ef": 0.97,
+        "track_a_1354_spearman": 0.0001,
+        "track_b_351_ordinal": 0.572,
+        "track_b_351_top20_ef": 0.7048,
+        "track_b_351_spearman": -0.069
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.52,
+        "vhh_kd": 0.6431,
+        "ddg_skempiv2": 0.4768,
+        "ddg_abdesign": 0.5918,
+        "ddg_abagym_dms": 0.5168,
+        "ic50": 0.4324,
+        "escape_bloom": 0.5258
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6672,
+        "vhh_kd": 0.3648,
+        "ddg_skempiv2": 0.5723,
+        "ddg_abdesign": 0.6411,
+        "ddg_abagym_dms": 0.506,
+        "ic50": 0.6425,
+        "escape_bloom": 0.8397
+      }
+    },
+    "ESMC+AbLang2+LLR (3-State XGBoost)": {
+      "model_id": "hybrid_xgboost",
+      "name": "ESMC+AbLang2+LLR (3-State XGBoost)",
+      "family": "3-State Hurdle / Neural",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.7,
+        "local_impact": 0.5035,
+        "local_ordinal": 0.6668,
+        "local_pooled_ordinal": 0.5869,
+        "local_l1_ordinal": 0.5527,
+        "local_l2_ordinal": 0.5279,
+        "local_l3_ordinal": 0.5473,
+        "local_ab_mut_ordinal": 0.5917,
+        "local_ag_mut_ordinal": 0.7019,
+        "candidates_ordinal": 0.4334,
+        "global_ordinal": 0.5489,
+        "panels_spearman": -0.1711,
+        "panels_top_binder_auc": 0.4912,
+        "cross_modal_ordinal": 0.4578,
+        "vhh_zs_ordinal": 0.4533
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.6881,
+        "rung2_complex_disjoint": 0.6171,
+        "rung3_lineage_holdout": 0.5203,
+        "rung4_antigen_only": 0.5433,
+        "rung5_joint_ag_ab": 0.4991,
+        "inflation_r1_minus_r5": 0.189
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4642,
+        "C1_ordinal": 0.4784,
+        "C2_ordinal": 0.6171,
+        "C3_ordinal": 0.7147
+      },
+      "loaco": {
+        "local_sign": 0.353,
+        "local_impact": 0.5233,
+        "local_ordinal": 0.4042,
+        "local_pooled_ordinal": 0.5441,
+        "local_ci95": [
+          0.3442,
+          0.4701
+        ],
+        "local_l1_ordinal": 0.4304,
+        "local_l2_ordinal": 0.3824,
+        "local_l3_ordinal": 0.4321,
+        "local_ab_mut_ordinal": 0.4085,
+        "local_ag_mut_ordinal": 0.4225,
+        "candidate_ordinal": 0.4354,
+        "bound_18cl_ordinal": 0.41,
+        "unbound_18cl_ordinal": 0.41,
+        "natural_unbound_6cl_ordinal": 0.3519
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.1076,
+        "top_binder_auc": 0.4403,
+        "precision_at_20": 0.2105,
+        "enrichment_factor_20": 0.983,
+        "regret_top20_pkd": 0.7736,
+        "precision_at_3": 0.18,
+        "neutral_or_worse_fdr_20": 0.707
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4464,
+        "neu_0.20_imp_0.75": 0.4392,
+        "neu_0.30_imp_1.00": 0.4308,
+        "neu_0.40_imp_1.25": 0.4341
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.4522,
+        "Canonical (<50% Ag, <80% Ab)": 0.5179,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5362
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5313,
+        "track_a_1354_top20_ef": 0.8786,
+        "track_a_1354_spearman": 0.059,
+        "track_b_351_ordinal": 0.5585,
+        "track_b_351_top20_ef": 0.9978,
+        "track_b_351_spearman": -0.0237
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5061,
+        "vhh_kd": 0.6402,
+        "ddg_skempiv2": 0.49,
+        "ddg_abdesign": 0.5328,
+        "ddg_abagym_dms": 0.5142,
+        "ic50": 0.4927,
+        "escape_bloom": 0.4694
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6406,
+        "vhh_kd": 0.4089,
+        "ddg_skempiv2": 0.6101,
+        "ddg_abdesign": 0.6259,
+        "ddg_abagym_dms": 0.4878,
+        "ic50": 0.6598,
+        "escape_bloom": 0.7924
+      }
+    },
+    "ESMC+AbLang2+LLR (3-State Bilinear)": {
+      "model_id": "hybrid_bilinear",
+      "name": "ESMC+AbLang2+LLR (3-State Bilinear)",
+      "family": "3-State Hurdle / Neural",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.6609,
+        "local_impact": 0.5269,
+        "local_ordinal": 0.5981,
+        "local_pooled_ordinal": 0.5663,
+        "local_l1_ordinal": 0.6309,
+        "local_l2_ordinal": 0.5097,
+        "local_l3_ordinal": 0.5663,
+        "local_ab_mut_ordinal": 0.5906,
+        "local_ag_mut_ordinal": 0.5848,
+        "candidates_ordinal": 0.4632,
+        "global_ordinal": 0.1848,
+        "panels_spearman": -0.0595,
+        "panels_top_binder_auc": 0.5418,
+        "cross_modal_ordinal": 0.4981,
+        "vhh_zs_ordinal": 0.5021
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.7673,
+        "rung2_complex_disjoint": 0.6391,
+        "rung3_lineage_holdout": 0.5688,
+        "rung4_antigen_only": 0.551,
+        "rung5_joint_ag_ab": 0.5166,
+        "inflation_r1_minus_r5": 0.2507
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5416,
+        "C1_ordinal": 0.5171,
+        "C2_ordinal": 0.6391,
+        "C3_ordinal": 0.7653
+      },
+      "loaco": {
+        "local_sign": 0.4275,
+        "local_impact": 0.4747,
+        "local_ordinal": 0.4601,
+        "local_pooled_ordinal": 0.5458,
+        "local_ci95": [
+          0.3884,
+          0.5328
+        ],
+        "local_l1_ordinal": 0.465,
+        "local_l2_ordinal": 0.4399,
+        "local_l3_ordinal": 0.5229,
+        "local_ab_mut_ordinal": 0.4445,
+        "local_ag_mut_ordinal": 0.4841,
+        "candidate_ordinal": 0.4463,
+        "bound_18cl_ordinal": 0.4703,
+        "unbound_18cl_ordinal": 0.4703,
+        "natural_unbound_6cl_ordinal": 0.3685
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0457,
+        "top_binder_auc": 0.4791,
+        "precision_at_20": 0.1941,
+        "enrichment_factor_20": 0.907,
+        "regret_top20_pkd": 0.6988,
+        "precision_at_3": 0.2333,
+        "neutral_or_worse_fdr_20": 0.7514
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4822,
+        "neu_0.20_imp_0.75": 0.4883,
+        "neu_0.30_imp_1.00": 0.487,
+        "neu_0.40_imp_1.25": 0.4852
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5434,
+        "Canonical (<50% Ag, <80% Ab)": 0.5441,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5361
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5066,
+        "track_a_1354_top20_ef": 0.8826,
+        "track_a_1354_spearman": -0.037,
+        "track_b_351_ordinal": 0.636,
+        "track_b_351_top20_ef": 1.2505,
+        "track_b_351_spearman": -0.0231
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5091,
+        "vhh_kd": 0.5938,
+        "ddg_skempiv2": 0.5237,
+        "ddg_abdesign": 0.511,
+        "ddg_abagym_dms": 0.5102,
+        "ic50": 0.4495,
+        "escape_bloom": 0.4543
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.583,
+        "vhh_kd": 0.4211,
+        "ddg_skempiv2": 0.601,
+        "ddg_abdesign": 0.6407,
+        "ddg_abagym_dms": 0.4939,
+        "ic50": 0.6015,
+        "escape_bloom": 0.8232
+      }
+    },
+    "ESMC+AbLang2+LLR (3-State Siamese)": {
+      "model_id": "hybrid_siamese",
+      "name": "ESMC+AbLang2+LLR (3-State Siamese)",
+      "family": "3-State Hurdle / Neural",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5252,
+        "local_impact": 0.4413,
+        "local_ordinal": 0.5526,
+        "local_pooled_ordinal": 0.4889,
+        "local_l1_ordinal": 0.5131,
+        "local_l2_ordinal": 0.427,
+        "local_l3_ordinal": 0.4484,
+        "local_ab_mut_ordinal": 0.4353,
+        "local_ag_mut_ordinal": 0.699,
+        "candidates_ordinal": 0.5028,
+        "global_ordinal": 0.6082,
+        "panels_spearman": 0.0132,
+        "panels_top_binder_auc": 0.5658,
+        "cross_modal_ordinal": 0.5014,
+        "vhh_zs_ordinal": 0.5394
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8739,
+        "rung2_complex_disjoint": 0.6956,
+        "rung3_lineage_holdout": 0.5998,
+        "rung4_antigen_only": 0.604,
+        "rung5_joint_ag_ab": 0.556,
+        "inflation_r1_minus_r5": 0.3179
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5445,
+        "C1_ordinal": 0.5401,
+        "C2_ordinal": 0.6956,
+        "C3_ordinal": 0.9343
+      },
+      "loaco": {
+        "local_sign": 0.4612,
+        "local_impact": 0.4922,
+        "local_ordinal": 0.4733,
+        "local_pooled_ordinal": 0.5471,
+        "local_ci95": [
+          0.4114,
+          0.535
+        ],
+        "local_l1_ordinal": 0.4812,
+        "local_l2_ordinal": 0.4665,
+        "local_l3_ordinal": 0.4847,
+        "local_ab_mut_ordinal": 0.4661,
+        "local_ag_mut_ordinal": 0.4093,
+        "candidate_ordinal": 0.4869,
+        "bound_18cl_ordinal": 0.4816,
+        "unbound_18cl_ordinal": 0.4816,
+        "natural_unbound_6cl_ordinal": 0.3985
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0376,
+        "top_binder_auc": 0.5508,
+        "precision_at_20": 0.253,
+        "enrichment_factor_20": 1.182,
+        "regret_top20_pkd": 0.566,
+        "precision_at_3": 0.22,
+        "neutral_or_worse_fdr_20": 0.7144
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5264,
+        "neu_0.20_imp_0.75": 0.5251,
+        "neu_0.30_imp_1.00": 0.5263,
+        "neu_0.40_imp_1.25": 0.5291
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.4965,
+        "Canonical (<50% Ag, <80% Ab)": 0.596,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5669
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.5431,
+        "track_a_1354_top20_ef": 0.8465,
+        "track_a_1354_spearman": -0.0099,
+        "track_b_351_ordinal": 0.5184,
+        "track_b_351_top20_ef": 0.7464,
+        "track_b_351_spearman": 0.0351
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5979,
+        "vhh_kd": 0.5661,
+        "ddg_skempiv2": 0.5009,
+        "ddg_abdesign": 0.5705,
+        "ddg_abagym_dms": 0.5122,
+        "ic50": 0.5474,
+        "escape_bloom": 0.4549
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.5973,
+        "vhh_kd": 0.4601,
+        "ddg_skempiv2": 0.5903,
+        "ddg_abdesign": 0.6605,
+        "ddg_abagym_dms": 0.507,
+        "ic50": 0.6847,
+        "escape_bloom": 0.8073
+      }
+    },
+    "MINT-650M (Multi-Chain ZS)": {
+      "model_id": "mint_650m_zs",
+      "name": "MINT-650M (Multi-Chain ZS)",
+      "family": "Zero-Shot 3D / Multi-Chain",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5316,
+        "local_impact": 0.5372,
+        "local_ordinal": 0.5548,
+        "local_pooled_ordinal": 0.5305,
+        "local_l1_ordinal": 0.4767,
+        "local_l2_ordinal": 0.4802,
+        "local_l3_ordinal": 0.5971,
+        "local_ab_mut_ordinal": 0.5461,
+        "local_ag_mut_ordinal": 0.5237,
+        "candidates_ordinal": 0.5436,
+        "global_ordinal": 0.6886,
+        "panels_spearman": -0.0529,
+        "panels_top_binder_auc": 0.4747,
+        "cross_modal_ordinal": 0.5119,
+        "vhh_zs_ordinal": 0.5771
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.5121,
+        "rung2_complex_disjoint": 0.4823,
+        "rung3_lineage_holdout": 0.5124,
+        "rung4_antigen_only": 0.5121,
+        "rung5_joint_ag_ab": 0.5121,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4823,
+        "C1_ordinal": 0.4823,
+        "C2_ordinal": 0.4823,
+        "C3_ordinal": 0.4823
+      },
+      "loaco": {
+        "local_sign": 0.505,
+        "local_impact": 0.5458,
+        "local_ordinal": 0.5133,
+        "local_pooled_ordinal": 0.6065,
+        "local_ci95": [
+          0.4568,
+          0.5635
+        ],
+        "local_l1_ordinal": 0.575,
+        "local_l2_ordinal": 0.5026,
+        "local_l3_ordinal": 0.4951,
+        "local_ab_mut_ordinal": 0.5055,
+        "local_ag_mut_ordinal": 0.6216,
+        "candidate_ordinal": 0.4455,
+        "bound_18cl_ordinal": 0.4995,
+        "unbound_18cl_ordinal": 0.4995,
+        "natural_unbound_6cl_ordinal": 0.6379
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.057,
+        "top_binder_auc": 0.4407,
+        "precision_at_20": 0.1576,
+        "enrichment_factor_20": 0.736,
+        "regret_top20_pkd": 0.6974,
+        "precision_at_3": 0.12,
+        "neutral_or_worse_fdr_20": 0.7591
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4624,
+        "neu_0.20_imp_0.75": 0.4608,
+        "neu_0.30_imp_1.00": 0.4622,
+        "neu_0.40_imp_1.25": 0.4711
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5145,
+        "Canonical (<50% Ag, <80% Ab)": 0.5145,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5145
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.4911,
+        "track_a_1354_top20_ef": 1.1048,
+        "track_a_1354_spearman": -0.0452,
+        "track_b_351_ordinal": 0.4904,
+        "track_b_351_top20_ef": 1.2422,
+        "track_b_351_spearman": 0.0261
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5052,
+        "vhh_kd": 0.5522,
+        "ddg_skempiv2": 0.4772,
+        "ddg_abdesign": 0.4683,
+        "ddg_abagym_dms": 0.5151,
+        "ic50": 0.4047,
+        "escape_bloom": 0.4718
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "MINT-650M (3-State Hurdle)": {
+      "model_id": "mint_650m_3state",
+      "name": "MINT-650M (3-State Hurdle)",
+      "family": "3D Structure / Multi-Chain 3-State",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.404,
+        "local_impact": 0.4242,
+        "local_ordinal": 0.4375,
+        "local_pooled_ordinal": 0.5757,
+        "local_l1_ordinal": 0.707,
+        "local_l2_ordinal": 0.5801,
+        "local_l3_ordinal": 0.3709,
+        "local_ab_mut_ordinal": 0.5346,
+        "local_ag_mut_ordinal": 0.3677,
+        "candidates_ordinal": 0.5595,
+        "global_ordinal": 0.1088,
+        "panels_spearman": 0.0938,
+        "panels_top_binder_auc": 0.5489,
+        "cross_modal_ordinal": 0.4684,
+        "vhh_zs_ordinal": 0.5356
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8855,
+        "rung2_complex_disjoint": 0.6574,
+        "rung3_lineage_holdout": 0.6047,
+        "rung4_antigen_only": 0.5548,
+        "rung5_joint_ag_ab": 0.5666,
+        "inflation_r1_minus_r5": 0.3189
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5759,
+        "C1_ordinal": 0.5324,
+        "C2_ordinal": 0.6574,
+        "C3_ordinal": 0.9376
+      },
+      "loaco": {
+        "local_sign": 0.5073,
+        "local_impact": 0.4843,
+        "local_ordinal": 0.5009,
+        "local_pooled_ordinal": 0.5388,
+        "local_ci95": [
+          0.4413,
+          0.5599
+        ],
+        "local_l1_ordinal": 0.505,
+        "local_l2_ordinal": 0.5186,
+        "local_l3_ordinal": 0.4746,
+        "local_ab_mut_ordinal": 0.532,
+        "local_ag_mut_ordinal": 0.4261,
+        "candidate_ordinal": 0.5097,
+        "bound_18cl_ordinal": 0.4892,
+        "unbound_18cl_ordinal": 0.4892,
+        "natural_unbound_6cl_ordinal": 0.606
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0383,
+        "top_binder_auc": 0.515,
+        "precision_at_20": 0.2317,
+        "enrichment_factor_20": 1.082,
+        "regret_top20_pkd": 0.7087,
+        "precision_at_3": 0.1933,
+        "neutral_or_worse_fdr_20": 0.7229
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5302,
+        "neu_0.20_imp_0.75": 0.5347,
+        "neu_0.30_imp_1.00": 0.5332,
+        "neu_0.40_imp_1.25": 0.5211
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5752,
+        "Canonical (<50% Ag, <80% Ab)": 0.6053,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5902
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.6346,
+        "track_a_1354_top20_ef": 1.2008,
+        "track_a_1354_spearman": 0.1874,
+        "track_b_351_ordinal": 0.6848,
+        "track_b_351_top20_ef": 1.1632,
+        "track_b_351_spearman": 0.2597
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.569,
+        "vhh_kd": 0.5422,
+        "ddg_skempiv2": 0.5813,
+        "ddg_abdesign": 0.4895,
+        "ddg_abagym_dms": 0.5084,
+        "ic50": 0.5524,
+        "escape_bloom": 0.4929
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.4262,
+        "vhh_kd": 0.6088,
+        "ddg_skempiv2": 0.5214,
+        "ddg_abdesign": 0.5616,
+        "ddg_abagym_dms": 0.5132,
+        "ic50": 0.6052,
+        "escape_bloom": 0.8052
+      }
+    },
+    "LogiCA (1D Logit Cross-Attn)": {
+      "model_id": "logica_1d",
+      "name": "LogiCA (1D Logit Cross-Attn)",
+      "family": "3-State Hurdle / Neural",
+      "input_group": "sequence",
+      "requires_3d": false,
+      "uses_wt_scaffold": false,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.6225,
+        "local_impact": 0.5145,
+        "local_ordinal": 0.6192,
+        "local_pooled_ordinal": 0.5452,
+        "local_l1_ordinal": 0.5661,
+        "local_l2_ordinal": 0.5041,
+        "local_l3_ordinal": 0.458,
+        "local_ab_mut_ordinal": 0.6111,
+        "local_ag_mut_ordinal": 0.6242,
+        "candidates_ordinal": 0.4993,
+        "global_ordinal": 0.8226,
+        "panels_spearman": 0.0948,
+        "panels_top_binder_auc": 0.5403,
+        "cross_modal_ordinal": 0.621,
+        "vhh_zs_ordinal": 0.5716
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8527,
+        "rung2_complex_disjoint": 0.6588,
+        "rung3_lineage_holdout": 0.5545,
+        "rung4_antigen_only": 0.5623,
+        "rung5_joint_ag_ab": 0.5485,
+        "inflation_r1_minus_r5": 0.3042
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5054,
+        "C1_ordinal": 0.494,
+        "C2_ordinal": 0.6588,
+        "C3_ordinal": 0.8749
+      },
+      "loaco": {
+        "local_sign": 0.4815,
+        "local_impact": 0.5476,
+        "local_ordinal": 0.49,
+        "local_pooled_ordinal": 0.541,
+        "local_ci95": [
+          0.454,
+          0.5279
+        ],
+        "local_l1_ordinal": 0.5531,
+        "local_l2_ordinal": 0.4899,
+        "local_l3_ordinal": 0.4468,
+        "local_ab_mut_ordinal": 0.5056,
+        "local_ag_mut_ordinal": 0.4645,
+        "candidate_ordinal": 0.481,
+        "bound_18cl_ordinal": 0.4936,
+        "unbound_18cl_ordinal": 0.4936,
+        "natural_unbound_6cl_ordinal": 0.4581
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0212,
+        "top_binder_auc": 0.5044,
+        "precision_at_20": 0.1767,
+        "enrichment_factor_20": 0.825,
+        "regret_top20_pkd": 0.7667,
+        "precision_at_3": 0.1933,
+        "neutral_or_worse_fdr_20": 0.7533
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5032,
+        "neu_0.20_imp_0.75": 0.5044,
+        "neu_0.30_imp_1.00": 0.4973,
+        "neu_0.40_imp_1.25": 0.507
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5508,
+        "Canonical (<50% Ag, <80% Ab)": 0.5953,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5817
+      },
+      "generative": {
+        "track_a_1354_applicable": true,
+        "track_a_1354_ordinal": 0.476,
+        "track_a_1354_top20_ef": 0.6581,
+        "track_a_1354_spearman": 0.0029,
+        "track_b_351_ordinal": 0.4652,
+        "track_b_351_top20_ef": 1.2076,
+        "track_b_351_spearman": 0.1157
+      },
+      "structural_diagnostics": {
+        "applicable": false,
+        "reason": "Sequence-only invariant control (no 3D structural input)"
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5442,
+        "vhh_kd": 0.5411,
+        "ddg_skempiv2": 0.507,
+        "ddg_abdesign": 0.5879,
+        "ddg_abagym_dms": 0.5217,
+        "ic50": 0.4274,
+        "escape_bloom": 0.4803
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6707,
+        "vhh_kd": 0.3582,
+        "ddg_skempiv2": 0.5729,
+        "ddg_abdesign": 0.6163,
+        "ddg_abagym_dms": 0.4881,
+        "ic50": 0.7094,
+        "escape_bloom": 0.8343
+      }
+    },
+    "SaProt-650M (3D-Token ZS)": {
+      "model_id": "saprot_650m_zs",
+      "name": "SaProt-650M (3D-Token ZS)",
+      "family": "Zero-Shot 3D / Multi-Chain",
+      "input_group": "partner_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.4606,
+        "local_impact": 0.4852,
+        "local_ordinal": 0.4976,
+        "local_pooled_ordinal": 0.4664,
+        "local_l1_ordinal": 0.2478,
+        "local_l2_ordinal": 0.3862,
+        "local_l3_ordinal": 0.5242,
+        "local_ab_mut_ordinal": 0.4551,
+        "local_ag_mut_ordinal": 0.5003,
+        "candidates_ordinal": 0.5646,
+        "global_ordinal": 0.7771,
+        "panels_spearman": 0.0261,
+        "panels_top_binder_auc": 0.4297,
+        "cross_modal_ordinal": 0.5407,
+        "vhh_zs_ordinal": 0.5414
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.5257,
+        "rung2_complex_disjoint": 0.5427,
+        "rung3_lineage_holdout": 0.5735,
+        "rung4_antigen_only": 0.5257,
+        "rung5_joint_ag_ab": 0.5257,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5427,
+        "C1_ordinal": 0.5427,
+        "C2_ordinal": 0.5427,
+        "C3_ordinal": 0.5427
+      },
+      "loaco": {
+        "local_sign": 0.5363,
+        "local_impact": 0.5357,
+        "local_ordinal": 0.5335,
+        "local_pooled_ordinal": 0.6336,
+        "local_ci95": [
+          0.4725,
+          0.5948
+        ],
+        "local_l1_ordinal": 0.615,
+        "local_l2_ordinal": 0.5142,
+        "local_l3_ordinal": 0.4692,
+        "local_ab_mut_ordinal": 0.5479,
+        "local_ag_mut_ordinal": 0.553,
+        "candidate_ordinal": 0.4928,
+        "bound_18cl_ordinal": 0.5304,
+        "unbound_18cl_ordinal": 0.5171,
+        "natural_unbound_6cl_ordinal": 0.5619
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.003,
+        "top_binder_auc": 0.4536,
+        "precision_at_20": 0.1533,
+        "enrichment_factor_20": 0.716,
+        "regret_top20_pkd": 0.6975,
+        "precision_at_3": 0.1067,
+        "neutral_or_worse_fdr_20": 0.7829
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5093,
+        "neu_0.20_imp_0.75": 0.5073,
+        "neu_0.30_imp_1.00": 0.5022,
+        "neu_0.40_imp_1.25": 0.4869
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.4986,
+        "Canonical (<50% Ag, <80% Ab)": 0.4986,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.4986
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.5319,
+        "track_b_351_top20_ef": 1.0206,
+        "track_b_351_spearman": 0.025
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.5304,
+        "noise_unbound_igfold_ordinal": 0.5171,
+        "noise_wrong_epitope_ordinal": 0.5304,
+        "noise_dockq_vs_ord_rho": -0.1,
+        "noise_delta_nat_to_wrong": 0.0,
+        "cofold_18cl_native_ordinal": 0.5304,
+        "cofold_18cl_unbound_ordinal": 0.5171,
+        "cofold_18cl_40pose_ordinal": 0.5154,
+        "cofold_22cl_40pose_ordinal": 0.5188,
+        "cofold_18cl_af3_ordinal": 0.5161,
+        "cofold_18cl_boltz2_ordinal": 0.5163,
+        "cofold_18cl_chai1_ordinal": 0.5089,
+        "cofold_18cl_protenix_ordinal": 0.5114,
+        "cofold_72pt_dockq_vs_ord_rho": -0.172,
+        "cofold_72pt_dockq_vs_ord_p": 0.1484
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.578,
+        "vhh_kd": 0.5427,
+        "ddg_skempiv2": 0.5125,
+        "ddg_abdesign": 0.5312,
+        "ddg_abagym_dms": 0.5033,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "PRODIGY+SASA (3D Energy ZS)": {
+      "model_id": "prodigy_sasa_zs",
+      "name": "PRODIGY+SASA (3D Energy ZS)",
+      "family": "Zero-Shot 3D / Multi-Chain",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.6931,
+        "local_impact": 0.6703,
+        "local_ordinal": 0.6334,
+        "local_pooled_ordinal": 0.7605,
+        "local_l1_ordinal": 0.6263,
+        "local_l2_ordinal": 0.8134,
+        "local_l3_ordinal": 0.7393,
+        "local_ab_mut_ordinal": 0.6395,
+        "local_ag_mut_ordinal": 0.669,
+        "candidates_ordinal": 0.5682,
+        "global_ordinal": 0.8803,
+        "panels_spearman": 0.1478,
+        "panels_top_binder_auc": 0.5608,
+        "cross_modal_ordinal": 0.5128,
+        "vhh_zs_ordinal": 0.4375
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.566,
+        "rung2_complex_disjoint": 0.5403,
+        "rung3_lineage_holdout": 0.5189,
+        "rung4_antigen_only": 0.566,
+        "rung5_joint_ag_ab": 0.566,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5403,
+        "C1_ordinal": 0.5403,
+        "C2_ordinal": 0.5403,
+        "C3_ordinal": 0.5403
+      },
+      "loaco": {
+        "local_sign": 0.5965,
+        "local_impact": 0.6149,
+        "local_ordinal": 0.5617,
+        "local_pooled_ordinal": 0.4909,
+        "local_ci95": [
+          0.4848,
+          0.6341
+        ],
+        "local_l1_ordinal": 0.5501,
+        "local_l2_ordinal": 0.5604,
+        "local_l3_ordinal": 0.5725,
+        "local_ab_mut_ordinal": 0.6044,
+        "local_ag_mut_ordinal": 0.4244,
+        "candidate_ordinal": 0.5463,
+        "bound_18cl_ordinal": 0.5775,
+        "unbound_18cl_ordinal": 0.5619,
+        "natural_unbound_6cl_ordinal": 0.4194
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0922,
+        "top_binder_auc": 0.5378,
+        "precision_at_20": 0.2515,
+        "enrichment_factor_20": 1.175,
+        "regret_top20_pkd": 0.6396,
+        "precision_at_3": 0.22,
+        "neutral_or_worse_fdr_20": 0.7057
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5497,
+        "neu_0.20_imp_0.75": 0.5544,
+        "neu_0.30_imp_1.00": 0.5468,
+        "neu_0.40_imp_1.25": 0.5494
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.6841,
+        "Canonical (<50% Ag, <80% Ab)": 0.6841,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.6841
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.5458,
+        "track_b_351_top20_ef": 1.0448,
+        "track_b_351_spearman": 0.0719
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.5775,
+        "noise_unbound_igfold_ordinal": 0.5619,
+        "noise_wrong_epitope_ordinal": 0.573,
+        "noise_dockq_vs_ord_rho": 0.5394,
+        "noise_delta_nat_to_wrong": 0.0045,
+        "cofold_18cl_native_ordinal": 0.5775,
+        "cofold_18cl_unbound_ordinal": 0.5619,
+        "cofold_18cl_40pose_ordinal": 0.5784,
+        "cofold_22cl_40pose_ordinal": 0.5545,
+        "cofold_18cl_af3_ordinal": 0.5625,
+        "cofold_18cl_boltz2_ordinal": 0.5752,
+        "cofold_18cl_chai1_ordinal": 0.5918,
+        "cofold_18cl_protenix_ordinal": 0.5717,
+        "cofold_72pt_dockq_vs_ord_rho": 0.0568,
+        "cofold_72pt_dockq_vs_ord_p": 0.6354
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.618,
+        "vhh_kd": 0.4883,
+        "ddg_skempiv2": 0.5475,
+        "ddg_abdesign": 0.5978,
+        "ddg_abagym_dms": 0.5223,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "ProteinMPNN (3D Complex ZS)": {
+      "model_id": "protein_mpnn_zs",
+      "name": "ProteinMPNN (3D Complex ZS)",
+      "family": "Zero-Shot 3D / Multi-Chain",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5937,
+        "local_impact": 0.5305,
+        "local_ordinal": 0.5719,
+        "local_pooled_ordinal": 0.5822,
+        "local_l1_ordinal": 0.6631,
+        "local_l2_ordinal": 0.69,
+        "local_l3_ordinal": 0.568,
+        "local_ab_mut_ordinal": 0.4904,
+        "local_ag_mut_ordinal": 0.7628,
+        "candidates_ordinal": 0.4643,
+        "global_ordinal": 0.4607,
+        "panels_spearman": -0.0134,
+        "panels_top_binder_auc": 0.4802,
+        "cross_modal_ordinal": 0.5397,
+        "vhh_zs_ordinal": 0.4846
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.6044,
+        "rung2_complex_disjoint": 0.5804,
+        "rung3_lineage_holdout": 0.5729,
+        "rung4_antigen_only": 0.6044,
+        "rung5_joint_ag_ab": 0.6044,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5804,
+        "C1_ordinal": 0.5804,
+        "C2_ordinal": 0.5804,
+        "C3_ordinal": 0.5804
+      },
+      "loaco": {
+        "local_sign": 0.678,
+        "local_impact": 0.6059,
+        "local_ordinal": 0.6158,
+        "local_pooled_ordinal": 0.6235,
+        "local_ci95": [
+          0.5527,
+          0.6733
+        ],
+        "local_l1_ordinal": 0.6761,
+        "local_l2_ordinal": 0.6041,
+        "local_l3_ordinal": 0.5637,
+        "local_ab_mut_ordinal": 0.5672,
+        "local_ag_mut_ordinal": 0.6865,
+        "candidate_ordinal": 0.4905,
+        "bound_18cl_ordinal": 0.6321,
+        "unbound_18cl_ordinal": 0.5293,
+        "natural_unbound_6cl_ordinal": 0.4685
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.1251,
+        "top_binder_auc": 0.5502,
+        "precision_at_20": 0.2116,
+        "enrichment_factor_20": 0.988,
+        "regret_top20_pkd": 0.5222,
+        "precision_at_3": 0.2,
+        "neutral_or_worse_fdr_20": 0.6902
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5533,
+        "neu_0.20_imp_0.75": 0.5534,
+        "neu_0.30_imp_1.00": 0.5568,
+        "neu_0.40_imp_1.25": 0.5517
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5829,
+        "Canonical (<50% Ag, <80% Ab)": 0.5829,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5829
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.5267,
+        "track_b_351_top20_ef": 1.0123,
+        "track_b_351_spearman": 0.1237
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.6321,
+        "noise_unbound_igfold_ordinal": 0.5293,
+        "noise_wrong_epitope_ordinal": 0.5135,
+        "noise_dockq_vs_ord_rho": 0.1945,
+        "noise_delta_nat_to_wrong": 0.1186,
+        "cofold_18cl_native_ordinal": 0.6321,
+        "cofold_18cl_unbound_ordinal": 0.5293,
+        "cofold_18cl_40pose_ordinal": 0.6102,
+        "cofold_22cl_40pose_ordinal": 0.5938,
+        "cofold_18cl_af3_ordinal": 0.5422,
+        "cofold_18cl_boltz2_ordinal": 0.5898,
+        "cofold_18cl_chai1_ordinal": 0.6232,
+        "cofold_18cl_protenix_ordinal": 0.573,
+        "cofold_72pt_dockq_vs_ord_rho": 0.0724,
+        "cofold_72pt_dockq_vs_ord_p": 0.5455
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5991,
+        "vhh_kd": 0.4623,
+        "ddg_skempiv2": 0.6073,
+        "ddg_abdesign": 0.5499,
+        "ddg_abagym_dms": 0.5663,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "AntiFold (3D Ab-Ag ZS)": {
+      "model_id": "antifold_zs",
+      "name": "AntiFold (3D Ab-Ag ZS)",
+      "family": "Zero-Shot 3D / Multi-Chain",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5316,
+        "local_impact": 0.3961,
+        "local_ordinal": 0.497,
+        "local_pooled_ordinal": 0.5554,
+        "local_l1_ordinal": 0.4368,
+        "local_l2_ordinal": 0.5476,
+        "local_l3_ordinal": 0.6388,
+        "local_ab_mut_ordinal": 0.4906,
+        "local_ag_mut_ordinal": 0.4941,
+        "candidates_ordinal": 0.5514,
+        "global_ordinal": 0.769,
+        "panels_spearman": 0.0112,
+        "panels_top_binder_auc": 0.4723,
+        "cross_modal_ordinal": 0.4654,
+        "vhh_zs_ordinal": 0.5404
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.5019,
+        "rung2_complex_disjoint": 0.4935,
+        "rung3_lineage_holdout": 0.4814,
+        "rung4_antigen_only": 0.5019,
+        "rung5_joint_ag_ab": 0.5019,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.4935,
+        "C1_ordinal": 0.4935,
+        "C2_ordinal": 0.4935,
+        "C3_ordinal": 0.4935
+      },
+      "loaco": {
+        "local_sign": 0.5081,
+        "local_impact": 0.5705,
+        "local_ordinal": 0.5032,
+        "local_pooled_ordinal": 0.5333,
+        "local_ci95": [
+          0.4452,
+          0.5603
+        ],
+        "local_l1_ordinal": 0.5161,
+        "local_l2_ordinal": 0.5086,
+        "local_l3_ordinal": 0.5007,
+        "local_ab_mut_ordinal": 0.5502,
+        "local_ag_mut_ordinal": 0.3592,
+        "candidate_ordinal": 0.4891,
+        "bound_18cl_ordinal": 0.4999,
+        "unbound_18cl_ordinal": 0.4918,
+        "natural_unbound_6cl_ordinal": 0.5335
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0125,
+        "top_binder_auc": 0.4938,
+        "precision_at_20": 0.2146,
+        "enrichment_factor_20": 1.003,
+        "regret_top20_pkd": 0.4022,
+        "precision_at_3": 0.24,
+        "neutral_or_worse_fdr_20": 0.6797
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5031,
+        "neu_0.20_imp_0.75": 0.5091,
+        "neu_0.30_imp_1.00": 0.4933,
+        "neu_0.40_imp_1.25": 0.4917
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.4855,
+        "Canonical (<50% Ag, <80% Ab)": 0.4855,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.4855
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.5885,
+        "track_b_351_top20_ef": 1.2435,
+        "track_b_351_spearman": 0.0725
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.4999,
+        "noise_unbound_igfold_ordinal": 0.4918,
+        "noise_wrong_epitope_ordinal": 0.5023,
+        "noise_dockq_vs_ord_rho": -0.0788,
+        "noise_delta_nat_to_wrong": -0.0024,
+        "cofold_18cl_native_ordinal": 0.4999,
+        "cofold_18cl_unbound_ordinal": 0.4918,
+        "cofold_18cl_40pose_ordinal": 0.5231,
+        "cofold_22cl_40pose_ordinal": 0.5198,
+        "cofold_18cl_af3_ordinal": 0.543,
+        "cofold_18cl_boltz2_ordinal": 0.508,
+        "cofold_18cl_chai1_ordinal": 0.5925,
+        "cofold_18cl_protenix_ordinal": 0.5419,
+        "cofold_72pt_dockq_vs_ord_rho": -0.0485,
+        "cofold_72pt_dockq_vs_ord_p": 0.6858
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.6177,
+        "vhh_kd": 0.547,
+        "ddg_skempiv2": 0.505,
+        "ddg_abdesign": 0.5699,
+        "ddg_abagym_dms": 0.5031,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "ESM-IF1 (3D Complex ZS)": {
+      "model_id": "esm_if1_zs",
+      "name": "ESM-IF1 (3D Complex ZS)",
+      "family": "Zero-Shot 3D / Multi-Chain",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": false,
+      "fixed_unseen_ag": {
+        "local_sign": 0.4958,
+        "local_impact": 0.6307,
+        "local_ordinal": 0.4609,
+        "local_pooled_ordinal": 0.605,
+        "local_l1_ordinal": 0.6583,
+        "local_l2_ordinal": 0.7078,
+        "local_l3_ordinal": 0.6164,
+        "local_ab_mut_ordinal": 0.6186,
+        "local_ag_mut_ordinal": 0.492,
+        "candidates_ordinal": 0.5232,
+        "global_ordinal": 0.2207,
+        "panels_spearman": 0.1141,
+        "panels_top_binder_auc": 0.5411,
+        "cross_modal_ordinal": 0.5363,
+        "vhh_zs_ordinal": 0.4372
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.5646,
+        "rung2_complex_disjoint": 0.5762,
+        "rung3_lineage_holdout": 0.5656,
+        "rung4_antigen_only": 0.5646,
+        "rung5_joint_ag_ab": 0.5646,
+        "inflation_r1_minus_r5": 0.0
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5762,
+        "C1_ordinal": 0.5762,
+        "C2_ordinal": 0.5762,
+        "C3_ordinal": 0.5762
+      },
+      "loaco": {
+        "local_sign": 0.6223,
+        "local_impact": 0.6192,
+        "local_ordinal": 0.574,
+        "local_pooled_ordinal": 0.6426,
+        "local_ci95": [
+          0.4942,
+          0.6495
+        ],
+        "local_l1_ordinal": 0.6046,
+        "local_l2_ordinal": 0.5649,
+        "local_l3_ordinal": 0.6041,
+        "local_ab_mut_ordinal": 0.6154,
+        "local_ag_mut_ordinal": 0.6299,
+        "candidate_ordinal": 0.5326,
+        "bound_18cl_ordinal": 0.5875,
+        "unbound_18cl_ordinal": 0.4983,
+        "natural_unbound_6cl_ordinal": 0.4524
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.1093,
+        "top_binder_auc": 0.5589,
+        "precision_at_20": 0.2781,
+        "enrichment_factor_20": 1.299,
+        "regret_top20_pkd": 0.6432,
+        "precision_at_3": 0.28,
+        "neutral_or_worse_fdr_20": 0.6624
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5495,
+        "neu_0.20_imp_0.75": 0.5503,
+        "neu_0.30_imp_1.00": 0.5455,
+        "neu_0.40_imp_1.25": 0.5346
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5728,
+        "Canonical (<50% Ag, <80% Ab)": 0.5728,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5728
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.4921,
+        "track_b_351_top20_ef": 1.4905,
+        "track_b_351_spearman": 0.1108
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.5875,
+        "noise_unbound_igfold_ordinal": 0.4983,
+        "noise_wrong_epitope_ordinal": 0.5294,
+        "noise_dockq_vs_ord_rho": 0.3697,
+        "noise_delta_nat_to_wrong": 0.0581,
+        "cofold_18cl_native_ordinal": 0.5875,
+        "cofold_18cl_unbound_ordinal": 0.4983,
+        "cofold_18cl_40pose_ordinal": 0.5909,
+        "cofold_22cl_40pose_ordinal": 0.5737,
+        "cofold_18cl_af3_ordinal": 0.5561,
+        "cofold_18cl_boltz2_ordinal": 0.5759,
+        "cofold_18cl_chai1_ordinal": 0.5724,
+        "cofold_18cl_protenix_ordinal": 0.55,
+        "cofold_72pt_dockq_vs_ord_rho": 0.0594,
+        "cofold_72pt_dockq_vs_ord_p": 0.6202
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5804,
+        "vhh_kd": 0.4441,
+        "ddg_skempiv2": 0.5417,
+        "ddg_abdesign": 0.5781,
+        "ddg_abagym_dms": 0.519,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": null,
+        "vhh_kd": null,
+        "ddg_skempiv2": null,
+        "ddg_abdesign": null,
+        "ddg_abagym_dms": null,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "SaProt-650M (3-State Hurdle)": {
+      "model_id": "saprot_650m_3state",
+      "name": "SaProt-650M (3-State Hurdle)",
+      "family": "3D Structure / Multi-Chain 3-State",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.8349,
+        "local_impact": 0.648,
+        "local_ordinal": 0.7536,
+        "local_pooled_ordinal": 0.6412,
+        "local_l1_ordinal": 0.5513,
+        "local_l2_ordinal": 0.5826,
+        "local_l3_ordinal": 0.6953,
+        "local_ab_mut_ordinal": 0.6267,
+        "local_ag_mut_ordinal": 0.91,
+        "candidates_ordinal": 0.4994,
+        "global_ordinal": 0.0847,
+        "panels_spearman": 0.1019,
+        "panels_top_binder_auc": 0.5615,
+        "cross_modal_ordinal": 0.476,
+        "vhh_zs_ordinal": 0.3949
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8696,
+        "rung2_complex_disjoint": 0.6798,
+        "rung3_lineage_holdout": 0.6288,
+        "rung4_antigen_only": 0.5317,
+        "rung5_joint_ag_ab": 0.5522,
+        "inflation_r1_minus_r5": 0.3174
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5542,
+        "C1_ordinal": 0.5294,
+        "C2_ordinal": 0.6798,
+        "C3_ordinal": 0.9227
+      },
+      "loaco": {
+        "local_sign": 0.4743,
+        "local_impact": 0.4829,
+        "local_ordinal": 0.4901,
+        "local_pooled_ordinal": 0.5065,
+        "local_ci95": [
+          0.4293,
+          0.5549
+        ],
+        "local_l1_ordinal": 0.5388,
+        "local_l2_ordinal": 0.5023,
+        "local_l3_ordinal": 0.4074,
+        "local_ab_mut_ordinal": 0.5049,
+        "local_ag_mut_ordinal": 0.5277,
+        "candidate_ordinal": 0.5165,
+        "bound_18cl_ordinal": 0.4828,
+        "unbound_18cl_ordinal": 0.4854,
+        "natural_unbound_6cl_ordinal": 0.5566
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": -0.0655,
+        "top_binder_auc": 0.485,
+        "precision_at_20": 0.2515,
+        "enrichment_factor_20": 1.175,
+        "regret_top20_pkd": 0.5597,
+        "precision_at_3": 0.22,
+        "neutral_or_worse_fdr_20": 0.7252
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4701,
+        "neu_0.20_imp_0.75": 0.4731,
+        "neu_0.30_imp_1.00": 0.4729,
+        "neu_0.40_imp_1.25": 0.4815
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.4769,
+        "Canonical (<50% Ag, <80% Ab)": 0.4628,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.4845
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.4616,
+        "track_b_351_top20_ef": 0.7099,
+        "track_b_351_spearman": 0.1134
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.596,
+        "noise_unbound_igfold_ordinal": 0.5187,
+        "noise_wrong_epitope_ordinal": 0.5939,
+        "noise_dockq_vs_ord_rho": 0.3576,
+        "noise_delta_nat_to_wrong": 0.0021,
+        "cofold_18cl_native_ordinal": 0.596,
+        "cofold_18cl_unbound_ordinal": 0.5187,
+        "cofold_18cl_40pose_ordinal": 0.6065,
+        "cofold_22cl_40pose_ordinal": 0.5791,
+        "cofold_18cl_af3_ordinal": 0.5896,
+        "cofold_18cl_boltz2_ordinal": 0.6072,
+        "cofold_18cl_chai1_ordinal": 0.5863,
+        "cofold_18cl_protenix_ordinal": 0.6082,
+        "cofold_72pt_dockq_vs_ord_rho": 0.0076,
+        "cofold_72pt_dockq_vs_ord_p": 0.9498
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5209,
+        "vhh_kd": 0.5066,
+        "ddg_skempiv2": 0.529,
+        "ddg_abdesign": 0.5344,
+        "ddg_abagym_dms": 0.4996,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.5483,
+        "vhh_kd": 0.5051,
+        "ddg_skempiv2": 0.5659,
+        "ddg_abdesign": 0.5892,
+        "ddg_abagym_dms": 0.507,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "ANTIPASTI (Normal-Mode 3D CNN)": {
+      "model_id": "antipasti_3d",
+      "name": "ANTIPASTI (Normal-Mode 3D CNN)",
+      "family": "3D Structure / Multi-Chain 3-State",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.6901,
+        "local_impact": 0.7832,
+        "local_ordinal": 0.6666,
+        "local_pooled_ordinal": 0.7142,
+        "local_l1_ordinal": 0.7022,
+        "local_l2_ordinal": 0.7376,
+        "local_l3_ordinal": 0.6874,
+        "local_ab_mut_ordinal": 0.5743,
+        "local_ag_mut_ordinal": 0.8508,
+        "candidates_ordinal": 0.5486,
+        "global_ordinal": 0.1695,
+        "panels_spearman": 0.1319,
+        "panels_top_binder_auc": 0.4862,
+        "cross_modal_ordinal": 0.5711,
+        "vhh_zs_ordinal": 0.5272
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.6777,
+        "rung2_complex_disjoint": 0.6162,
+        "rung3_lineage_holdout": 0.5376,
+        "rung4_antigen_only": 0.6095,
+        "rung5_joint_ag_ab": 0.6059,
+        "inflation_r1_minus_r5": 0.0718
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.5701,
+        "C1_ordinal": 0.602,
+        "C2_ordinal": 0.6162,
+        "C3_ordinal": 0.6883
+      },
+      "loaco": {
+        "local_sign": 0.5517,
+        "local_impact": 0.6349,
+        "local_ordinal": 0.5283,
+        "local_pooled_ordinal": 0.5249,
+        "local_ci95": [
+          0.4608,
+          0.5984
+        ],
+        "local_l1_ordinal": 0.5683,
+        "local_l2_ordinal": 0.516,
+        "local_l3_ordinal": 0.4905,
+        "local_ab_mut_ordinal": 0.4815,
+        "local_ag_mut_ordinal": 0.6491,
+        "candidate_ordinal": 0.5092,
+        "bound_18cl_ordinal": 0.5436,
+        "unbound_18cl_ordinal": 0.468,
+        "natural_unbound_6cl_ordinal": 0.3907
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.1079,
+        "top_binder_auc": 0.5138,
+        "precision_at_20": 0.1952,
+        "enrichment_factor_20": 0.912,
+        "regret_top20_pkd": 0.9201,
+        "precision_at_3": 0.1533,
+        "neutral_or_worse_fdr_20": 0.7304
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5449,
+        "neu_0.20_imp_0.75": 0.5441,
+        "neu_0.30_imp_1.00": 0.5471,
+        "neu_0.40_imp_1.25": 0.5447
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5672,
+        "Canonical (<50% Ag, <80% Ab)": 0.5984,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.596
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.3952,
+        "track_b_351_top20_ef": 0.7242,
+        "track_b_351_spearman": -0.0633
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.6516,
+        "noise_unbound_igfold_ordinal": 0.5977,
+        "noise_wrong_epitope_ordinal": 0.5882,
+        "noise_dockq_vs_ord_rho": 0.1824,
+        "noise_delta_nat_to_wrong": 0.0634,
+        "cofold_18cl_native_ordinal": 0.6516,
+        "cofold_18cl_unbound_ordinal": 0.5977,
+        "cofold_18cl_40pose_ordinal": 0.6317,
+        "cofold_22cl_40pose_ordinal": 0.6258,
+        "cofold_18cl_af3_ordinal": 0.5712,
+        "cofold_18cl_boltz2_ordinal": 0.63,
+        "cofold_18cl_chai1_ordinal": 0.6405,
+        "cofold_18cl_protenix_ordinal": 0.5876,
+        "cofold_72pt_dockq_vs_ord_rho": 0.0411,
+        "cofold_72pt_dockq_vs_ord_p": 0.732
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.6397,
+        "vhh_kd": 0.4352,
+        "ddg_skempiv2": 0.5153,
+        "ddg_abdesign": 0.525,
+        "ddg_abagym_dms": 0.543,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6162,
+        "vhh_kd": 0.4419,
+        "ddg_skempiv2": 0.6061,
+        "ddg_abdesign": 0.6385,
+        "ddg_abagym_dms": 0.531,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "GearBind (3D Geometric GNN)": {
+      "model_id": "gearbind_3d",
+      "name": "GearBind (3D Geometric GNN)",
+      "family": "3D Structure / Multi-Chain 3-State",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.6926,
+        "local_impact": 0.6337,
+        "local_ordinal": 0.723,
+        "local_pooled_ordinal": 0.7279,
+        "local_l1_ordinal": 0.7189,
+        "local_l2_ordinal": 0.7419,
+        "local_l3_ordinal": 0.6387,
+        "local_ab_mut_ordinal": 0.662,
+        "local_ag_mut_ordinal": 0.8942,
+        "candidates_ordinal": 0.4863,
+        "global_ordinal": 0.7515,
+        "panels_spearman": 0.0927,
+        "panels_top_binder_auc": 0.5399,
+        "cross_modal_ordinal": 0.6086,
+        "vhh_zs_ordinal": 0.6084
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8781,
+        "rung2_complex_disjoint": 0.6913,
+        "rung3_lineage_holdout": 0.5875,
+        "rung4_antigen_only": 0.5463,
+        "rung5_joint_ag_ab": 0.5751,
+        "inflation_r1_minus_r5": 0.303
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.573,
+        "C1_ordinal": 0.5681,
+        "C2_ordinal": 0.6913,
+        "C3_ordinal": 0.8828
+      },
+      "loaco": {
+        "local_sign": 0.566,
+        "local_impact": 0.5797,
+        "local_ordinal": 0.5518,
+        "local_pooled_ordinal": 0.5712,
+        "local_ci95": [
+          0.4717,
+          0.6332
+        ],
+        "local_l1_ordinal": 0.6204,
+        "local_l2_ordinal": 0.5625,
+        "local_l3_ordinal": 0.4731,
+        "local_ab_mut_ordinal": 0.5384,
+        "local_ag_mut_ordinal": 0.6498,
+        "candidate_ordinal": 0.5347,
+        "bound_18cl_ordinal": 0.5639,
+        "unbound_18cl_ordinal": 0.5068,
+        "natural_unbound_6cl_ordinal": 0.4432
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.1373,
+        "top_binder_auc": 0.5731,
+        "precision_at_20": 0.2715,
+        "enrichment_factor_20": 1.268,
+        "regret_top20_pkd": 0.7327,
+        "precision_at_3": 0.28,
+        "neutral_or_worse_fdr_20": 0.6583
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5673,
+        "neu_0.20_imp_0.75": 0.5644,
+        "neu_0.30_imp_1.00": 0.5657,
+        "neu_0.40_imp_1.25": 0.5641
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5688,
+        "Canonical (<50% Ag, <80% Ab)": 0.6076,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5701
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.6386,
+        "track_b_351_top20_ef": 1.1973,
+        "track_b_351_spearman": 0.1922
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.5806,
+        "noise_unbound_igfold_ordinal": 0.5692,
+        "noise_wrong_epitope_ordinal": 0.5228,
+        "noise_dockq_vs_ord_rho": 0.5758,
+        "noise_delta_nat_to_wrong": 0.0578,
+        "cofold_18cl_native_ordinal": 0.5806,
+        "cofold_18cl_unbound_ordinal": 0.5692,
+        "cofold_18cl_40pose_ordinal": 0.6029,
+        "cofold_22cl_40pose_ordinal": 0.5849,
+        "cofold_18cl_af3_ordinal": 0.5921,
+        "cofold_18cl_boltz2_ordinal": 0.5784,
+        "cofold_18cl_chai1_ordinal": 0.6261,
+        "cofold_18cl_protenix_ordinal": 0.6141,
+        "cofold_72pt_dockq_vs_ord_rho": -0.1185,
+        "cofold_72pt_dockq_vs_ord_p": 0.3213
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5671,
+        "vhh_kd": 0.549,
+        "ddg_skempiv2": 0.5247,
+        "ddg_abdesign": 0.5674,
+        "ddg_abagym_dms": 0.5351,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.639,
+        "vhh_kd": 0.502,
+        "ddg_skempiv2": 0.6684,
+        "ddg_abdesign": 0.632,
+        "ddg_abagym_dms": 0.5384,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "WALLE-Affinity (3-State 3D Graph)": {
+      "model_id": "walle_affinity_3d",
+      "name": "WALLE-Affinity (3-State 3D Graph)",
+      "family": "3D Structure / Multi-Chain 3-State",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.5425,
+        "local_impact": 0.599,
+        "local_ordinal": 0.5234,
+        "local_pooled_ordinal": 0.6095,
+        "local_l1_ordinal": 0.5549,
+        "local_l2_ordinal": 0.6731,
+        "local_l3_ordinal": 0.4365,
+        "local_ab_mut_ordinal": 0.383,
+        "local_ag_mut_ordinal": 0.6825,
+        "candidates_ordinal": 0.4461,
+        "global_ordinal": 0.3997,
+        "panels_spearman": -0.1206,
+        "panels_top_binder_auc": 0.5115,
+        "cross_modal_ordinal": 0.4946,
+        "vhh_zs_ordinal": 0.5268
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.9022,
+        "rung2_complex_disjoint": 0.6376,
+        "rung3_lineage_holdout": 0.5804,
+        "rung4_antigen_only": 0.5491,
+        "rung5_joint_ag_ab": 0.5536,
+        "inflation_r1_minus_r5": 0.3486
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.518,
+        "C1_ordinal": 0.4886,
+        "C2_ordinal": 0.6376,
+        "C3_ordinal": 0.8973
+      },
+      "loaco": {
+        "local_sign": 0.4925,
+        "local_impact": 0.507,
+        "local_ordinal": 0.4914,
+        "local_pooled_ordinal": 0.5222,
+        "local_ci95": [
+          0.4464,
+          0.5372
+        ],
+        "local_l1_ordinal": 0.4769,
+        "local_l2_ordinal": 0.5165,
+        "local_l3_ordinal": 0.4636,
+        "local_ab_mut_ordinal": 0.5304,
+        "local_ag_mut_ordinal": 0.3722,
+        "candidate_ordinal": 0.4738,
+        "bound_18cl_ordinal": 0.4912,
+        "unbound_18cl_ordinal": 0.5157,
+        "natural_unbound_6cl_ordinal": 0.4934
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.0236,
+        "top_binder_auc": 0.5207,
+        "precision_at_20": 0.2093,
+        "enrichment_factor_20": 0.978,
+        "regret_top20_pkd": 0.7027,
+        "precision_at_3": 0.22,
+        "neutral_or_worse_fdr_20": 0.7105
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.4982,
+        "neu_0.20_imp_0.75": 0.5009,
+        "neu_0.30_imp_1.00": 0.4953,
+        "neu_0.40_imp_1.25": 0.5147
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.5475,
+        "Canonical (<50% Ag, <80% Ab)": 0.5712,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.5683
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.4749,
+        "track_b_351_top20_ef": 0.7609,
+        "track_b_351_spearman": 0.0305
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.5631,
+        "noise_unbound_igfold_ordinal": 0.5688,
+        "noise_wrong_epitope_ordinal": 0.5675,
+        "noise_dockq_vs_ord_rho": -0.3818,
+        "noise_delta_nat_to_wrong": -0.0044,
+        "cofold_18cl_native_ordinal": 0.5642,
+        "cofold_18cl_unbound_ordinal": 0.5692,
+        "cofold_18cl_40pose_ordinal": 0.5697,
+        "cofold_22cl_40pose_ordinal": 0.578,
+        "cofold_18cl_af3_ordinal": 0.5695,
+        "cofold_18cl_boltz2_ordinal": 0.5617,
+        "cofold_18cl_chai1_ordinal": 0.5816,
+        "cofold_18cl_protenix_ordinal": 0.5596,
+        "cofold_72pt_dockq_vs_ord_rho": 0.0004,
+        "cofold_72pt_dockq_vs_ord_p": 0.9971
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.5611,
+        "vhh_kd": 0.5068,
+        "ddg_skempiv2": 0.4541,
+        "ddg_abdesign": 0.5664,
+        "ddg_abagym_dms": 0.5445,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6723,
+        "vhh_kd": 0.4084,
+        "ddg_skempiv2": 0.5676,
+        "ddg_abdesign": 0.6045,
+        "ddg_abagym_dms": 0.5041,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    },
+    "Node-LogiCA (3D Logit Graph)": {
+      "model_id": "node_logica_3d",
+      "name": "Node-LogiCA (3D Logit Graph)",
+      "family": "3D Structure / Multi-Chain 3-State",
+      "input_group": "complex_3d",
+      "requires_3d": true,
+      "uses_wt_scaffold": true,
+      "trainable": true,
+      "fixed_unseen_ag": {
+        "local_sign": 0.7491,
+        "local_impact": 0.6792,
+        "local_ordinal": 0.7179,
+        "local_pooled_ordinal": 0.7728,
+        "local_l1_ordinal": 0.7523,
+        "local_l2_ordinal": 0.8267,
+        "local_l3_ordinal": 0.7201,
+        "local_ab_mut_ordinal": 0.5845,
+        "local_ag_mut_ordinal": 0.9793,
+        "candidates_ordinal": 0.5939,
+        "global_ordinal": 0.8452,
+        "panels_spearman": 0.2024,
+        "panels_top_binder_auc": 0.5836,
+        "cross_modal_ordinal": 0.5571,
+        "vhh_zs_ordinal": 0.5667
+      },
+      "leakage_ladder": {
+        "rung1_random_pair": 0.8446,
+        "rung2_complex_disjoint": 0.6461,
+        "rung3_lineage_holdout": 0.6054,
+        "rung4_antigen_only": 0.6209,
+        "rung5_joint_ag_ab": 0.6728,
+        "inflation_r1_minus_r5": 0.1718
+      },
+      "matched_contamination": {
+        "C0_ordinal": 0.6058,
+        "C1_ordinal": 0.573,
+        "C2_ordinal": 0.6461,
+        "C3_ordinal": 0.8467
+      },
+      "loaco": {
+        "local_sign": 0.6422,
+        "local_impact": 0.6246,
+        "local_ordinal": 0.5832,
+        "local_pooled_ordinal": 0.6444,
+        "local_ci95": [
+          0.5103,
+          0.6518
+        ],
+        "local_l1_ordinal": 0.6188,
+        "local_l2_ordinal": 0.5872,
+        "local_l3_ordinal": 0.5638,
+        "local_ab_mut_ordinal": 0.6008,
+        "local_ag_mut_ordinal": 0.6053,
+        "candidate_ordinal": 0.5111,
+        "bound_18cl_ordinal": 0.6034,
+        "unbound_18cl_ordinal": 0.5038,
+        "natural_unbound_6cl_ordinal": 0.4012
+      },
+      "candidate_selection_25panels": {
+        "spearman_rho": 0.1012,
+        "top_binder_auc": 0.5252,
+        "precision_at_20": 0.2308,
+        "enrichment_factor_20": 1.078,
+        "regret_top20_pkd": 0.6288,
+        "precision_at_3": 0.1867,
+        "neutral_or_worse_fdr_20": 0.6321
+      },
+      "margin_sensitivity_ordinal": {
+        "neu_0.15_imp_0.50": 0.5483,
+        "neu_0.20_imp_0.75": 0.5474,
+        "neu_0.30_imp_1.00": 0.5453,
+        "neu_0.40_imp_1.25": 0.5405
+      },
+      "cutoff_sensitivity_ordinal": {
+        "Loose (<70% Ag, <90% Ab)": 0.6205,
+        "Canonical (<50% Ag, <80% Ab)": 0.6305,
+        "Ultra-Strict (<35% Ag, <70% Ab)": 0.6257
+      },
+      "generative": {
+        "track_a_1354_applicable": false,
+        "track_a_1354_ordinal": null,
+        "track_a_1354_top20_ef": null,
+        "track_a_1354_spearman": null,
+        "track_b_351_ordinal": 0.5237,
+        "track_b_351_top20_ef": 1.0276,
+        "track_b_351_spearman": 0.0019
+      },
+      "structural_diagnostics": {
+        "noise_native_ordinal": 0.6861,
+        "noise_unbound_igfold_ordinal": 0.6048,
+        "noise_wrong_epitope_ordinal": 0.5572,
+        "noise_dockq_vs_ord_rho": 0.8061,
+        "noise_delta_nat_to_wrong": 0.1289,
+        "cofold_18cl_native_ordinal": 0.6861,
+        "cofold_18cl_unbound_ordinal": 0.6048,
+        "cofold_18cl_40pose_ordinal": 0.6727,
+        "cofold_22cl_40pose_ordinal": 0.645,
+        "cofold_18cl_af3_ordinal": 0.6078,
+        "cofold_18cl_boltz2_ordinal": 0.6683,
+        "cofold_18cl_chai1_ordinal": 0.6707,
+        "cofold_18cl_protenix_ordinal": 0.6284,
+        "cofold_72pt_dockq_vs_ord_rho": -0.0645,
+        "cofold_72pt_dockq_vs_ord_p": 0.5904
+      },
+      "grouped_transfer_direct_ordinal": {
+        "elisa": 0.6246,
+        "vhh_kd": 0.5795,
+        "ddg_skempiv2": 0.5747,
+        "ddg_abdesign": 0.5829,
+        "ddg_abagym_dms": 0.5347,
+        "ic50": null,
+        "escape_bloom": null
+      },
+      "grouped_transfer_scratch_ordinal": {
+        "elisa": 0.6584,
+        "vhh_kd": 0.6098,
+        "ddg_skempiv2": 0.6444,
+        "ddg_abdesign": 0.64,
+        "ddg_abagym_dms": 0.5235,
+        "ic50": null,
+        "escape_bloom": null
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "abrank"
 version = "2.0.0"
-description = "AbRank: A Sequence- and Lineage-Disjoint 3-State Antibody-Antigen Affinity Ranking Benchmark"
+description = "AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT (code); per-source licenses in metadata/sources_manifest.yaml"}

@@ -47,7 +47,7 @@
 | VHH (Single-Domain) | `SKEMPIv2_VHH (KD)` | 6 | 1 |
 | VHH (Single-Domain) | `SabDab_VHH (KD)` | 70 | 34 |
 
-## 3. Zero-Leakage 3-State Pairwise Splits (`{-1: Depleted, 0: Neutral, +1: Improved}`) & Unfiltered Panels
+## 3. Grouped 3-State Pairwise Splits (`{-1: Depleted, 0: Neutral, +1: Improved}`) & Unfiltered Panels
 
 | Split Tier / Track | Partition | Total Pairs | Impactful (`±1`) | Neutral (`0`) | `Global` | `L1` | `L2` | `L3` | `Candidate` | Groups | `+1` Frac (`±1`) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

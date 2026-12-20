@@ -1,0 +1,300 @@
+{
+  "table2_columns": [
+    "1A Ordinal AUC",
+    "2A Top-Binder AUC",
+    "2A P@20%",
+    "2A regret",
+    "2B Ordinal AUC",
+    "2B P@20%",
+    "2B regret"
+  ],
+  "table2": [
+    {
+      "predictor": "Random reference",
+      "model": "Random Baseline",
+      "scores": [
+        ".500",
+        ".500",
+        ".214",
+        ".607",
+        ".500",
+        ".207",
+        ".561"
+      ],
+      "ci": []
+    },
+    {
+      "predictor": "Scalar Ridge",
+      "model": "Scalar pKd Ridge Regression",
+      "scores": [
+        ".473",
+        ".528",
+        ".317",
+        ".607",
+        ".467",
+        ".141",
+        ".655"
+      ],
+      "ci": [
+        ".41",
+        ".54"
+      ]
+    },
+    {
+      "predictor": "Biophys+AAC",
+      "model": "Biophys+AAC (Linear)",
+      "scores": [
+        ".483",
+        ".473",
+        ".222",
+        ".514",
+        ".644",
+        ".131",
+        ".577"
+      ],
+      "ci": [
+        ".42",
+        ".55"
+      ]
+    },
+    {
+      "predictor": "ESMC cosine (ZS)",
+      "model": "ESMC-300M Cosine (Zero-Shot)",
+      "scores": [
+        ".495",
+        ".547",
+        ".284",
+        ".521",
+        ".566",
+        ".332",
+        ".261"
+      ],
+      "ci": [
+        ".43",
+        ".56"
+      ]
+    },
+    {
+      "predictor": "ESM2 binary",
+      "model": "ESM2-150M (Binary Probe)",
+      "scores": [
+        ".445",
+        ".507",
+        ".274",
+        ".521",
+        ".681",
+        ".208",
+        ".508"
+      ],
+      "ci": [
+        ".38",
+        ".51"
+      ]
+    },
+    {
+      "predictor": "MINT three-state",
+      "model": "MINT-650M (3-State Hurdle)",
+      "scores": [
+        ".501",
+        ".515",
+        ".232",
+        ".709",
+        ".685",
+        ".240",
+        ".536"
+      ],
+      "ci": [
+        ".44",
+        ".56"
+      ]
+    },
+    {
+      "predictor": "PRODIGY+SASA",
+      "model": "PRODIGY+SASA (3D Energy ZS)",
+      "scores": [
+        ".562",
+        ".538",
+        ".252",
+        ".640",
+        ".546",
+        ".216",
+        ".463"
+      ],
+      "ci": [
+        ".48",
+        ".63"
+      ]
+    },
+    {
+      "predictor": "ProteinMPNN",
+      "model": "ProteinMPNN (3D Complex ZS)",
+      "scores": [
+        ".616",
+        ".550",
+        ".212",
+        ".522",
+        ".527",
+        ".209",
+        ".609"
+      ],
+      "ci": [
+        ".55",
+        ".67"
+      ]
+    },
+    {
+      "predictor": "AntiFold",
+      "model": "AntiFold (3D Ab-Ag ZS)",
+      "scores": [
+        ".503",
+        ".494",
+        ".215",
+        ".402",
+        ".589",
+        ".257",
+        ".252"
+      ],
+      "ci": [
+        ".45",
+        ".56"
+      ]
+    },
+    {
+      "predictor": "ESM-IF1",
+      "model": "ESM-IF1 (3D Complex ZS)",
+      "scores": [
+        ".574",
+        ".559",
+        ".278",
+        ".643",
+        ".492",
+        ".308",
+        ".445"
+      ],
+      "ci": [
+        ".49",
+        ".65"
+      ]
+    },
+    {
+      "predictor": "GearBind",
+      "model": "GearBind (3D Geometric GNN)",
+      "scores": [
+        ".552",
+        ".573",
+        ".272",
+        ".733",
+        ".639",
+        ".247",
+        ".489"
+      ],
+      "ci": [
+        ".47",
+        ".63"
+      ]
+    },
+    {
+      "predictor": "Node-LogiCA",
+      "model": "Node-LogiCA (3D Logit Graph)",
+      "scores": [
+        ".583",
+        ".525",
+        ".231",
+        ".629",
+        ".524",
+        ".212",
+        ".513"
+      ],
+      "ci": [
+        ".51",
+        ".65"
+      ]
+    }
+  ],
+  "table3_columns": [
+    "Antigens",
+    "Direct",
+    "Target-only",
+    "Target-only > direct",
+    "Adapted > target-only"
+  ],
+  "table3": [
+    {
+      "track": "vhh_kd",
+      "target": "VHH Nanobody KD",
+      "values": [
+        "11",
+        ".566",
+        ".421",
+        "3/19",
+        "0/8"
+      ]
+    },
+    {
+      "track": "elisa",
+      "target": "ELISA (AbDesign)",
+      "values": [
+        "7",
+        ".521",
+        ".632",
+        "14/19",
+        "3/8"
+      ]
+    },
+    {
+      "track": "ddg_skempiv2",
+      "target": "ΔΔG (SKEMPI 2.0)",
+      "values": [
+        "15",
+        ".501",
+        ".579",
+        "18/19",
+        "5/8"
+      ]
+    },
+    {
+      "track": "ddg_abdesign",
+      "target": "ΔΔG (AbDesign)",
+      "values": [
+        "11",
+        ".571",
+        ".640",
+        "19/19",
+        "8/8"
+      ]
+    },
+    {
+      "track": "ddg_abagym_dms",
+      "target": "Interface DMS (AbAgym)",
+      "values": [
+        "11",
+        ".517",
+        ".507",
+        "3/19",
+        "3/8"
+      ]
+    },
+    {
+      "track": "ic50",
+      "target": "Viral IC50 Neutralization",
+      "values": [
+        "2",
+        ".450",
+        ".637",
+        "14/14",
+        "2/4"
+      ]
+    },
+    {
+      "track": "escape_bloom",
+      "target": "SARS-CoV-2 RBD Escape",
+      "values": [
+        "1",
+        ".497",
+        ".826",
+        "13/14",
+        "1/4"
+      ]
+    }
+  ]
+}

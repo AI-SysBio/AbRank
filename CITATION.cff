@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "AbRank: A Sequence- and Lineage-Disjoint 3-State Antibody-Antigen Affinity Ranking Benchmark"
-message: "If you use AbRank or its 3-state evaluation suite, please cite this repository."
+title: "AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction"
+message: "Please cite the AbRank preprint and record the data and code versions used."
 type: software
 version: "2.0.0"
 authors:
@@ -14,3 +14,17 @@ keywords:
   - nanobody VHH
   - protein language models
   - benchmark
+preferred-citation:
+  type: unpublished
+  title: "AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction"
+  year: 2026
+  url: "https://github.com/AI-SysBio/AbRank/blob/paper-sync-3e4e4dc/manuscript/AbRank_manuscript.pdf"
+  authors:
+    - {family-names: "Pelissier", given-names: "Aurelien"}
+    - {family-names: "Liu", given-names: "Chu'nan"}
+    - {family-names: "Nuthanapati", given-names: "Akshay"}
+    - {family-names: "Shao", given-names: "Yanjun"}
+    - {family-names: "Denzler", given-names: "Lilian"}
+    - {family-names: "Martin", given-names: "Andrew C.R."}
+    - {family-names: "Paige", given-names: "Brooks"}
+    - {family-names: "Martínez", given-names: "María R."}

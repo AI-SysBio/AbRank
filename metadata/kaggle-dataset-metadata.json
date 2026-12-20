@@ -1,13 +1,13 @@
 {
-  "title": "AbRank: Antibody Affinity Ranking",
+  "title": "AbRank: Antibody–Antigen Binding Prediction",
   "id": "aurlienplissier/abrank",
   "licenses": [
     {
       "name": "CC-BY-NC-SA-4.0"
     }
   ],
-  "subtitle": "Zero-Leakage 3-State Antibody\u2013Antigen & Nanobody Affinity Ranking Benchmark (v2)",
-  "description": "# AbRank v2: Sequence- and Lineage-Disjoint 3-State Antibody\u2013Antigen Affinity Ranking Benchmark\n\n> **Version Notice \u2014 AbRank v2 replaces AbRank v1 as the default release.**\n> The original **AbRank v1** release (`AbRank_dataset.csv` and `AbRank_structures/`) remains permanently preserved and accessible via the Kaggle **Version** selector (`Versions 1\u20134`, latest v1 = `Version 4`) or programmatically via `kagglehub.dataset_download(\"aurlienplissier/abrank/versions/4\")`.\n>\n> **What changed from v1 \u2192 v2?**\n> - **Expanded & Newly Public Data (`9 \u2192 24` sources):** Adds 15 new experimental datasets \u2014 including the now-public `CC BY 4.0` **AIntibody**, **Origin-1**, **Germinal**, **BoltzGen**, **Abbate-GFRAL**, **FLAb (Kothiwal & Shanker)**, **MAGMA-seq (Kirby & Peterson)**, **AbBiBench**, **AbAgym** (45-complex DMS), and **NbBench** \u2014 expanding to `192` antigen groups, single-domain **VHH nanobodies**, and `1,354` wet-lab generative AI designs.\n> - **3-State Noise-Buffered Evaluation (`{-1, 0, +1}`):** Upgrades v1's binary `10\u00d7` ranking to empirically calibrated 3-state evaluation with a replicate-noise neutral band (`|\u0394pKd| \u2264 0.30`, `\u22642\u00d7`), jointly scoring Directional Sign, Hot-Spot Impact, and 3-Class Ordinal AUC alongside unfiltered continuous panels (`*_pointwise.tsv`).\n> - **Strict Zero-Leakage Splits & 4 Core Community Suites:** Replaces v1's single table with pre-clustered `<50%` antigen-identity and `<80%` clonal-lineage disjoint splits across `AbRank-Maturation`, `AbRank-Discovery`, `AbRank-Generative`, and `AbRank-Transfer`.\n> - **851 Wild-Type 3D Scaffolds & Standardized Hygiene:** Replaces v1's antigen-only structures with `340` experimental RCSB PDB co-crystals + `511` unbound IgFold Fv/VHH scaffolds (`structures_wt/`), strict 20-AA Fab-to-Fv / tag trimming, and MLCommons Croissant 1.0 metadata (`metadata/croissant.json`).\n\n---\n\n## Links & Companion Resources\n\n- **Official Code, Curation Pipeline & Evaluator**: [github.com/AI-SysBio/AbRank](https://github.com/AI-SysBio/AbRank)\n- **Companion Co-Folded 3D Dataset (`34,040` AF3, Boltz-2, Chai-1 & Protenix Poses, `3.1 GB`)**: [kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d)\n- **Companion `AbLang2-Paired + ESM-2` LogiCA Implementation**: [github.com/AI-SysBio/LogiCA/tree/main/applications/antibodies-abrank](https://github.com/AI-SysBio/LogiCA/tree/main/applications/antibodies-abrank)\n- **Starter Kaggle Notebook**: [AbRank v2 Quickstart and 3-State Evaluation](https://www.kaggle.com/code/aurlienplissier/abrank-v2-quickstart-and-3-state-evaluation)\n\n---\n\n## Dataset Overview\n\nAll assay tables enforce strict 20-standard-amino-acid variable-region hygiene (`VH`, `VL`, or `VHH` + assayed antigen ectodomain) and a unified sign convention (**higher `binding_score` always means stronger binding**, e.g., `pKd = 9 - log10(Kd [nM])`):\n\n- **`120,721`** deduplicated paired-chain `KD` assays (`111,743` unique antibodies across `262` clonal lineages, `148` antigen groups)\n- **`192`** cataloged antigen groups (`161` non-viral, `31` viral) spanning `KD`, `Enrichment`, `ELISA`, `DDG`, `EC50`, `AbAgym DMS`, viral `IC50`, `RBD Escape`, and single-domain **`VHH` nanobodies**\n- **`851`** wild-type parental 3D scaffolds (`340` solved RCSB PDB co-crystals + `511` unbound IgFold Fv/VHH + RCSB antigen scaffolds) + `68` AbAgym complex PDBs\n\n### 3-State Noise-Buffered Labels (`{-1, 0, +1}`)\nWithin-assay pairs are labeled across three states calibrated against empirical replicate noise (`95.2%` of within-platform SPR replicates fall within `|\u0394pKd| \u2264 0.30`):\n- **`+1` (Improved):** `\u0394binding_score \u2265 +1.0` (`\u226510\u00d7` tighter `Kd`)\n- **`0` (Neutral):** `|\u0394binding_score| \u2264 0.30` (`\u22642\u00d7` `Kd` change)\n- **`-1` (Depleted):** `\u0394binding_score \u2264 -1.0` (`\u226510\u00d7` weaker `Kd`)\n\n### The 4 Core AbRank Community Suites\n\n| Suite (`--suite`) | Scope (`<50%` Ag, `<80%` Ab) | Headline Metrics |\n| :--- | :--- | :--- |\n| **`AbRank-Maturation`** (`maturation`) | 22-Cluster LOACO Local Edits (`12,267` `L1\u2013L3` `Kd` pairs; `5,426` impactful `\u00b11`) | Cluster-Macro **3-Class Ordinal AUC**, Sign AUC, Impact AUC |\n| **`AbRank-Discovery`** (`discovery`) | 25 Unfiltered LOACO Library Panels (`6\u2013200` clones) + `VHH` `Kd` (`11` targets) | Panel-Macro **Top-Binder AUC**, **Precision@Top-20%**, `VHH` Ord AUC |\n| **`AbRank-Generative`** (`generative`) | `1,354` Wet-Lab Generative AI Designs (`20` panels, `5,069` pairs: `IgDesign`, `Origin1`, `BoltzGen_VHH`, `Germinal`, `AIntibody`, `Shanker`) | **Generative Ordinal AUC**, **Precision@Top-20%**, **Top-20% Regret** |\n| **`AbRank-Transfer`** (`transfer`) | Biochemical \u2192 Functional Adaptation (`Viral IC50`, `RBD Escape`, `AbAgym DMS`, `ELISA`, `DDG`) | Per-Antigen Macro **3-Class Ordinal AUC** & **Sign AUC** |\n\n---\n\n## Directory Layout\n\n- **Root Benchmark Tables & Splits** (`801 MB` uncompressed):\n  - `assays_kd.tsv`, `assays_vhh.tsv`, `assays_cross_modal.tsv`, `assays_transfer.tsv` \u2014 Master deduplicated pointwise assay tables\n  - `splits/unseen_ag/` \u2014 Zero-leakage `train/val/test` 3-state pairs, `*_candidates.tsv`, and unfiltered `*_pointwise.tsv` panels\n  - `splits/generative/` \u2014 `generative_pairs.tsv` & `generative_panels.tsv`\n  - `splits/transfer/` \u2014 `ic50_test.tsv` & `escape_test.tsv`\n  - `splits/cross_modal/modality_test.tsv` & `splits/vhh/vhh_ranking_test.tsv`\n  - `sequences/` \u2014 Deduplicated FASTA files (`ab_heavy.fasta`, `ab_light.fasta`, `ag.fasta`, `vhh.fasta`, `vhh_ag.fasta`)\n  - `BENCHMARK_SUMMARY.md` & `benchmark_summary.json`\n- **`metadata/`** (`0.6 MB`):\n  - `croissant.json` (MLCommons Croissant 1.0 + RAI), `sources_manifest.yaml` (citations, DOIs & licenses for all 24 sources), `cofolding_manifest.tsv` (851 WT scaffolds), `antigen_catalog.tsv`, `pdb_mapping.tsv`, `structure_templates.yaml`, `constructs/`\n- **`structures_wt/`** (`394 MB`, `1,823` files):\n  - Wild-type 3D scaffolds for Track 1B WT-3D baselines: `rcsb/` (`356` PDB/mmCIF archives), `igfold/` (`548` unbound Fv/VHH models), `scaffolds/` (`851` standardized WT complex PDBs), `abagym_pdbs/` (`68` AbAgym PDBs)\n\n---\n\n## Quickstart\n\n### 1. Load Directly in Python (`kagglehub`)\n```python\nimport kagglehub\nimport pandas as pd\nfrom pathlib import Path\n\nroot = Path(kagglehub.dataset_download(\"aurlienplissier/abrank\"))\nassays_kd = pd.read_csv(root / \"assays_kd.tsv\", sep=\"\\t\")\ntest_pairs = pd.read_csv(root / \"splits/unseen_ag/test.tsv\", sep=\"\\t\")\n\n# Need legacy AbRank v1? Pin version 1 explicitly:\n# v1_root = Path(kagglehub.dataset_download(\"aurlienplissier/abrank/versions/4\"))\n```\n\n### 2. Evaluate Predictions in One Command (`AI-SysBio/AbRank`)\n```bash\npip install \"git+https://github.com/AI-SysBio/AbRank.git\" kagglehub\n\n# Accepts pairwise (pair_id, pred_diff[, pred_impact]) or pointwise (AbAgID, pred_score) TSVs:\npython -m abrank.evaluate --suite maturation --kaggle-dataset aurlienplissier/abrank --preds my_preds.tsv\npython -m abrank.evaluate --suite discovery  --kaggle-dataset aurlienplissier/abrank --preds my_pointwise.tsv\npython -m abrank.evaluate --suite generative --kaggle-dataset aurlienplissier/abrank --preds my_gen_preds.tsv\npython -m abrank.evaluate --suite transfer   --kaggle-dataset aurlienplissier/abrank --preds my_transfer.tsv\n```\n\n### 3. Train & Evaluate `AbLang2-Paired + ESM-2` LogiCA (`AI-SysBio/LogiCA`)\n```bash\ngit clone https://github.com/AI-SysBio/LogiCA.git && cd LogiCA\npip install -e \".[all]\"\npython applications/antibodies-abrank/scripts/02_train_ablang_esm_logica.py --kaggle-dataset aurlienplissier/abrank\npython applications/antibodies-abrank/scripts/03_evaluate_on_abrank.py --suite maturation --kaggle-dataset aurlienplissier/abrank\n```\n\n---\n\n## Provenance & Licenses\nAbRank v2 aggregates 24 publicly released peer-reviewed antibody and nanobody datasets (including the 2026 `CC BY 4.0` AIntibody, Germinal, Abbate-GFRAL, Origin-1, and BoltzGen releases). Full citations, DOIs, and per-source licenses are documented in `metadata/sources_manifest.yaml` and `metadata/croissant.json`. Each constituent dataset retains its upstream license.",
+  "subtitle": "A benchmark for generalizable binding prediction across targets, assays and antibody formats",
+  "description": "# AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction\n\nAbRank brings together **430,636 measurements from 24 resources**, covering **192 antigen groups** and **851 parental scaffolds**. The paired-chain affinity subset contains 120,721 measurements. Of the antigen groups, 47 have at least five core measurements. The 47 experimental scaffolds in Track 1B are a separate count.\n\n[Paper and supplement](https://github.com/AI-SysBio/AbRank/blob/paper-sync-3e4e4dc/manuscript/AbRank_manuscript.pdf) · [GitHub](https://github.com/AI-SysBio/AbRank) · [Reference tables](https://github.com/AI-SysBio/AbRank/tree/paper-sync-3e4e4dc/results) · [Co-folded structures](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d)\n\n## Three tasks\n\n| Task and track | Evaluation cohort | Existing CLI suite |\n| --- | --- | --- |\n| 1A · Affinity maturation | 12,267 Local pairs. The 22 clusters with at least five pairs contain 12,257. Ordinal and Sign AUC have support in 20 clusters, Impact AUC in 19. | `maturation` |\n| 1B · Matched structural inputs | Bound and unbound inputs for the same 47 wild-type scaffolds across 19 clusters, 18 with directional support. | `maturation` (see limitations below) |\n| 2A · General screening | 1,237 candidates in 25 panels with a 20% budget. The 3,211 distant pairs in 19 clusters form a separate analysis. | `discovery` |\n| 2B · Design verification | 1,354 assayed designs with 20 selection panels. The matched comparison uses 351 designs with 12 selection panels. Some candidates also occur in 2A. | `generative` |\n| 3 · Transfer across formats and assays | Nanobody affinity, ELISA, SKEMPI and AbDesign ΔΔG, DMS, neutralization and escape. | `transfer` (partial coverage) |\n\n## How to interpret the files\n\nThe fixed development test set contains 556 Local and 454 Global pairs. The paper uses leave-one-antigen-cluster-out (LOACO) evaluation for the main affinity comparisons, holding out antigen clusters and excluding related antibody lineages from training. In Task 3, folds are grouped by antigen cluster, antigen group or antibody lineage, depending on the readout. Nanobody evaluation uses 520 within-antigen pairs after excluding 293 Global pairs, before metric-specific filters.\n\nThe Local inventory contains 6,841 neutral and 5,426 impactful pairs. Balancing the orientation of impactful pairs controls how often the stronger binder appears first. It does not equalize the three class counts.\n\nThe suite names are compatibility aliases. The CLI pools Local pairs across partitions for both maturation options. Selecting `wt-3d` alone does not enforce Track 1B. The screening and design scorers can change cohort membership when predictions are missing, and the transfer command returns only three grouped outputs. Use these commands for exploratory scoring. A paper comparison requires the same members and out-of-fold predictions for learned models.\n\n**Version 7 label note.** The released cross-modal pairs use the public configuration. Several margins differ from Supplementary Table S5. See the [readout and cohort audit](https://github.com/AI-SysBio/AbRank/blob/paper-sync-3e4e4dc/docs/release.md) for counts, exceptions and limits on exact reproduction.\n\n## Contents and versions\n\nThe four root assay tables contain paired-chain affinity, nanobody affinity, cross-modal and functional measurements. The `splits/` directory contains pair and panel files. See `benchmark_summary.json` for the inventory and `metadata/sources_manifest.yaml` for provenance. The `structures_wt/` directory contains parental inputs.\n\n[Quickstart notebook](https://github.com/AI-SysBio/AbRank/blob/paper-sync-3e4e4dc/notebooks/abrank_v2_quickstart.ipynb) · [Version 7 files](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) · [Historical AbRank v1](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/4)\n\nKaggle lists CC BY-NC-SA 4.0 for AbRank data contributions. Each source retains its own terms. The MIT license applies to the software.",
   "keywords": [
     "biology",
     "chemistry",
@@ -563,7 +563,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -651,7 +651,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -857,7 +857,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -940,7 +940,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -978,7 +978,7 @@
     },
     {
       "path": "splits/unseen_ag/test.tsv",
-      "description": "Zero-leakage unseen-antigen test split (1,010 balanced 3-state pairs across held-out antigen clusters and antibody lineages).",
+      "description": "grouped unseen-antigen test split (1,010 balanced 3-state pairs across held-out antigen clusters and antibody lineages).",
       "schema": {
         "fields": [
           {
@@ -1023,7 +1023,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -1106,7 +1106,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -1267,7 +1267,7 @@
     },
     {
       "path": "splits/unseen_ag/train.tsv",
-      "description": "Zero-leakage unseen-antigen training split (21,836 balanced 3-state pairs across Global and L1-L3 local mutations).",
+      "description": "grouped unseen-antigen training split (21,836 balanced 3-state pairs across Global and L1-L3 local mutations).",
       "schema": {
         "fields": [
           {
@@ -1312,7 +1312,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -1395,7 +1395,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -1556,7 +1556,7 @@
     },
     {
       "path": "splits/unseen_ag/val.tsv",
-      "description": "Zero-leakage unseen-antigen validation split (1,906 balanced 3-state pairs; <50% Ag identity and <80% Ab lineage overlap with train/test).",
+      "description": "grouped unseen-antigen validation split (1,906 balanced 3-state pairs; <50% Ag identity and <80% Ab lineage overlap with train/test).",
       "schema": {
         "fields": [
           {
@@ -1601,7 +1601,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -1684,7 +1684,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {
@@ -2013,7 +2013,7 @@
           },
           {
             "name": "AbRank_group",
-            "description": "Evaluation stratum identifier used for balanced 50/50 sampling and macro-averaged scoring.",
+            "description": "Evaluation stratum identifier used for pair orientation balancing and macro-averaged scoring.",
             "type": "string"
           },
           {

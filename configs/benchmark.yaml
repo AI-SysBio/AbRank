@@ -1,5 +1,5 @@
 # AbRank v2 Benchmark Configuration
-# Single source of truth for dataset curation, 3-state pair construction, and zero-leakage splits.
+# Development settings for dataset curation, 3-state pair construction, and grouped splits.
 
 benchmark_version: "2.0.0"
 seed: 42
