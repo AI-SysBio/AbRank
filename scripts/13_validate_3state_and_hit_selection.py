@@ -19,8 +19,8 @@ Addresses three core methodological questions:
        Cluster-Out (`LOACO`) across all 22 cached unfiltered variant panels (`1,242` variants).
 
 Outputs:
-  - `results/three_state_validation.json`
-  - `results/THREE_STATE_VALIDATION.md`
+  - `results/development/three_state_validation.json`
+  - `results/development/THREE_STATE_VALIDATION.md`
 """
 
 from __future__ import annotations
@@ -512,7 +512,8 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
-    res_dir.mkdir(parents=True, exist_ok=True)
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
 
     # ------------------------------------------------------------------
     # Part A: Empirical Replicate & Cross-Platform Uncertainty Calibration
@@ -737,7 +738,7 @@ def main() -> None:
         "part_b_holdout_cutoff_sensitivity_ordinal_auc": cutoff_sensitivity,
         "part_c_wetlab_hit_selection_22_panels": hit_selection,
     }
-    out_json = res_dir / "three_state_validation.json"
+    out_json = dev_dir / "three_state_validation.json"
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     md = [
@@ -803,7 +804,7 @@ def main() -> None:
             f"`{cutoff_sensitivity['Ultra-Strict (<35% Ag, <70% Ab)'][mk]:.3f}` |"
         )
 
-    out_md = res_dir / "THREE_STATE_VALIDATION.md"
+    out_md = dev_dir / "THREE_STATE_VALIDATION.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"\nCompleted 3-State Validation & Hit Selection in {time.time() - t0:.1f}s! Wrote {out_json} and {out_md}")
 

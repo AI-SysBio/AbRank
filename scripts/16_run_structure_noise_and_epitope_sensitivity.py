@@ -23,8 +23,8 @@ Evaluates 10 controlled structural regimes on the exact same 19 co-crystal clust
 
 Outputs:
   - `data/structures/structure_noise_sensitivity_cache.pt`
-  - `results/structure_noise_sensitivity.json`
-  - `results/STRUCTURE_NOISE_SENSITIVITY.md`
+  - `results/development/structure_noise_sensitivity.json`
+  - `results/development/STRUCTURE_NOISE_SENSITIVITY.md`
 """
 
 from __future__ import annotations
@@ -232,6 +232,11 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
+    loaco_path = dev_dir / "loaco_evaluation.json"
+    if not loaco_path.exists():
+        loaco_path = res_dir / "json" / "loaco_evaluation.json"
 
     mod09 = _load_mod(root / "scripts" / "09_extract_structure_and_multichain_features.py", "step09")
     cf03 = _load_mod(root / "scripts" / "cofolding" / "03_ingest_and_evaluate_cofolded.py", "cf03")
@@ -250,7 +255,7 @@ def main() -> None:
     abag2sc = cc_nat["abag_to_scaffold"]
     scafs_nat = cc_nat["scaffolds"]
 
-    with open(res_dir / "loaco_evaluation.json") as f:
+    with open(loaco_path) as f:
         loaco_json = json.load(f)
     loc_clusters = sorted(loaco_json["cluster_metadata"].keys())
     cocrys_clusters = [c for c in loc_clusters if loaco_json["cluster_metadata"][c]["cocrystal_frac"] >= 0.5]
@@ -505,7 +510,7 @@ def main() -> None:
             "models": m_res,
         }
 
-    out_json = res_dir / "structure_noise_sensitivity.json"
+    out_json = dev_dir / "structure_noise_sensitivity.json"
     out_json.write_text(json.dumps({"n_cocrystal_clusters": len(cocrys_clusters), "n_scaffolds": len(cocrys_sids), "regimes": results_out}, indent=2) + "\n")
 
     md = [
@@ -528,7 +533,7 @@ def main() -> None:
         md.append(
             f"| **{rtitle}** | `{gm['DockQ']:.2f}` (`{gm['fnat']:.2f}`, `{gm['iRMSD']:.1f}Å`) | **`{c_imp:.3f}`** | {' | '.join(cells)} |"
         )
-    out_md = res_dir / "STRUCTURE_NOISE_SENSITIVITY.md"
+    out_md = dev_dir / "STRUCTURE_NOISE_SENSITIVITY.md"
     out_md.write_text("\n".join(md) + "\n")
     print(f"Completed in {time.time() - t0:.1f}s! Wrote {out_json} and {out_md}")
 

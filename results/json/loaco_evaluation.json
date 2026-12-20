@@ -37068,5 +37068,17 @@
         }
       }
     }
-  }
+  },
+  "manuscript_coverage": {
+    "local_eligible_pairs": 12257,
+    "local_directional_pairs": 12115,
+    "distant_inventory": 3211,
+    "distant_evaluated": 3210,
+    "distant_eligible_clusters": 19,
+    "matched_inventory": 9220,
+    "matched_directional_pairs": 9105,
+    "matched_directional_clusters": 18,
+    "matched_unbound_only_pairs": 30
+  },
+  "screening_tie_note": "Table S25 retains 0.190 for AbLang2 binary precision at 20%. Replaying archived scores in released input order gives 0.186."
 }

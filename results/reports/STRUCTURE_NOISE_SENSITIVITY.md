@@ -1,6 +1,6 @@
-# Structural Noise, Misplaced Contacts, & Epitope-Localization Sensitivity — ALL 10 Structural Configurations (`18` Directional Co-Crystal Clusters, `47` WT Scaffolds)
+# Structural perturbations across ten predictors
 
-Each cell reports **`Sign AUC` / `Impact AUC` / `Ordinal AUC`** across the exact same `19` solved WT co-crystal clusters (`18` directional):
+The perturbation inventory contains 9,222 comparisons in 20 clusters. The two pairs outside the Track 1B inventory form a cluster with one impactful pair. The same 18 clusters contribute to directional ranking. Cells report Sign, Impact and Ordinal AUC where applicable.
 
 ## 1. Zero-Shot 3D & Contact Models Across 10 Structural Regimes
 

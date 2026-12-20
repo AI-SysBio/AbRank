@@ -30,8 +30,8 @@ Key capabilities:
 Outputs:
   - `data/structures/cofolded_dockq_and_confidence_cache.pt`
   - `data/structures/cofolded_cache_<method>.pt`
-  - `results/cofolding_<method>_evaluation.json` & `results/COFOLDING_<METHOD>_EVALUATION.md`
-  - `results/cofolding_all_methods_evaluation.json` & `results/COFOLDING_BENCHMARK_EVALUATION.md`
+  - `results/development/cofolding_<method>_evaluation.json` & `results/development/COFOLDING_<METHOD>_EVALUATION.md`
+  - `results/development/cofolding_all_methods_evaluation.json` & `results/development/COFOLDING_BENCHMARK_EVALUATION.md`
 """
 
 from __future__ import annotations
@@ -778,6 +778,11 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     bdir = root / "data" / "benchmark"
     res_dir = root / "results"
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
+    loaco_path = dev_dir / "loaco_evaluation.json"
+    if not loaco_path.exists():
+        loaco_path = res_dir / "json" / "loaco_evaluation.json"
 
     cc_nat = torch.load(sdir / "complex_cache.pt", map_location="cpu", weights_only=False)
     scafs_nat = cc_nat["scaffolds"]
@@ -802,7 +807,7 @@ def main() -> None:
     ab_lin_1 = loc_df["AbAgID_1"].map(kd_lookup["Ab_lineage"]).astype(str).to_numpy()
     ab_lin_2 = loc_df["AbAgID_2"].map(kd_lookup["Ab_lineage"]).astype(str).to_numpy()
 
-    with open(res_dir / "loaco_evaluation.json") as f:
+    with open(loaco_path) as f:
         loaco_json = json.load(f)
     loc_clusters_22 = [c for c in sorted(loaco_json["cluster_metadata"].keys()) if int((loc_c1 == c).sum()) >= 5]
     cocrys_clusters_19 = [c for c in loc_clusters_22 if loaco_json["cluster_metadata"][c]["cocrystal_frac"] >= 0.5]
@@ -1037,7 +1042,7 @@ def main() -> None:
             "models_22cl_loaco_softmax_ensemble": models_22_ens,
         }
         all_methods_out[m] = m_payload
-        out_json = res_dir / f"cofolding_{m}_evaluation.json"
+        out_json = dev_dir / f"cofolding_{m}_evaluation.json"
         out_json.write_text(json.dumps(m_payload, indent=2) + "\n")
 
         dq340 = m_payload["dockq_vs_native_all_340"]
@@ -1080,7 +1085,7 @@ def main() -> None:
                 f"`{enm['sign']['mean']:.3f}` / `{enm['impact']['mean']:.3f}` / **`{enm['ordinal']['mean']:.3f}`** | "
                 f"`{orm['sign']['mean']:.3f}` / `{orm['impact']['mean']:.3f}` / **`{orm['ordinal']['mean']:.3f}`** |"
             )
-        out_md = res_dir / f"COFOLDING_{m.upper()}_EVALUATION.md"
+        out_md = dev_dir / f"COFOLDING_{m.upper()}_EVALUATION.md"
         out_md.write_text("\n".join(md) + "\n")
         print(f"[{m}] Wrote {out_json} and {out_md}", flush=True)
 
@@ -1166,10 +1171,10 @@ def main() -> None:
             "methods": all_methods_out,
             "multi_method_40pose": mm_summary,
         }
-        master_json_path = res_dir / "cofolding_all_methods_evaluation.json"
+        master_json_path = dev_dir / "cofolding_all_methods_evaluation.json"
         master_json_path.write_text(json.dumps(master_json, indent=2) + "\n")
 
-        # Also write master markdown summary `results/COFOLDING_BENCHMARK_EVALUATION.md`
+        # Also write master markdown summary `results/development/COFOLDING_BENCHMARK_EVALUATION.md`
         b_md = [
             "# Multi-Method, 10-Pose Antibody–Antigen Co-Folding Benchmark (`AF3`, `Boltz-2`, `Chai-1`, `Protenix`)",
             "",
@@ -1221,7 +1226,7 @@ def main() -> None:
             row_cells.append(f"`{mm_e['sign']['mean']:.3f}` / `{mm_e['impact']['mean']:.3f}` / **`{mm_e['ordinal']['mean']:.3f}`**")
             b_md.append("| " + " | ".join(row_cells) + " |")
 
-        bench_md_path = res_dir / "COFOLDING_BENCHMARK_EVALUATION.md"
+        bench_md_path = dev_dir / "COFOLDING_BENCHMARK_EVALUATION.md"
         bench_md_path.write_text("\n".join(b_md) + "\n")
         print(f"Wrote master JSON -> {master_json_path} and {bench_md_path} in {time.time() - t0:.1f}s!", flush=True)
 

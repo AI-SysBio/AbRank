@@ -41,10 +41,10 @@
   },
   "macro_vs_pooled_aggregation": {
     "fixed_unseen_ag_rank_corr": {
-      "n_models": 30,
-      "spearman_rho": 0.7495,
-      "spearman_p": 0.0,
-      "kendall_tau": 0.554
+      "spearman_rho": 0.7215,
+      "spearman_p": 1e-05,
+      "kendall_tau": 0.5034,
+      "n_models": 30
     },
     "loaco_local_rank_corr": {
       "n_models": 30,
@@ -157,9 +157,9 @@
       },
       {
         "model": "ESMC+AbLang2+LLR (3-State Siamese)",
-        "macro_ord": 0.5526,
-        "pooled_ord": 0.4889,
-        "delta_pooled_minus_macro": -0.0637
+        "macro_ord": 0.6195,
+        "pooled_ord": 0.4987,
+        "delta_pooled_minus_macro": -0.1208
       },
       {
         "model": "MINT-650M (Multi-Chain ZS)",
@@ -175,9 +175,9 @@
       },
       {
         "model": "LogiCA (1D Logit Cross-Attn)",
-        "macro_ord": 0.6192,
-        "pooled_ord": 0.5452,
-        "delta_pooled_minus_macro": -0.074
+        "macro_ord": 0.6277,
+        "pooled_ord": 0.5625,
+        "delta_pooled_minus_macro": -0.0652
       },
       {
         "model": "SaProt-650M (3D-Token ZS)",
@@ -223,9 +223,9 @@
       },
       {
         "model": "GearBind (3D Geometric GNN)",
-        "macro_ord": 0.723,
-        "pooled_ord": 0.7279,
-        "delta_pooled_minus_macro": 0.0049
+        "macro_ord": 0.6345,
+        "pooled_ord": 0.671,
+        "delta_pooled_minus_macro": 0.0365
       },
       {
         "model": "WALLE-Affinity (3-State 3D Graph)",
@@ -235,9 +235,9 @@
       },
       {
         "model": "Node-LogiCA (3D Logit Graph)",
-        "macro_ord": 0.7179,
-        "pooled_ord": 0.7728,
-        "delta_pooled_minus_macro": 0.0549
+        "macro_ord": 0.6604,
+        "pooled_ord": 0.7387,
+        "delta_pooled_minus_macro": 0.0783
       }
     ],
     "loaco_local_31models": [
@@ -432,67 +432,71 @@
   "cross_task_rank_correlations": {
     "tasks": [
       {
-        "label": "Fixed Unseen-Ag (Ord)",
+        "label": "Fixed holdout",
         "key": "fixed_unseen_ag_ord"
       },
       {
-        "label": "Leakage R1 Random (Ord)",
+        "label": "Random split",
         "key": "leakage_r1_ord"
       },
       {
-        "label": "LOACO-Local 22-cl (Ord)",
+        "label": "Local ranking",
         "key": "loaco_local_ord"
       },
       {
-        "label": "LOACO-Cand 19-cl (Ord)",
-        "key": "loaco_cand_ord"
-      },
-      {
-        "label": "Panels 25 Top-Bind",
-        "key": "panels_top_bind"
-      },
-      {
-        "label": "Panels 25 Prec@20%",
-        "key": "panels_p20"
-      },
-      {
-        "label": "Gen Full 1,354 (Ord)",
-        "key": "gen_full_ord"
-      },
-      {
-        "label": "Gen Matched 3D 351 (Ord)",
-        "key": "gen_3d_ord"
-      },
-      {
-        "label": "Bound WT 18-cl (Ord)",
+        "label": "Bound WT",
         "key": "bound_18cl_ord"
       },
       {
-        "label": "Co-Fold 40-Pose 18-cl (Ord)",
+        "label": "40-pose ensemble",
         "key": "cofold_40p_ord"
       },
       {
-        "label": "Transfer: ELISA (Ord)",
+        "label": "Distant pairs",
+        "key": "loaco_cand_ord"
+      },
+      {
+        "label": "Top-Binder AUC",
+        "key": "panels_top_bind"
+      },
+      {
+        "label": "Precision@20%",
+        "key": "panels_p20"
+      },
+      {
+        "label": "All designs",
+        "key": "gen_full_ord"
+      },
+      {
+        "label": "Matched designs",
+        "key": "gen_3d_ord"
+      },
+      {
+        "label": "ELISA",
         "key": "tr_elisa"
       },
       {
-        "label": "Transfer: VHH KD (Ord)",
+        "label": "Nanobody affinity",
         "key": "tr_vhh"
       },
       {
-        "label": "Transfer: SKEMPI ΔΔG",
+        "label": "SKEMPI ΔΔG",
         "key": "tr_skempi"
       },
       {
-        "label": "Transfer: AbAgym DMS",
+        "label": "AbDesign ΔΔG",
+        "key": "tr_abdesign"
+      },
+      {
+        "label": "Interface DMS",
         "key": "tr_dms"
       },
       {
-        "label": "Transfer: Viral IC50",
+        "label": "Neutralization",
         "key": "tr_ic50"
       },
       {
-        "label": "Transfer: RBD Escape",
+        "label": "RBD escape",
         "key": "tr_escape"
       }
     ],
@@ -506,101 +510,107 @@
         },
         "leakage_r1_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.5211,
-          "spearman_p": 0.00315,
-          "kendall_tau": 0.4051
+          "spearman_rho": 0.5106,
+          "spearman_p": 0.00394,
+          "kendall_tau": 0.3682
         },
         "loaco_local_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.0774,
-          "spearman_p": 0.68424,
-          "kendall_tau": 0.0552
+          "spearman_rho": -0.0013,
+          "spearman_p": 0.99441,
+          "kendall_tau": 0.0
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1057,
+          "spearman_p": 0.57837,
+          "kendall_tau": 0.0529
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.7091,
+          "spearman_p": 0.02167,
+          "kendall_tau": 0.5111
         },
         "loaco_cand_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.0136,
-          "spearman_p": 0.94326,
-          "kendall_tau": 0.0023
+          "spearman_rho": -0.0679,
+          "spearman_p": 0.72164,
+          "kendall_tau": -0.0529
         },
         "panels_top_bind": {
           "n_shared": 30,
-          "spearman_rho": 0.1257,
-          "spearman_p": 0.50807,
-          "kendall_tau": 0.0759
+          "spearman_rho": 0.0763,
+          "spearman_p": 0.68858,
+          "kendall_tau": 0.0391
         },
         "panels_p20": {
           "n_shared": 30,
-          "spearman_rho": 0.2803,
-          "spearman_p": 0.13348,
-          "kendall_tau": 0.1979
+          "spearman_rho": 0.2759,
+          "spearman_p": 0.14002,
+          "kendall_tau": 0.1795
         },
         "gen_full_ord": {
           "n_shared": 20,
-          "spearman_rho": 0.3398,
-          "spearman_p": 0.14264,
+          "spearman_rho": 0.3368,
+          "spearman_p": 0.14643,
           "kendall_tau": 0.2842
         },
         "gen_3d_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.1448,
-          "spearman_p": 0.44511,
-          "kendall_tau": 0.0897
-        },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1697,
-          "spearman_p": 0.36985,
-          "kendall_tau": 0.108
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.6364,
-          "spearman_p": 0.04791,
-          "kendall_tau": 0.4667
+          "spearman_rho": 0.1066,
+          "spearman_p": 0.57516,
+          "kendall_tau": 0.0621
         },
         "tr_elisa": {
           "n_shared": 30,
-          "spearman_rho": 0.0127,
-          "spearman_p": 0.94697,
-          "kendall_tau": 0.0299
+          "spearman_rho": -0.0229,
+          "spearman_p": 0.90433,
+          "kendall_tau": 0.0115
         },
         "tr_vhh": {
           "n_shared": 30,
-          "spearman_rho": 0.369,
-          "spearman_p": 0.0448,
-          "kendall_tau": 0.2353
+          "spearman_rho": 0.3859,
+          "spearman_p": 0.03519,
+          "kendall_tau": 0.2814
         },
         "tr_skempi": {
           "n_shared": 30,
-          "spearman_rho": -0.0567,
-          "spearman_p": 0.76589,
-          "kendall_tau": -0.0667
+          "spearman_rho": -0.1493,
+          "spearman_p": 0.4311,
+          "kendall_tau": -0.1218
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.4899,
+          "spearman_p": 0.00599,
+          "kendall_tau": 0.3268
         },
         "tr_dms": {
           "n_shared": 30,
-          "spearman_rho": 0.3224,
-          "spearman_p": 0.08233,
-          "kendall_tau": 0.223
+          "spearman_rho": 0.2472,
+          "spearman_p": 0.18791,
+          "kendall_tau": 0.1678
         },
         "tr_ic50": {
           "n_shared": 20,
-          "spearman_rho": -0.1714,
-          "spearman_p": 0.46989,
-          "kendall_tau": -0.0947
+          "spearman_rho": -0.1113,
+          "spearman_p": 0.64045,
+          "kendall_tau": -0.0526
         },
         "tr_escape": {
           "n_shared": 20,
-          "spearman_rho": 0.5139,
-          "spearman_p": 0.02045,
+          "spearman_rho": 0.4989,
+          "spearman_p": 0.02515,
           "kendall_tau": 0.3704
         }
       },
       "leakage_r1_ord": {
         "fixed_unseen_ag_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.5211,
-          "spearman_p": 0.00315,
-          "kendall_tau": 0.4051
+          "spearman_rho": 0.5106,
+          "spearman_p": 0.00394,
+          "kendall_tau": 0.3682
         },
         "leakage_r1_ord": {
           "n_shared": 30,
@@ -613,6 +623,18 @@
           "spearman_rho": -0.1876,
           "spearman_p": 0.32089,
           "kendall_tau": -0.053
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1406,
+          "spearman_p": 0.4586,
+          "kendall_tau": -0.0598
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.4424,
+          "spearman_p": 0.20042,
+          "kendall_tau": 0.2889
         },
         "loaco_cand_ord": {
           "n_shared": 30,
@@ -644,18 +666,6 @@
           "spearman_p": 0.33337,
           "kendall_tau": 0.1473
         },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": -0.1406,
-          "spearman_p": 0.4586,
-          "kendall_tau": -0.0598
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.4424,
-          "spearman_p": 0.20042,
-          "kendall_tau": 0.2889
-        },
         "tr_elisa": {
           "n_shared": 30,
           "spearman_rho": -0.0914,
@@ -673,6 +683,12 @@
           "spearman_rho": -0.0959,
           "spearman_p": 0.6142,
           "kendall_tau": -0.023
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.4595,
+          "spearman_p": 0.01063,
+          "kendall_tau": 0.3203
         },
         "tr_dms": {
           "n_shared": 30,
@@ -696,9 +712,9 @@
       "loaco_local_ord": {
         "fixed_unseen_ag_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.0774,
-          "spearman_p": 0.68424,
-          "kendall_tau": 0.0552
+          "spearman_rho": -0.0013,
+          "spearman_p": 0.99441,
+          "kendall_tau": 0.0
         },
         "leakage_r1_ord": {
           "n_shared": 30,
@@ -711,6 +727,18 @@
           "spearman_rho": 1.0,
           "spearman_p": 0.0,
           "kendall_tau": 1.0
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.9296,
+          "spearman_p": 0.0,
+          "kendall_tau": 0.8009
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3818,
+          "spearman_p": 0.27626,
+          "kendall_tau": 0.2444
         },
         "loaco_cand_ord": {
           "n_shared": 30,
@@ -742,18 +770,6 @@
           "spearman_p": 0.44295,
           "kendall_tau": -0.1059
         },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.9296,
-          "spearman_p": 0.0,
-          "kendall_tau": 0.8009
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.3818,
-          "spearman_p": 0.27626,
-          "kendall_tau": 0.2444
-        },
         "tr_elisa": {
           "n_shared": 30,
           "spearman_rho": 0.5789,
@@ -771,6 +787,12 @@
           "spearman_rho": 0.3983,
           "spearman_p": 0.02927,
           "kendall_tau": 0.313
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.0038,
+          "spearman_p": 0.98417,
+          "kendall_tau": 0.0115
         },
         "tr_dms": {
           "n_shared": 30,
@@ -791,502 +813,12 @@
           "kendall_tau": -0.0902
         }
       },
-      "loaco_cand_ord": {
-        "fixed_unseen_ag_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.0136,
-          "spearman_p": 0.94326,
-          "kendall_tau": 0.0023
-        },
-        "leakage_r1_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1735,
-          "spearman_p": 0.35907,
-          "kendall_tau": 0.1289
-        },
-        "loaco_local_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.3642,
-          "spearman_p": 0.04785,
-          "kendall_tau": 0.2486
-        },
-        "loaco_cand_ord": {
-          "n_shared": 30,
-          "spearman_rho": 1.0,
-          "spearman_p": 0.0,
-          "kendall_tau": 1.0
-        },
-        "panels_top_bind": {
-          "n_shared": 30,
-          "spearman_rho": 0.7103,
-          "spearman_p": 1e-05,
-          "kendall_tau": 0.531
-        },
-        "panels_p20": {
-          "n_shared": 30,
-          "spearman_rho": 0.4906,
-          "spearman_p": 0.00591,
-          "kendall_tau": 0.3452
-        },
-        "gen_full_ord": {
-          "n_shared": 20,
-          "spearman_rho": 0.1744,
-          "spearman_p": 0.46201,
-          "kendall_tau": 0.1368
-        },
-        "gen_3d_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1849,
-          "spearman_p": 0.32806,
-          "kendall_tau": 0.1494
-        },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.3824,
-          "spearman_p": 0.03701,
-          "kendall_tau": 0.2598
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.2485,
-          "spearman_p": 0.48878,
-          "kendall_tau": 0.0667
-        },
-        "tr_elisa": {
-          "n_shared": 30,
-          "spearman_rho": 0.3713,
-          "spearman_p": 0.04337,
-          "kendall_tau": 0.2736
-        },
-        "tr_vhh": {
-          "n_shared": 30,
-          "spearman_rho": -0.4455,
-          "spearman_p": 0.01361,
-          "kendall_tau": -0.2999
-        },
-        "tr_skempi": {
-          "n_shared": 30,
-          "spearman_rho": 0.4732,
-          "spearman_p": 0.00827,
-          "kendall_tau": 0.3057
-        },
-        "tr_dms": {
-          "n_shared": 30,
-          "spearman_rho": 0.2423,
-          "spearman_p": 0.19709,
-          "kendall_tau": 0.1724
-        },
-        "tr_ic50": {
-          "n_shared": 20,
-          "spearman_rho": 0.4526,
-          "spearman_p": 0.04508,
-          "kendall_tau": 0.3263
-        },
-        "tr_escape": {
-          "n_shared": 20,
-          "spearman_rho": 0.0196,
-          "spearman_p": 0.93475,
-          "kendall_tau": 0.0106
-        }
-      },
-      "panels_top_bind": {
-        "fixed_unseen_ag_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1257,
-          "spearman_p": 0.50807,
-          "kendall_tau": 0.0759
-        },
-        "leakage_r1_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.4094,
-          "spearman_p": 0.02467,
-          "kendall_tau": 0.313
-        },
-        "loaco_local_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.3464,
-          "spearman_p": 0.06074,
-          "kendall_tau": 0.2209
-        },
-        "loaco_cand_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.7103,
-          "spearman_p": 1e-05,
-          "kendall_tau": 0.531
-        },
-        "panels_top_bind": {
-          "n_shared": 30,
-          "spearman_rho": 1.0,
-          "spearman_p": 0.0,
-          "kendall_tau": 1.0
-        },
-        "panels_p20": {
-          "n_shared": 30,
-          "spearman_rho": 0.6512,
-          "spearman_p": 0.0001,
-          "kendall_tau": 0.4741
-        },
-        "gen_full_ord": {
-          "n_shared": 20,
-          "spearman_rho": 0.3639,
-          "spearman_p": 0.11473,
-          "kendall_tau": 0.2211
-        },
-        "gen_3d_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1942,
-          "spearman_p": 0.30376,
-          "kendall_tau": 0.131
-        },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.4016,
-          "spearman_p": 0.02784,
-          "kendall_tau": 0.269
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.3212,
-          "spearman_p": 0.36547,
-          "kendall_tau": 0.2889
-        },
-        "tr_elisa": {
-          "n_shared": 30,
-          "spearman_rho": 0.4283,
-          "spearman_p": 0.01823,
-          "kendall_tau": 0.2828
-        },
-        "tr_vhh": {
-          "n_shared": 30,
-          "spearman_rho": -0.2788,
-          "spearman_p": 0.13565,
-          "kendall_tau": -0.1938
-        },
-        "tr_skempi": {
-          "n_shared": 30,
-          "spearman_rho": 0.3677,
-          "spearman_p": 0.04558,
-          "kendall_tau": 0.223
-        },
-        "tr_dms": {
-          "n_shared": 30,
-          "spearman_rho": 0.471,
-          "spearman_p": 0.00862,
-          "kendall_tau": 0.3471
-        },
-        "tr_ic50": {
-          "n_shared": 20,
-          "spearman_rho": 0.4241,
-          "spearman_p": 0.06241,
-          "kendall_tau": 0.2211
-        },
-        "tr_escape": {
-          "n_shared": 20,
-          "spearman_rho": 0.1159,
-          "spearman_p": 0.62662,
-          "kendall_tau": 0.0529
-        }
-      },
-      "panels_p20": {
-        "fixed_unseen_ag_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.2803,
-          "spearman_p": 0.13348,
-          "kendall_tau": 0.1979
-        },
-        "leakage_r1_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.3206,
-          "spearman_p": 0.08406,
-          "kendall_tau": 0.2235
-        },
-        "loaco_local_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1384,
-          "spearman_p": 0.46576,
-          "kendall_tau": 0.0806
-        },
-        "loaco_cand_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.4906,
-          "spearman_p": 0.00591,
-          "kendall_tau": 0.3452
-        },
-        "panels_top_bind": {
-          "n_shared": 30,
-          "spearman_rho": 0.6512,
-          "spearman_p": 0.0001,
-          "kendall_tau": 0.4741
-        },
-        "panels_p20": {
-          "n_shared": 30,
-          "spearman_rho": 1.0,
-          "spearman_p": 0.0,
-          "kendall_tau": 1.0
-        },
-        "gen_full_ord": {
-          "n_shared": 20,
-          "spearman_rho": 0.6421,
-          "spearman_p": 0.00227,
-          "kendall_tau": 0.3789
-        },
-        "gen_3d_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.4764,
-          "spearman_p": 0.00779,
-          "kendall_tau": 0.3038
-        },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.2588,
-          "spearman_p": 0.16737,
-          "kendall_tau": 0.1749
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.1702,
-          "spearman_p": 0.63826,
-          "kendall_tau": 0.0899
-        },
-        "tr_elisa": {
-          "n_shared": 30,
-          "spearman_rho": 0.0712,
-          "spearman_p": 0.7085,
-          "kendall_tau": 0.0598
-        },
-        "tr_vhh": {
-          "n_shared": 30,
-          "spearman_rho": 0.1128,
-          "spearman_p": 0.55271,
-          "kendall_tau": 0.0531
-        },
-        "tr_skempi": {
-          "n_shared": 30,
-          "spearman_rho": 0.0903,
-          "spearman_p": 0.63499,
-          "kendall_tau": 0.046
-        },
-        "tr_dms": {
-          "n_shared": 30,
-          "spearman_rho": 0.0723,
-          "spearman_p": 0.70415,
-          "kendall_tau": 0.0598
-        },
-        "tr_ic50": {
-          "n_shared": 20,
-          "spearman_rho": 0.382,
-          "spearman_p": 0.09654,
-          "kendall_tau": 0.2316
-        },
-        "tr_escape": {
-          "n_shared": 20,
-          "spearman_rho": 0.0421,
-          "spearman_p": 0.85999,
-          "kendall_tau": 0.0106
-        }
-      },
-      "gen_full_ord": {
-        "fixed_unseen_ag_ord": {
-          "n_shared": 20,
-          "spearman_rho": 0.3398,
-          "spearman_p": 0.14264,
-          "kendall_tau": 0.2842
-        },
-        "leakage_r1_ord": {
-          "n_shared": 20,
-          "spearman_rho": 0.4829,
-          "spearman_p": 0.03103,
-          "kendall_tau": 0.3008
-        },
-        "loaco_local_ord": {
-          "n_shared": 20,
-          "spearman_rho": -0.1783,
-          "spearman_p": 0.45209,
-          "kendall_tau": -0.1003
-        },
-        "loaco_cand_ord": {
-          "n_shared": 20,
-          "spearman_rho": 0.1744,
-          "spearman_p": 0.46201,
-          "kendall_tau": 0.1368
-        },
-        "panels_top_bind": {
-          "n_shared": 20,
-          "spearman_rho": 0.3639,
-          "spearman_p": 0.11473,
-          "kendall_tau": 0.2211
-        },
-        "panels_p20": {
-          "n_shared": 20,
-          "spearman_rho": 0.6421,
-          "spearman_p": 0.00227,
-          "kendall_tau": 0.3789
-        },
-        "gen_full_ord": {
-          "n_shared": 20,
-          "spearman_rho": 1.0,
-          "spearman_p": 0.0,
-          "kendall_tau": 1.0
-        },
-        "gen_3d_ord": {
-          "n_shared": 20,
-          "spearman_rho": 0.7263,
-          "spearman_p": 0.00029,
-          "kendall_tau": 0.5579
-        },
-        "bound_18cl_ord": {
-          "n_shared": 20,
-          "spearman_rho": -0.0045,
-          "spearman_p": 0.98494,
-          "kendall_tau": -0.0211
-        },
-        "cofold_40p_ord": {
-          "n_shared": 0,
-          "spearman_rho": null,
-          "spearman_p": null,
-          "kendall_tau": null
-        },
-        "tr_elisa": {
-          "n_shared": 20,
-          "spearman_rho": -0.1444,
-          "spearman_p": 0.5437,
-          "kendall_tau": -0.0526
-        },
-        "tr_vhh": {
-          "n_shared": 20,
-          "spearman_rho": 0.5433,
-          "spearman_p": 0.0133,
-          "kendall_tau": 0.4127
-        },
-        "tr_skempi": {
-          "n_shared": 20,
-          "spearman_rho": -0.1639,
-          "spearman_p": 0.48987,
-          "kendall_tau": -0.1684
-        },
-        "tr_dms": {
-          "n_shared": 20,
-          "spearman_rho": 0.0962,
-          "spearman_p": 0.68649,
-          "kendall_tau": 0.1053
-        },
-        "tr_ic50": {
-          "n_shared": 20,
-          "spearman_rho": 0.4992,
-          "spearman_p": 0.02502,
-          "kendall_tau": 0.3684
-        },
-        "tr_escape": {
-          "n_shared": 20,
-          "spearman_rho": 0.5312,
-          "spearman_p": 0.01594,
-          "kendall_tau": 0.3704
-        }
-      },
-      "gen_3d_ord": {
-        "fixed_unseen_ag_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1448,
-          "spearman_p": 0.44511,
-          "kendall_tau": 0.0897
-        },
-        "leakage_r1_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1829,
-          "spearman_p": 0.33337,
-          "kendall_tau": 0.1473
-        },
-        "loaco_local_ord": {
-          "n_shared": 30,
-          "spearman_rho": -0.1455,
-          "spearman_p": 0.44295,
-          "kendall_tau": -0.1059
-        },
-        "loaco_cand_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1849,
-          "spearman_p": 0.32806,
-          "kendall_tau": 0.1494
-        },
-        "panels_top_bind": {
-          "n_shared": 30,
-          "spearman_rho": 0.1942,
-          "spearman_p": 0.30376,
-          "kendall_tau": 0.131
-        },
-        "panels_p20": {
-          "n_shared": 30,
-          "spearman_rho": 0.4764,
-          "spearman_p": 0.00779,
-          "kendall_tau": 0.3038
-        },
-        "gen_full_ord": {
-          "n_shared": 20,
-          "spearman_rho": 0.7263,
-          "spearman_p": 0.00029,
-          "kendall_tau": 0.5579
-        },
-        "gen_3d_ord": {
-          "n_shared": 30,
-          "spearman_rho": 1.0,
-          "spearman_p": 0.0,
-          "kendall_tau": 1.0
-        },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": -0.1039,
-          "spearman_p": 0.58483,
-          "kendall_tau": -0.1126
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": -0.4303,
-          "spearman_p": 0.21449,
-          "kendall_tau": -0.2889
-        },
-        "tr_elisa": {
-          "n_shared": 30,
-          "spearman_rho": -0.1497,
-          "spearman_p": 0.42971,
-          "kendall_tau": -0.0805
-        },
-        "tr_vhh": {
-          "n_shared": 30,
-          "spearman_rho": 0.4575,
-          "spearman_p": 0.01101,
-          "kendall_tau": 0.2953
-        },
-        "tr_skempi": {
-          "n_shared": 30,
-          "spearman_rho": 0.0109,
-          "spearman_p": 0.95441,
-          "kendall_tau": 0.0253
-        },
-        "tr_dms": {
-          "n_shared": 30,
-          "spearman_rho": 0.0149,
-          "spearman_p": 0.93769,
-          "kendall_tau": 0.0207
-        },
-        "tr_ic50": {
-          "n_shared": 20,
-          "spearman_rho": 0.4466,
-          "spearman_p": 0.04837,
-          "kendall_tau": 0.3053
-        },
-        "tr_escape": {
-          "n_shared": 20,
-          "spearman_rho": 0.4026,
-          "spearman_p": 0.07846,
-          "kendall_tau": 0.3069
-        }
-      },
       "bound_18cl_ord": {
         "fixed_unseen_ag_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.1697,
-          "spearman_p": 0.36985,
-          "kendall_tau": 0.108
+          "spearman_rho": 0.1057,
+          "spearman_p": 0.57837,
+          "kendall_tau": 0.0529
         },
         "leakage_r1_ord": {
           "n_shared": 30,
@@ -1300,6 +832,18 @@
           "spearman_p": 0.0,
           "kendall_tau": 0.8009
         },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.4788,
+          "spearman_p": 0.16152,
+          "kendall_tau": 0.2889
+        },
         "loaco_cand_ord": {
           "n_shared": 30,
           "spearman_rho": 0.3824,
@@ -1329,18 +873,6 @@
           "spearman_rho": -0.1039,
           "spearman_p": 0.58483,
           "kendall_tau": -0.1126
-        },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 1.0,
-          "spearman_p": 0.0,
-          "kendall_tau": 1.0
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.4788,
-          "spearman_p": 0.16152,
-          "kendall_tau": 0.2889
         },
         "tr_elisa": {
           "n_shared": 30,
@@ -1359,6 +891,12 @@
           "spearman_rho": 0.3633,
           "spearman_p": 0.04846,
           "kendall_tau": 0.292
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.162,
+          "spearman_p": 0.39247,
+          "kendall_tau": 0.1151
         },
         "tr_dms": {
           "n_shared": 30,
@@ -1382,9 +920,9 @@
       "cofold_40p_ord": {
         "fixed_unseen_ag_ord": {
           "n_shared": 10,
-          "spearman_rho": 0.6364,
-          "spearman_p": 0.04791,
-          "kendall_tau": 0.4667
+          "spearman_rho": 0.7091,
+          "spearman_p": 0.02167,
+          "kendall_tau": 0.5111
         },
         "leakage_r1_ord": {
           "n_shared": 10,
@@ -1397,6 +935,18 @@
           "spearman_rho": 0.3818,
           "spearman_p": 0.27626,
           "kendall_tau": 0.2444
+        },
+        "bound_18cl_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.4788,
+          "spearman_p": 0.16152,
+          "kendall_tau": 0.2889
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
         },
         "loaco_cand_ord": {
           "n_shared": 10,
@@ -1428,18 +978,6 @@
           "spearman_p": 0.21449,
           "kendall_tau": -0.2889
         },
-        "bound_18cl_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.4788,
-          "spearman_p": 0.16152,
-          "kendall_tau": 0.2889
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 1.0,
-          "spearman_p": 0.0,
-          "kendall_tau": 1.0
-        },
         "tr_elisa": {
           "n_shared": 10,
           "spearman_rho": 0.3818,
@@ -1457,6 +995,12 @@
           "spearman_rho": 0.6364,
           "spearman_p": 0.04791,
           "kendall_tau": 0.3778
+        },
+        "tr_abdesign": {
+          "n_shared": 10,
+          "spearman_rho": -0.0424,
+          "spearman_p": 0.90736,
+          "kendall_tau": -0.0667
         },
         "tr_dms": {
           "n_shared": 10,
@@ -1477,12 +1021,532 @@
           "kendall_tau": null
         }
       },
+      "loaco_cand_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.0679,
+          "spearman_p": 0.72164,
+          "kendall_tau": -0.0529
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1735,
+          "spearman_p": 0.35907,
+          "kendall_tau": 0.1289
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3642,
+          "spearman_p": 0.04785,
+          "kendall_tau": 0.2486
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3824,
+          "spearman_p": 0.03701,
+          "kendall_tau": 0.2598
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.2485,
+          "spearman_p": 0.48878,
+          "kendall_tau": 0.0667
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.7103,
+          "spearman_p": 1e-05,
+          "kendall_tau": 0.531
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.4906,
+          "spearman_p": 0.00591,
+          "kendall_tau": 0.3452
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.1744,
+          "spearman_p": 0.46201,
+          "kendall_tau": 0.1368
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1849,
+          "spearman_p": 0.32806,
+          "kendall_tau": 0.1494
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.3713,
+          "spearman_p": 0.04337,
+          "kendall_tau": 0.2736
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.4455,
+          "spearman_p": 0.01361,
+          "kendall_tau": -0.2999
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.4732,
+          "spearman_p": 0.00827,
+          "kendall_tau": 0.3057
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.1448,
+          "spearman_p": 0.44506,
+          "kendall_tau": 0.0829
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.2423,
+          "spearman_p": 0.19709,
+          "kendall_tau": 0.1724
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.4526,
+          "spearman_p": 0.04508,
+          "kendall_tau": 0.3263
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.0196,
+          "spearman_p": 0.93475,
+          "kendall_tau": 0.0106
+        }
+      },
+      "panels_top_bind": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0763,
+          "spearman_p": 0.68858,
+          "kendall_tau": 0.0391
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4094,
+          "spearman_p": 0.02467,
+          "kendall_tau": 0.313
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3464,
+          "spearman_p": 0.06074,
+          "kendall_tau": 0.2209
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4016,
+          "spearman_p": 0.02784,
+          "kendall_tau": 0.269
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3212,
+          "spearman_p": 0.36547,
+          "kendall_tau": 0.2889
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.7103,
+          "spearman_p": 1e-05,
+          "kendall_tau": 0.531
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.6512,
+          "spearman_p": 0.0001,
+          "kendall_tau": 0.4741
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.3639,
+          "spearman_p": 0.11473,
+          "kendall_tau": 0.2211
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1942,
+          "spearman_p": 0.30376,
+          "kendall_tau": 0.131
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.4283,
+          "spearman_p": 0.01823,
+          "kendall_tau": 0.2828
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": -0.2788,
+          "spearman_p": 0.13565,
+          "kendall_tau": -0.1938
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.3677,
+          "spearman_p": 0.04558,
+          "kendall_tau": 0.223
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.3596,
+          "spearman_p": 0.051,
+          "kendall_tau": 0.244
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.471,
+          "spearman_p": 0.00862,
+          "kendall_tau": 0.3471
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.4241,
+          "spearman_p": 0.06241,
+          "kendall_tau": 0.2211
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.1159,
+          "spearman_p": 0.62662,
+          "kendall_tau": 0.0529
+        }
+      },
+      "panels_p20": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.2759,
+          "spearman_p": 0.14002,
+          "kendall_tau": 0.1795
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3206,
+          "spearman_p": 0.08406,
+          "kendall_tau": 0.2235
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1384,
+          "spearman_p": 0.46576,
+          "kendall_tau": 0.0806
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.2588,
+          "spearman_p": 0.16737,
+          "kendall_tau": 0.1749
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.1702,
+          "spearman_p": 0.63826,
+          "kendall_tau": 0.0899
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4906,
+          "spearman_p": 0.00591,
+          "kendall_tau": 0.3452
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.6512,
+          "spearman_p": 0.0001,
+          "kendall_tau": 0.4741
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.6421,
+          "spearman_p": 0.00227,
+          "kendall_tau": 0.3789
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4764,
+          "spearman_p": 0.00779,
+          "kendall_tau": 0.3038
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": 0.0712,
+          "spearman_p": 0.7085,
+          "kendall_tau": 0.0598
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": 0.1128,
+          "spearman_p": 0.55271,
+          "kendall_tau": 0.0531
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.0903,
+          "spearman_p": 0.63499,
+          "kendall_tau": 0.046
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.3507,
+          "spearman_p": 0.05743,
+          "kendall_tau": 0.265
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.0723,
+          "spearman_p": 0.70415,
+          "kendall_tau": 0.0598
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.382,
+          "spearman_p": 0.09654,
+          "kendall_tau": 0.2316
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.0421,
+          "spearman_p": 0.85999,
+          "kendall_tau": 0.0106
+        }
+      },
+      "gen_full_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.3368,
+          "spearman_p": 0.14643,
+          "kendall_tau": 0.2842
+        },
+        "leakage_r1_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.4829,
+          "spearman_p": 0.03103,
+          "kendall_tau": 0.3008
+        },
+        "loaco_local_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.1783,
+          "spearman_p": 0.45209,
+          "kendall_tau": -0.1003
+        },
+        "bound_18cl_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.0045,
+          "spearman_p": 0.98494,
+          "kendall_tau": -0.0211
+        },
+        "cofold_40p_ord": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
+        },
+        "loaco_cand_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.1744,
+          "spearman_p": 0.46201,
+          "kendall_tau": 0.1368
+        },
+        "panels_top_bind": {
+          "n_shared": 20,
+          "spearman_rho": 0.3639,
+          "spearman_p": 0.11473,
+          "kendall_tau": 0.2211
+        },
+        "panels_p20": {
+          "n_shared": 20,
+          "spearman_rho": 0.6421,
+          "spearman_p": 0.00227,
+          "kendall_tau": 0.3789
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "gen_3d_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.7263,
+          "spearman_p": 0.00029,
+          "kendall_tau": 0.5579
+        },
+        "tr_elisa": {
+          "n_shared": 20,
+          "spearman_rho": -0.1444,
+          "spearman_p": 0.5437,
+          "kendall_tau": -0.0526
+        },
+        "tr_vhh": {
+          "n_shared": 20,
+          "spearman_rho": 0.5433,
+          "spearman_p": 0.0133,
+          "kendall_tau": 0.4127
+        },
+        "tr_skempi": {
+          "n_shared": 20,
+          "spearman_rho": -0.1639,
+          "spearman_p": 0.48987,
+          "kendall_tau": -0.1684
+        },
+        "tr_abdesign": {
+          "n_shared": 20,
+          "spearman_rho": 0.2866,
+          "spearman_p": 0.22059,
+          "kendall_tau": 0.2058
+        },
+        "tr_dms": {
+          "n_shared": 20,
+          "spearman_rho": 0.0962,
+          "spearman_p": 0.68649,
+          "kendall_tau": 0.1053
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.4992,
+          "spearman_p": 0.02502,
+          "kendall_tau": 0.3684
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.5312,
+          "spearman_p": 0.01594,
+          "kendall_tau": 0.3704
+        }
+      },
+      "gen_3d_ord": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1066,
+          "spearman_p": 0.57516,
+          "kendall_tau": 0.0621
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1829,
+          "spearman_p": 0.33337,
+          "kendall_tau": 0.1473
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1455,
+          "spearman_p": 0.44295,
+          "kendall_tau": -0.1059
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1039,
+          "spearman_p": 0.58483,
+          "kendall_tau": -0.1126
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": -0.4303,
+          "spearman_p": 0.21449,
+          "kendall_tau": -0.2889
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1849,
+          "spearman_p": 0.32806,
+          "kendall_tau": 0.1494
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.1942,
+          "spearman_p": 0.30376,
+          "kendall_tau": 0.131
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.4764,
+          "spearman_p": 0.00779,
+          "kendall_tau": 0.3038
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.7263,
+          "spearman_p": 0.00029,
+          "kendall_tau": 0.5579
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": -0.1497,
+          "spearman_p": 0.42971,
+          "kendall_tau": -0.0805
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": 0.4575,
+          "spearman_p": 0.01101,
+          "kendall_tau": 0.2953
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": 0.0109,
+          "spearman_p": 0.95441,
+          "kendall_tau": 0.0253
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.1048,
+          "spearman_p": 0.58155,
+          "kendall_tau": 0.0414
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.0149,
+          "spearman_p": 0.93769,
+          "kendall_tau": 0.0207
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.4466,
+          "spearman_p": 0.04837,
+          "kendall_tau": 0.3053
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.4026,
+          "spearman_p": 0.07846,
+          "kendall_tau": 0.3069
+        }
+      },
       "tr_elisa": {
         "fixed_unseen_ag_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.0127,
-          "spearman_p": 0.94697,
-          "kendall_tau": 0.0299
+          "spearman_rho": -0.0229,
+          "spearman_p": 0.90433,
+          "kendall_tau": 0.0115
         },
         "leakage_r1_ord": {
           "n_shared": 30,
@@ -1495,6 +1559,18 @@
           "spearman_rho": 0.5789,
           "spearman_p": 0.0008,
           "kendall_tau": 0.4005
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4331,
+          "spearman_p": 0.0168,
+          "kendall_tau": 0.2966
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3818,
+          "spearman_p": 0.27626,
+          "kendall_tau": 0.2444
         },
         "loaco_cand_ord": {
           "n_shared": 30,
@@ -1526,18 +1602,6 @@
           "spearman_p": 0.42971,
           "kendall_tau": -0.0805
         },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.4331,
-          "spearman_p": 0.0168,
-          "kendall_tau": 0.2966
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.3818,
-          "spearman_p": 0.27626,
-          "kendall_tau": 0.2444
-        },
         "tr_elisa": {
           "n_shared": 30,
           "spearman_rho": 1.0,
@@ -1555,6 +1619,12 @@
           "spearman_rho": 0.4047,
           "spearman_p": 0.02654,
           "kendall_tau": 0.2782
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": -0.081,
+          "spearman_p": 0.67052,
+          "kendall_tau": -0.0552
         },
         "tr_dms": {
           "n_shared": 30,
@@ -1578,9 +1648,9 @@
       "tr_vhh": {
         "fixed_unseen_ag_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.369,
-          "spearman_p": 0.0448,
-          "kendall_tau": 0.2353
+          "spearman_rho": 0.3859,
+          "spearman_p": 0.03519,
+          "kendall_tau": 0.2814
         },
         "leakage_r1_ord": {
           "n_shared": 30,
@@ -1593,6 +1663,18 @@
           "spearman_rho": -0.2493,
           "spearman_p": 0.18404,
           "kendall_tau": -0.1501
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": -0.1504,
+          "spearman_p": 0.42748,
+          "kendall_tau": -0.083
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": -0.1636,
+          "spearman_p": 0.65148,
+          "kendall_tau": -0.2
         },
         "loaco_cand_ord": {
           "n_shared": 30,
@@ -1624,18 +1706,6 @@
           "spearman_p": 0.01101,
           "kendall_tau": 0.2953
         },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": -0.1504,
-          "spearman_p": 0.42748,
-          "kendall_tau": -0.083
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": -0.1636,
-          "spearman_p": 0.65148,
-          "kendall_tau": -0.2
-        },
         "tr_elisa": {
           "n_shared": 30,
           "spearman_rho": -0.4186,
@@ -1653,6 +1723,12 @@
           "spearman_rho": -0.2564,
           "spearman_p": 0.17146,
           "kendall_tau": -0.2076
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.1749,
+          "spearman_p": 0.35516,
+          "kendall_tau": 0.1455
         },
         "tr_dms": {
           "n_shared": 30,
@@ -1676,9 +1752,9 @@
       "tr_skempi": {
         "fixed_unseen_ag_ord": {
           "n_shared": 30,
-          "spearman_rho": -0.0567,
-          "spearman_p": 0.76589,
-          "kendall_tau": -0.0667
+          "spearman_rho": -0.1493,
+          "spearman_p": 0.4311,
+          "kendall_tau": -0.1218
         },
         "leakage_r1_ord": {
           "n_shared": 30,
@@ -1691,6 +1767,18 @@
           "spearman_rho": 0.3983,
           "spearman_p": 0.02927,
           "kendall_tau": 0.313
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.3633,
+          "spearman_p": 0.04846,
+          "kendall_tau": 0.292
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.6364,
+          "spearman_p": 0.04791,
+          "kendall_tau": 0.3778
         },
         "loaco_cand_ord": {
           "n_shared": 30,
@@ -1722,18 +1810,6 @@
           "spearman_p": 0.95441,
           "kendall_tau": 0.0253
         },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.3633,
-          "spearman_p": 0.04846,
-          "kendall_tau": 0.292
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.6364,
-          "spearman_p": 0.04791,
-          "kendall_tau": 0.3778
-        },
         "tr_elisa": {
           "n_shared": 30,
           "spearman_rho": 0.4047,
@@ -1751,6 +1827,12 @@
           "spearman_rho": 1.0,
           "spearman_p": 0.0,
           "kendall_tau": 1.0
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": -0.1404,
+          "spearman_p": 0.45932,
+          "kendall_tau": -0.0875
         },
         "tr_dms": {
           "n_shared": 30,
@@ -1771,12 +1853,116 @@
           "kendall_tau": -0.1376
         }
       },
+      "tr_abdesign": {
+        "fixed_unseen_ag_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4899,
+          "spearman_p": 0.00599,
+          "kendall_tau": 0.3268
+        },
+        "leakage_r1_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.4595,
+          "spearman_p": 0.01063,
+          "kendall_tau": 0.3203
+        },
+        "loaco_local_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.0038,
+          "spearman_p": 0.98417,
+          "kendall_tau": 0.0115
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.162,
+          "spearman_p": 0.39247,
+          "kendall_tau": 0.1151
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": -0.0424,
+          "spearman_p": 0.90736,
+          "kendall_tau": -0.0667
+        },
+        "loaco_cand_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1448,
+          "spearman_p": 0.44506,
+          "kendall_tau": 0.0829
+        },
+        "panels_top_bind": {
+          "n_shared": 30,
+          "spearman_rho": 0.3596,
+          "spearman_p": 0.051,
+          "kendall_tau": 0.244
+        },
+        "panels_p20": {
+          "n_shared": 30,
+          "spearman_rho": 0.3507,
+          "spearman_p": 0.05743,
+          "kendall_tau": 0.265
+        },
+        "gen_full_ord": {
+          "n_shared": 20,
+          "spearman_rho": 0.2866,
+          "spearman_p": 0.22059,
+          "kendall_tau": 0.2058
+        },
+        "gen_3d_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1048,
+          "spearman_p": 0.58155,
+          "kendall_tau": 0.0414
+        },
+        "tr_elisa": {
+          "n_shared": 30,
+          "spearman_rho": -0.081,
+          "spearman_p": 0.67052,
+          "kendall_tau": -0.0552
+        },
+        "tr_vhh": {
+          "n_shared": 30,
+          "spearman_rho": 0.1749,
+          "spearman_p": 0.35516,
+          "kendall_tau": 0.1455
+        },
+        "tr_skempi": {
+          "n_shared": 30,
+          "spearman_rho": -0.1404,
+          "spearman_p": 0.45932,
+          "kendall_tau": -0.0875
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 1.0,
+          "spearman_p": 0.0,
+          "kendall_tau": 1.0
+        },
+        "tr_dms": {
+          "n_shared": 30,
+          "spearman_rho": 0.3629,
+          "spearman_p": 0.04873,
+          "kendall_tau": 0.2117
+        },
+        "tr_ic50": {
+          "n_shared": 20,
+          "spearman_rho": 0.2001,
+          "spearman_p": 0.39769,
+          "kendall_tau": 0.1003
+        },
+        "tr_escape": {
+          "n_shared": 20,
+          "spearman_rho": 0.2763,
+          "spearman_p": 0.2384,
+          "kendall_tau": 0.1857
+        }
+      },
       "tr_dms": {
         "fixed_unseen_ag_ord": {
           "n_shared": 30,
-          "spearman_rho": 0.3224,
-          "spearman_p": 0.08233,
-          "kendall_tau": 0.223
+          "spearman_rho": 0.2472,
+          "spearman_p": 0.18791,
+          "kendall_tau": 0.1678
         },
         "leakage_r1_ord": {
           "n_shared": 30,
@@ -1789,6 +1975,18 @@
           "spearman_rho": 0.1713,
           "spearman_p": 0.36536,
           "kendall_tau": 0.1151
+        },
+        "bound_18cl_ord": {
+          "n_shared": 30,
+          "spearman_rho": 0.1951,
+          "spearman_p": 0.30151,
+          "kendall_tau": 0.1126
+        },
+        "cofold_40p_ord": {
+          "n_shared": 10,
+          "spearman_rho": 0.3939,
+          "spearman_p": 0.26,
+          "kendall_tau": 0.2444
         },
         "loaco_cand_ord": {
           "n_shared": 30,
@@ -1820,18 +2018,6 @@
           "spearman_p": 0.93769,
           "kendall_tau": 0.0207
         },
-        "bound_18cl_ord": {
-          "n_shared": 30,
-          "spearman_rho": 0.1951,
-          "spearman_p": 0.30151,
-          "kendall_tau": 0.1126
-        },
-        "cofold_40p_ord": {
-          "n_shared": 10,
-          "spearman_rho": 0.3939,
-          "spearman_p": 0.26,
-          "kendall_tau": 0.2444
-        },
         "tr_elisa": {
           "n_shared": 30,
           "spearman_rho": 0.2129,
@@ -1849,6 +2035,12 @@
           "spearman_rho": 0.1666,
           "spearman_p": 0.37883,
           "kendall_tau": 0.0943
+        },
+        "tr_abdesign": {
+          "n_shared": 30,
+          "spearman_rho": 0.3629,
+          "spearman_p": 0.04873,
+          "kendall_tau": 0.2117
         },
         "tr_dms": {
           "n_shared": 30,
@@ -1872,9 +2064,9 @@
       "tr_ic50": {
         "fixed_unseen_ag_ord": {
           "n_shared": 20,
-          "spearman_rho": -0.1714,
-          "spearman_p": 0.46989,
-          "kendall_tau": -0.0947
+          "spearman_rho": -0.1113,
+          "spearman_p": 0.64045,
+          "kendall_tau": -0.0526
         },
         "leakage_r1_ord": {
           "n_shared": 20,
@@ -1887,6 +2079,18 @@
           "spearman_rho": -0.4746,
           "spearman_p": 0.03448,
           "kendall_tau": -0.3325
+        },
+        "bound_18cl_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.2496,
+          "spearman_p": 0.28851,
+          "kendall_tau": -0.1474
+        },
+        "cofold_40p_ord": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
         },
         "loaco_cand_ord": {
           "n_shared": 20,
@@ -1918,18 +2122,6 @@
           "spearman_p": 0.04837,
           "kendall_tau": 0.3053
         },
-        "bound_18cl_ord": {
-          "n_shared": 20,
-          "spearman_rho": -0.2496,
-          "spearman_p": 0.28851,
-          "kendall_tau": -0.1474
-        },
-        "cofold_40p_ord": {
-          "n_shared": 0,
-          "spearman_rho": null,
-          "spearman_p": null,
-          "kendall_tau": null
-        },
         "tr_elisa": {
           "n_shared": 20,
           "spearman_rho": -0.2767,
@@ -1947,6 +2139,12 @@
           "spearman_rho": 0.191,
           "spearman_p": 0.41993,
           "kendall_tau": 0.1263
+        },
+        "tr_abdesign": {
+          "n_shared": 20,
+          "spearman_rho": 0.2001,
+          "spearman_p": 0.39769,
+          "kendall_tau": 0.1003
         },
         "tr_dms": {
           "n_shared": 20,
@@ -1970,8 +2168,8 @@
       "tr_escape": {
         "fixed_unseen_ag_ord": {
           "n_shared": 20,
-          "spearman_rho": 0.5139,
-          "spearman_p": 0.02045,
+          "spearman_rho": 0.4989,
+          "spearman_p": 0.02515,
           "kendall_tau": 0.3704
         },
         "leakage_r1_ord": {
@@ -1985,6 +2183,18 @@
           "spearman_rho": -0.1287,
           "spearman_p": 0.58862,
           "kendall_tau": -0.0902
+        },
+        "bound_18cl_ord": {
+          "n_shared": 20,
+          "spearman_rho": -0.0775,
+          "spearman_p": 0.74535,
+          "kendall_tau": -0.0741
+        },
+        "cofold_40p_ord": {
+          "n_shared": 0,
+          "spearman_rho": null,
+          "spearman_p": null,
+          "kendall_tau": null
         },
         "loaco_cand_ord": {
           "n_shared": 20,
@@ -2016,18 +2226,6 @@
           "spearman_p": 0.07846,
           "kendall_tau": 0.3069
         },
-        "bound_18cl_ord": {
-          "n_shared": 20,
-          "spearman_rho": -0.0775,
-          "spearman_p": 0.74535,
-          "kendall_tau": -0.0741
-        },
-        "cofold_40p_ord": {
-          "n_shared": 0,
-          "spearman_rho": null,
-          "spearman_p": null,
-          "kendall_tau": null
-        },
         "tr_elisa": {
           "n_shared": 20,
           "spearman_rho": -0.1723,
@@ -2045,6 +2243,12 @@
           "spearman_rho": -0.1708,
           "spearman_p": 0.47153,
           "kendall_tau": -0.1376
+        },
+        "tr_abdesign": {
+          "n_shared": 20,
+          "spearman_rho": 0.2763,
+          "spearman_p": 0.2384,
+          "kendall_tau": 0.1857
         },
         "tr_dms": {
           "n_shared": 20,
@@ -3947,21 +4151,21 @@
       "uses_wt_scaffold": false,
       "trainable": true,
       "fixed_unseen_ag": {
-        "local_sign": 0.5252,
-        "local_impact": 0.4413,
-        "local_ordinal": 0.5526,
-        "local_pooled_ordinal": 0.4889,
-        "local_l1_ordinal": 0.5131,
-        "local_l2_ordinal": 0.427,
-        "local_l3_ordinal": 0.4484,
-        "local_ab_mut_ordinal": 0.4353,
-        "local_ag_mut_ordinal": 0.699,
-        "candidates_ordinal": 0.5028,
-        "global_ordinal": 0.6082,
-        "panels_spearman": 0.0132,
-        "panels_top_binder_auc": 0.5658,
-        "cross_modal_ordinal": 0.5014,
-        "vhh_zs_ordinal": 0.5394
+        "local_sign": 0.6468,
+        "local_impact": 0.5149,
+        "local_ordinal": 0.6195,
+        "local_pooled_ordinal": 0.4987,
+        "local_l1_ordinal": 0.6691,
+        "local_l2_ordinal": 0.4551,
+        "local_l3_ordinal": 0.4144,
+        "local_ab_mut_ordinal": 0.4911,
+        "local_ag_mut_ordinal": 0.7654,
+        "candidates_ordinal": 0.4307,
+        "global_ordinal": 0.4566,
+        "panels_spearman": -0.0071,
+        "panels_top_binder_auc": 0.5598,
+        "cross_modal_ordinal": 0.4904,
+        "vhh_zs_ordinal": 0.5448
       },
       "leakage_ladder": {
         "rung1_random_pair": 0.8739,
@@ -4277,21 +4481,21 @@
       "uses_wt_scaffold": false,
       "trainable": true,
       "fixed_unseen_ag": {
-        "local_sign": 0.6225,
-        "local_impact": 0.5145,
-        "local_ordinal": 0.6192,
-        "local_pooled_ordinal": 0.5452,
-        "local_l1_ordinal": 0.5661,
-        "local_l2_ordinal": 0.5041,
-        "local_l3_ordinal": 0.458,
-        "local_ab_mut_ordinal": 0.6111,
-        "local_ag_mut_ordinal": 0.6242,
-        "candidates_ordinal": 0.4993,
-        "global_ordinal": 0.8226,
-        "panels_spearman": 0.0948,
-        "panels_top_binder_auc": 0.5403,
-        "cross_modal_ordinal": 0.621,
-        "vhh_zs_ordinal": 0.5716
+        "local_sign": 0.6506,
+        "local_impact": 0.5757,
+        "local_ordinal": 0.6277,
+        "local_pooled_ordinal": 0.5625,
+        "local_l1_ordinal": 0.6026,
+        "local_l2_ordinal": 0.5294,
+        "local_l3_ordinal": 0.4618,
+        "local_ab_mut_ordinal": 0.6356,
+        "local_ag_mut_ordinal": 0.613,
+        "candidates_ordinal": 0.4964,
+        "global_ordinal": 0.8225,
+        "panels_spearman": 0.0892,
+        "panels_top_binder_auc": 0.5431,
+        "cross_modal_ordinal": 0.6517,
+        "vhh_zs_ordinal": 0.5584
       },
       "leakage_ladder": {
         "rung1_random_pair": 0.8527,
@@ -5248,21 +5452,21 @@
       "uses_wt_scaffold": true,
       "trainable": true,
       "fixed_unseen_ag": {
-        "local_sign": 0.6926,
-        "local_impact": 0.6337,
-        "local_ordinal": 0.723,
-        "local_pooled_ordinal": 0.7279,
-        "local_l1_ordinal": 0.7189,
-        "local_l2_ordinal": 0.7419,
-        "local_l3_ordinal": 0.6387,
-        "local_ab_mut_ordinal": 0.662,
-        "local_ag_mut_ordinal": 0.8942,
-        "candidates_ordinal": 0.4863,
-        "global_ordinal": 0.7515,
-        "panels_spearman": 0.0927,
-        "panels_top_binder_auc": 0.5399,
-        "cross_modal_ordinal": 0.6086,
-        "vhh_zs_ordinal": 0.6084
+        "local_sign": 0.6342,
+        "local_impact": 0.5626,
+        "local_ordinal": 0.6345,
+        "local_pooled_ordinal": 0.671,
+        "local_l1_ordinal": 0.7969,
+        "local_l2_ordinal": 0.7173,
+        "local_l3_ordinal": 0.5198,
+        "local_ab_mut_ordinal": 0.5859,
+        "local_ag_mut_ordinal": 0.8018,
+        "candidates_ordinal": 0.4847,
+        "global_ordinal": 0.6925,
+        "panels_spearman": 0.0413,
+        "panels_top_binder_auc": 0.5177,
+        "cross_modal_ordinal": 0.5422,
+        "vhh_zs_ordinal": 0.665
       },
       "leakage_ladder": {
         "rung1_random_pair": 0.8781,
@@ -5494,21 +5698,21 @@
       "uses_wt_scaffold": true,
       "trainable": true,
       "fixed_unseen_ag": {
-        "local_sign": 0.7491,
-        "local_impact": 0.6792,
-        "local_ordinal": 0.7179,
-        "local_pooled_ordinal": 0.7728,
-        "local_l1_ordinal": 0.7523,
-        "local_l2_ordinal": 0.8267,
-        "local_l3_ordinal": 0.7201,
-        "local_ab_mut_ordinal": 0.5845,
-        "local_ag_mut_ordinal": 0.9793,
-        "candidates_ordinal": 0.5939,
-        "global_ordinal": 0.8452,
-        "panels_spearman": 0.2024,
-        "panels_top_binder_auc": 0.5836,
-        "cross_modal_ordinal": 0.5571,
-        "vhh_zs_ordinal": 0.5667
+        "local_sign": 0.6925,
+        "local_impact": 0.6866,
+        "local_ordinal": 0.6604,
+        "local_pooled_ordinal": 0.7387,
+        "local_l1_ordinal": 0.8454,
+        "local_l2_ordinal": 0.7794,
+        "local_l3_ordinal": 0.6762,
+        "local_ab_mut_ordinal": 0.5682,
+        "local_ag_mut_ordinal": 0.8958,
+        "candidates_ordinal": 0.5935,
+        "global_ordinal": 0.8376,
+        "panels_spearman": 0.184,
+        "panels_top_binder_auc": 0.5651,
+        "cross_modal_ordinal": 0.5506,
+        "vhh_zs_ordinal": 0.5604
       },
       "leakage_ladder": {
         "rung1_random_pair": 0.8446,
@@ -5608,5 +5812,17 @@
         "escape_bloom": null
       }
     }
+  },
+  "reporting": {
+    "manuscript": "0a6656c",
+    "fixed_replay": "dd8436e",
+    "models": [
+      "hybrid_siamese",
+      "logica_1d",
+      "gearbind_3d",
+      "node_logica_3d"
+    ],
+    "scope": "Replayed rows contain the fixed-split manuscript metrics and panel summaries. Additional development diagnostics and confidence intervals from the earlier runs are omitted for these four models. All other fixed results retain their original source.",
+    "previous": "https://github.com/AI-SysBio/AbRank/tree/6ccec6a2df7c868cc4df7898067abff7e0a4bc0b/results"
   }
 }

@@ -132,7 +132,7 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   PYTHONPATH=src python3 scripts/cofolding/03_ingest_and_evaluate_cofolded.py --method all --max-poses 10
 ```
 
-This generates `results/COFOLDING_<METHOD>_EVALUATION.md`, `results/cofolding_<method>_evaluation.json`, `results/COFOLDING_BENCHMARK_EVALUATION.md`, and `results/cofolding_all_methods_evaluation.json` comparing:
+This generates `results/development/COFOLDING_<METHOD>_EVALUATION.md`, `results/development/cofolding_<method>_evaluation.json`, `results/development/COFOLDING_BENCHMARK_EVALUATION.md`, and `results/development/cofolding_all_methods_evaluation.json` comparing:
 1. `pose0_single_seed` (`pose_00`; note that `Boltz-2` pre-sorts `model_0` by confidence score whereas `AF3`, `Chai-1`, and `Protenix` emit `seed-101_sample-0` first),
 2. `expected_single_pose` (unbiased expectation across individual poses `k = 0..9`),
 3. `top1_iptm_pose` (best global `ipTM` out of 10),

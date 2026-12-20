@@ -4,9 +4,9 @@ baselines on AbRank v2's `unseen_ag` generalization benchmark (`{-1, 0, +1}` pai
 variant panels).
 
 Outputs:
-  - `results/unseen_ag_baselines.json`
-  - `results/figures/unseen_ag_baselines_auc.png`
-  - `results/UNSEEN_ANTIGEN_BASELINES.md`
+  - `results/development/unseen_ag_baselines.json`
+  - `results/development/figures/unseen_ag_baselines_auc.png`
+  - `results/development/UNSEEN_ANTIGEN_BASELINES.md`
 """
 
 from __future__ import annotations
@@ -534,7 +534,7 @@ def write_markdown_report(
     cm_df: pd.DataFrame,
     out_md: Path,
 ) -> None:
-    """Write standalone `results/UNSEEN_ANTIGEN_BASELINES.md` report."""
+    """Write standalone `results/development/UNSEEN_ANTIGEN_BASELINES.md` report."""
     out_md.parent.mkdir(parents=True, exist_ok=True)
     by_dir = sorted(results, key=lambda r: r["test_local_l1_l3"]["auc_dir"], reverse=True)
     by_ord = sorted(results, key=lambda r: r["test_local_l1_l3"]["auc_ordinal"], reverse=True)
@@ -716,19 +716,22 @@ def main() -> None:
     bdir = root / "data" / "benchmark"
     emb_dir = root / "data" / "embeddings"
     res_dir = root / "results"
-    res_dir.mkdir(parents=True, exist_ok=True)
-    out_json = res_dir / "unseen_ag_baselines.json"
+    dev_dir = res_dir / "development"
+    (dev_dir / "figures").mkdir(parents=True, exist_ok=True)
+    out_json = dev_dir / "unseen_ag_baselines.json"
 
     test_df = pd.read_csv(bdir / "splits" / "unseen_ag" / "test.tsv", sep="\t", low_memory=False)
     cand_df = pd.read_csv(bdir / "splits" / "unseen_ag" / "test_candidates.tsv", sep="\t", low_memory=False)
 
-    if args.report_only and out_json.exists():
+    if args.report_only and not out_json.exists():
+        raise FileNotFoundError(f"Report generation requires development output at {out_json}")
+    if args.report_only:
         saved = json.loads(out_json.read_text(encoding="utf-8"))
         results = saved["models"]
         masked_check = saved["exact_masked_marginal_test_l1_l3"]
         n_cm = results[0]["cross_modal_unseen_ag"]["n_pairs"]
-        make_comparison_figure(results, res_dir / "figures" / "unseen_ag_baselines_auc.png")
-        write_markdown_report(results, masked_check, test_df, cand_df, pd.DataFrame(index=range(n_cm)), res_dir / "UNSEEN_ANTIGEN_BASELINES.md")
+        make_comparison_figure(results, dev_dir / "figures" / "unseen_ag_baselines_auc.png")
+        write_markdown_report(results, masked_check, test_df, cand_df, pd.DataFrame(index=range(n_cm)), dev_dir / "UNSEEN_ANTIGEN_BASELINES.md")
         print("Regenerated figure and UNSEEN_ANTIGEN_BASELINES.md from JSON.")
         return
 
@@ -1261,10 +1264,10 @@ def main() -> None:
     }
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
-    fig_path = res_dir / "figures" / "unseen_ag_baselines_auc.png"
+    fig_path = dev_dir / "figures" / "unseen_ag_baselines_auc.png"
     make_comparison_figure(results, fig_path)
 
-    md_path = res_dir / "UNSEEN_ANTIGEN_BASELINES.md"
+    md_path = dev_dir / "UNSEEN_ANTIGEN_BASELINES.md"
     write_markdown_report(results, masked_check, test_df, cand_df, cm_df, md_path)
 
     print(f"\nDone in {time.time() - t0:.1f}s! Saved:\n  - {out_json}\n  - {fig_path}\n  - {md_path}")

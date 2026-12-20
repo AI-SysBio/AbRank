@@ -25,8 +25,8 @@ Every rung uses the identical orientation-symmetrized, Per-Antigen Macro-Average
 evaluator so performance shifts isolate molecular data leakage purely.
 
 Outputs:
-  - `results/leakage_ladder.json`
-  - `results/LEAKAGE_LADDER.md`
+  - `results/development/leakage_ladder.json`
+  - `results/development/LEAKAGE_LADDER.md`
 """
 
 from __future__ import annotations
@@ -272,7 +272,8 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
-    res_dir.mkdir(parents=True, exist_ok=True)
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
 
     print("Loading master KD table and assembling all 12,267 L1–L3 local mutation pairs...")
     kd_raw = pd.read_csv(bdir / "assays_kd.tsv", sep="\t", low_memory=False)
@@ -478,7 +479,7 @@ def main() -> None:
         "supervised_leaderboard_spearman_vs_rung1": rank_corrs,
         "cross_reactive_pan_ha_leakage_rung4_vs_rung5": cross_reactive_ha,
     }
-    out_json = res_dir / "leakage_ladder.json"
+    out_json = dev_dir / "leakage_ladder.json"
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     # Write clean standalone Markdown report
@@ -515,7 +516,7 @@ def main() -> None:
             f"`{cr['joint_holdout_ord']:.3f}` (`{cr['joint_holdout_sign']:.3f}`) | **`{cr['inflation_ord']:+.3f}`** |"
         )
 
-    out_md = res_dir / "LEAKAGE_LADDER.md"
+    out_md = dev_dir / "LEAKAGE_LADDER.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"\nCompleted Leakage Ladder in {time.time() - t0:.1f}s! Wrote {out_json} and {out_md}")
 

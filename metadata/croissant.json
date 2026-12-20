@@ -79,7 +79,7 @@
   ],
   "rai:personalSensitiveInformation": "None. All records consist exclusively of non-personal molecular amino acid sequences (recombinant or in vitro-assayed antibodies, nanobodies, and purified protein antigens) and biochemical binding measurements.",
   "rai:dataBiases": "Public antibody binding databases overrepresent viral surface glycoproteins (Influenza HA, SARS-CoV-2 Spike, HIV-1 Env) and oncology targets (HER2, EGFR, PD-1/PD-L1). AbRank mitigates target-volume skew via sublinear sqrt(N) pair sampling caps, equal-weight per-antigen macro-averaging (>=5 pairs), and 22-cluster Leave-One-Antigen-Cluster-Out (LOACO) evaluation.",
-  "rai:dataLimitations": "Group holdouts do not exclude all possible training exposure. See the release audit for the distinction between the fixed split and LOACO and the differences between Table S5 and version 7 labels. Dual-use biosafety note: viral neutralization and escape tracks include published historical HIV-1 and coronavirus strain sequences solely for defensive vaccine/therapeutic research.",
+  "rai:dataLimitations": "Group holdouts do not exclude all possible training exposure. The release notes distinguish the fixed development split from LOACO and document the assay margins used in Table S5. Dual-use biosafety note: viral neutralization and escape tracks include published historical HIV-1 and coronavirus strain sequences solely for defensive vaccine/therapeutic research.",
   "rai:dataUseCases": [
     "Benchmarking sequence-based and 3D structure-conditioned antibody/nanobody affinity predictors",
     "Evaluating hot-spot impact detection (neutral vs. consequential mutations) and directional affinity ranking on unseen biological targets",

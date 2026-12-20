@@ -7,8 +7,8 @@ Generative AI Antibody & Nanobody Designs (`IgDesign`, `Origin1`, `AIntibody`, `
 Outputs:
   - `data/benchmark/splits/generative/generative_panels.tsv` (`1,354` designs)
   - `data/benchmark/splits/generative/generative_pairs.tsv` (`3-state` preference pairs)
-  - `results/generative_binder_benchmark.json`
-  - `results/GENERATIVE_BINDER_BENCHMARK.md`
+  - `results/development/generative_binder_benchmark.json`
+  - `results/development/GENERATIVE_BINDER_BENCHMARK.md`
 """
 
 from __future__ import annotations
@@ -502,6 +502,8 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
 
     print("1. Assembling canonical AbRank-Generative splits (1,354 wet-lab generative AI designs)...", flush=True)
     kd_raw = pd.read_csv(bdir / "assays_kd.tsv", sep="\t", low_memory=False)
@@ -876,7 +878,7 @@ def main() -> None:
         "track_a_all_1354_generative_designs": track_a_results,
         "track_b_351_3d_resolved_generative_designs": track_b_results,
     }
-    out_json = res_dir / "generative_binder_benchmark.json"
+    out_json = dev_dir / "generative_binder_benchmark.json"
     out_json.write_text(json.dumps(summary_payload, indent=2) + "\n", encoding="utf-8")
 
     # Write clean Markdown summary report
@@ -920,7 +922,7 @@ def main() -> None:
             f"`{_fmt(fn['mean_top20_regret_pkd'])}` |"
         )
 
-    (res_dir / "GENERATIVE_BINDER_BENCHMARK.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    (dev_dir / "GENERATIVE_BINDER_BENCHMARK.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     print(f"\nSaved generative_binder_benchmark.json & GENERATIVE_BINDER_BENCHMARK.md in {time.time()-t0:.1f}s!", flush=True)
 
 

@@ -20,9 +20,9 @@ Addresses three core mechanistic questions on antibody-side vs. antigen-side mut
      and how does `KD -> Target L2-SP` sample efficiency differ between `Ab-Mut` and `Ag-Mut`?
 
 Outputs:
-  - `results/paratope_vs_epitope_mutations.json`
-  - `results/PARATOPE_VS_EPITOPE_MUTATIONS.md`
-  - Enriches `results/structure_dms_ddg_benchmarks.json` (`slices["Ab-Mut"]` / `slices["Ag-Mut"]`)
+  - `results/development/paratope_vs_epitope_mutations.json`
+  - `results/development/PARATOPE_VS_EPITOPE_MUTATIONS.md`
+  - Enriches `results/development/structure_dms_ddg_benchmarks.json` (`slices["Ab-Mut"]` / `slices["Ag-Mut"]`)
 """
 
 from __future__ import annotations
@@ -504,7 +504,11 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
-    res_dir.mkdir(parents=True, exist_ok=True)
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
+    loaco_path = dev_dir / "loaco_evaluation.json"
+    if not loaco_path.exists():
+        loaco_path = res_dir / "json" / "loaco_evaluation.json"
 
     print("1. Loading master assay tables and computing complete benchmark mutation-side inventory...", flush=True)
     kd_raw = pd.read_csv(bdir / "assays_kd.tsv", sep="\t", low_memory=False)
@@ -607,7 +611,7 @@ def main() -> None:
         "ESMC+AbLang2 (1D ZS)", "PRODIGY+SASA (3D Energy ZS)", "ProteinMPNN (3D Complex ZS)",
         "AntiFold (3D Ab-Ag ZS)", "ESM-IF1 (3D Complex ZS)", "SaProt-650M (3D-Token ZS)", "MINT-650M (Multi-Chain ZS)",
     }
-    loaco_eval_ref = json.loads((res_dir / "loaco_evaluation.json").read_text(encoding="utf-8"))["models"]
+    loaco_eval_ref = json.loads(loaco_path.read_text(encoding="utf-8"))["models"]
     pure_ab_clusters = {
         cl for cl in loc_clusters
         if ((loc_c1 == cl) & loc_ab_only).sum() >= 5 and ((loc_c1 == cl) & loc_ag_only).sum() == 0
@@ -904,7 +908,7 @@ def main() -> None:
             print(f"    [1D KD Source {kid + 1}/{len(lin_jobs)}] done in {dt_l:.1f}s", flush=True)
     _G.clear()
 
-    s10_path = res_dir / "structure_dms_ddg_benchmarks.json"
+    s10_path = dev_dir / "structure_dms_ddg_benchmarks.json"
     s10_data = json.loads(s10_path.read_text(encoding="utf-8"))
 
     structure_tracks_out: dict[str, Any] = {}
@@ -1102,7 +1106,7 @@ def main() -> None:
     s10_path.write_text(json.dumps(s10_data, indent=2) + "\n", encoding="utf-8")
 
     print("\n5. Running 5-Fold Unseen-Lineage GroupCV on Viral IC50 & SARS-CoV-2 RBD Escape...", flush=True)
-    mt_ref_data = json.loads((res_dir / "modality_transfer_and_finetuning.json").read_text(encoding="utf-8"))
+    mt_ref_data = json.loads((dev_dir / "modality_transfer_and_finetuning.json").read_text(encoding="utf-8"))
     mt_ref_by_key = {t["track_key"]: t for t in mt_ref_data["tracks"]}
     viral_tracks_out: dict[str, Any] = {}
 
@@ -1260,7 +1264,7 @@ def main() -> None:
         "fewshot_stratified": fewshot_stratified_out,
     }
 
-    out_json = res_dir / "paratope_vs_epitope_mutations.json"
+    out_json = dev_dir / "paratope_vs_epitope_mutations.json"
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     # Build Markdown summary report
@@ -1331,7 +1335,7 @@ def main() -> None:
             f"| **{m_name}** | {_fmt_macro(ic_m['ab_mut'])} | {_fmt_macro(ic_m['ag_mut'])} | {_fmt_macro(es_m['ag_mut'])} |"
         )
 
-    out_md = res_dir / "PARATOPE_VS_EPITOPE_MUTATIONS.md"
+    out_md = dev_dir / "PARATOPE_VS_EPITOPE_MUTATIONS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"\nSaved {out_json} and {out_md} in {time.time() - t_start:.1f}s!", flush=True)
 

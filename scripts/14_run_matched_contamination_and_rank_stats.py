@@ -18,8 +18,8 @@ Resolves two critical statistical questions on the Leakage Ladder:
      (`DiD`) rank reversals between over-parameterized vs. physics/3D-regularized models.
 
 Outputs:
-  - `results/matched_contamination_stats.json`
-  - `results/MATCHED_CONTAMINATION_STATS.md`
+  - `results/development/matched_contamination_stats.json`
+  - `results/development/MATCHED_CONTAMINATION_STATS.md`
 """
 
 from __future__ import annotations
@@ -199,6 +199,8 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
 
     kd_raw = pd.read_csv(bdir / "assays_kd.tsv", sep="\t", low_memory=False)
     kd_lookup = kd_raw.drop_duplicates("AbAgID").set_index("AbAgID")
@@ -370,7 +372,7 @@ def main() -> None:
         "paired_inference_matched_3032_C3_vs_C2_pure_transductive": inf_matched_c3_vs_c2,
         "paired_inference_matched_3032_C2_vs_C0_scaffold_familiarity": inf_matched_c2_vs_c0,
     }
-    out_json = res_dir / "matched_contamination_stats.json"
+    out_json = dev_dir / "matched_contamination_stats.json"
     out_json.write_text(json.dumps(out_payload, indent=2) + "\n", encoding="utf-8")
 
     md = [
@@ -391,7 +393,7 @@ def main() -> None:
         md.append(
             f"| **{m}** | `{c0:.3f}` | `{c1:.3f}` | `{c2:.3f}` | `{c3:.3f}` | `{c2 - c0:+.3f}` | `{c3 - c2:+.3f}` | **`{c3 - c0:+.3f}`** `[+{ci[0]:.2f}, +{ci[1]:.2f}]` | `#{pm['rank_leaky']} -> #{pm['rank_clean']}` (`{pm['rank_gain_under_clean']:+d}`) |"
         )
-    out_md = res_dir / "MATCHED_CONTAMINATION_STATS.md"
+    out_md = dev_dir / "MATCHED_CONTAMINATION_STATS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"Done in {time.time() - t0:.1f}s! Wrote {out_json} and {out_md}")
 

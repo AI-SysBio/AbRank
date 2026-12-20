@@ -12,8 +12,8 @@ Uses the exact same 5-fold zero-leakage `GroupKFold` protocol and antigen/lineag
 as `07_run_modality_transfer_finetuning.py`.
 
 Outputs:
-  - `results/structure_dms_ddg_benchmarks.json`
-  - `results/STRUCTURE_DMS_DDG_BENCHMARKS.md`
+  - `results/development/structure_dms_ddg_benchmarks.json`
+  - `results/development/STRUCTURE_DMS_DDG_BENCHMARKS.md`
 """
 
 from __future__ import annotations
@@ -105,7 +105,8 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
-    res_dir.mkdir(parents=True, exist_ok=True)
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
 
     kd_raw = pd.read_csv(bdir / "assays_kd.tsv", sep="\t", low_memory=False)
     kd_lookup = kd_raw.drop_duplicates("AbAgID").set_index("AbAgID")
@@ -175,7 +176,7 @@ def main() -> None:
     md_lines = [
         "# AbRank v2 — 3D Structure-Conditioned Benchmarks across ΔΔG, Interface DMS (`AbAgym`), ELISA, & VHH",
         "",
-        "Each cell reports **Per-Antigen Macro-Averaged `Sign AUC` / `Impact AUC` / `3-Class Ordinal AUC`** across antigens with `≥5` pairs under 5-fold zero-leakage `GroupKFold` (exact Pooled Micro-AUCs are also preserved in `results/structure_dms_ddg_benchmarks.json` and Section 2 below):",
+        "Each cell reports **Per-Antigen Macro-Averaged `Sign AUC` / `Impact AUC` / `3-Class Ordinal AUC`** across antigens with `≥5` pairs under 5-fold zero-leakage `GroupKFold` (exact Pooled Micro-AUCs are also preserved in `results/development/structure_dms_ddg_benchmarks.json` and Section 2 below):",
         "",
         "| Track | Eval Ags (`≥5`) / Pairs (`±1` / `0`) | 1D PLM (ZS) | PRODIGY+SASA (3D) | ProteinMPNN (3D) | AntiFold (3D) | ESM-IF1 (3D) | Direct 3D WALLE (0%) | 3D L2-SP Adapted |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
@@ -302,8 +303,8 @@ def main() -> None:
             f"**`{mr['walle_3d_l2sp']['auc_ordinal']:.3f}`** / `{mr['walle_3d_l2sp']['pooled_auc_ordinal']:.3f}` |"
         )
 
-    out_json = res_dir / "structure_dms_ddg_benchmarks.json"
-    out_md = res_dir / "STRUCTURE_DMS_DDG_BENCHMARKS.md"
+    out_json = dev_dir / "structure_dms_ddg_benchmarks.json"
+    out_md = dev_dir / "STRUCTURE_DMS_DDG_BENCHMARKS.md"
     out_json.write_text(json.dumps({"benchmark": "AbRank v2.0.0", "tracks": summary_out}, indent=2) + "\n", encoding="utf-8")
     out_md.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     print(f"\nSaved {out_json} and {out_md} in {time.time() - t0:.1f}s!")

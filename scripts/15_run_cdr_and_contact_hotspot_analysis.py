@@ -12,8 +12,8 @@ Tests two mechanistic questions about hot-spot mutation detection (`Impact AUC`:
      and what happens when the Bound WT Co-Crystal is replaced by Unbound `IgFold`?
 
 Outputs:
-  - `results/cdr_contact_hotspot_analysis.json`
-  - `results/CDR_CONTACT_HOTSPOT_ANALYSIS.md`
+  - `results/development/cdr_contact_hotspot_analysis.json`
+  - `results/development/CDR_CONTACT_HOTSPOT_ANALYSIS.md`
 """
 
 from __future__ import annotations
@@ -86,6 +86,11 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
+    loaco_path = dev_dir / "loaco_evaluation.json"
+    if not loaco_path.exists():
+        loaco_path = res_dir / "json" / "loaco_evaluation.json"
 
     kd_raw = pd.read_csv(bdir / "assays_kd.tsv", sep="\t", low_memory=False)
     kd_lookup = kd_raw.drop_duplicates("AbAgID").set_index("AbAgID")
@@ -224,7 +229,7 @@ def main() -> None:
         loc_df, kd_lookup, cc_merged_unb, inv_merged_unb, sap_merged_unb, mint_cache, True
     )
 
-    with open(res_dir / "loaco_evaluation.json") as f:
+    with open(loaco_path) as f:
         loaco_json = json.load(f)
     loc_clusters = sorted(loaco_json["cluster_metadata"].keys())
     cocrys_clusters = [c for c in loc_clusters if loaco_json["cluster_metadata"][c]["cocrystal_frac"] >= 0.5]
@@ -303,7 +308,7 @@ def main() -> None:
         "mutation_region_breakdown": region_stats,
         "hotspot_impact_auc_benchmarks": results_table,
     }
-    out_json = res_dir / "cdr_contact_hotspot_analysis.json"
+    out_json = dev_dir / "cdr_contact_hotspot_analysis.json"
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     md = [
@@ -338,7 +343,7 @@ def main() -> None:
             f"| **{name}** | {rt['family']} | **`{a_all['mean']:.3f}`** `[{ci[0]:.2f}, {ci[1]:.2f}]` | "
             f"`{a_ab['mean']:.3f}` | **`{a_cdr['mean']:.3f}`** | `{a_bnd['mean']:.3f}` | `{a_unb['mean']:.3f}` |"
         )
-    out_md = res_dir / "CDR_CONTACT_HOTSPOT_ANALYSIS.md"
+    out_md = dev_dir / "CDR_CONTACT_HOTSPOT_ANALYSIS.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"Completed in {time.time() - t0:.1f}s! Wrote {out_json} and {out_md}")
 

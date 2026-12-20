@@ -22,8 +22,8 @@ Implements two foundational scientific experiments:
      advantage comes from privileged bound complex geometry vs. unbound paratope structure.
 
 Outputs:
-  - `results/loaco_evaluation.json`
-  - `results/LOACO_EVALUATION.md`
+  - `results/development/loaco_evaluation.json`
+  - `results/development/LOACO_EVALUATION.md`
 """
 
 from __future__ import annotations
@@ -567,7 +567,8 @@ def main() -> None:
     edir = root / "data" / "embeddings"
     sdir = root / "data" / "structures"
     res_dir = root / "results"
-    res_dir.mkdir(parents=True, exist_ok=True)
+    dev_dir = res_dir / "development"
+    dev_dir.mkdir(parents=True, exist_ok=True)
 
     print("Loading master KD table, splits, and PLM / 3D caches...")
     kd_raw = pd.read_csv(bdir / "assays_kd.tsv", sep="\t", low_memory=False)
@@ -838,7 +839,7 @@ def main() -> None:
         "target_difficulty_correlates": correlates,
         "models": loaco_summary,
     }
-    out_json = res_dir / "loaco_evaluation.json"
+    out_json = dev_dir / "loaco_evaluation.json"
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
     # Write standalone Markdown summary
@@ -886,7 +887,7 @@ def main() -> None:
             f"`{d_ord:+.3f}` | `{b_nat['auc_ordinal']:.3f}` |"
         )
 
-    out_md = res_dir / "LOACO_EVALUATION.md"
+    out_md = dev_dir / "LOACO_EVALUATION.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"\nCompleted Full LOACO & Controlled Structure Ablation in {time.time() - t0:.1f}s! Wrote {out_json} and {out_md}")
 

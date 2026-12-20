@@ -1,6 +1,10 @@
 # Reference results
 
-[Manuscript](../manuscript/AbRank_manuscript.pdf) · [Table values](paper_tables.json) · [Release audit](../docs/release.md) · [Earlier analyses](historical/)
+[Manuscript](../manuscript/AbRank_manuscript.pdf) · [Table values](paper_tables.json) · [Reproducibility notes](../docs/release.md) · [Earlier analyses](https://github.com/AI-SysBio/AbRank/tree/6ccec6a2df7c868cc4df7898067abff7e0a4bc0b/results/historical)
+
+[Reports](reports/) · [Machine-readable results](json/) · [Fixed split](reports/UNSEEN_ANTIGEN_BASELINES.md) · [Figure S12 correlations](reports/UNIFIED_31MODEL_MATRIX.md#3-cross-task-rank-correlations)
+
+The fixed development split uses the four replayed evaluations described in the [release notes](../docs/release.md). Tables 2 and 3 use independent evaluations.
 
 ## Table 2. Affinity maturation and candidate selection
 
@@ -23,7 +27,7 @@ Track 1A reports macro Ordinal AUC with a 95% interval. Track 2A uses 25 general
 
 ## Table 3. Transfer across formats and assays
 
-Direct and target-only columns report median macro Ordinal AUC across matched trainable predictors. The final column uses the smaller set with a matched adapter. The denominator includes ties. See the [readout audit](../docs/release.md) for the margins used by the public splits.
+Direct and target-only columns report median macro Ordinal AUC across matched trainable predictors. The final column uses the smaller set with a matched adapter. The denominator includes ties. See the [release notes](../docs/release.md) for the margins used by the public splits.
 
 | Target | Antigens | Direct | Target-only | Target-only > direct | Adapted > target-only |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -37,15 +41,15 @@ Direct and target-only columns report median macro Ordinal AUC across matched tr
 
 ## Coverage in Supplementary Table S10
 
-The [unified matrix](UNIFIED_31MODEL_MATRIX.md) lists 20 sequence predictors, ten structural predictors and a random reference. The scalar pKd Ridge and MLP regressors are additional controls. Each report has an accompanying JSON file. The [machine-readable matrix](unified_31model_matrix.json) lists applicability across analyses.
+The [unified matrix](reports/UNIFIED_31MODEL_MATRIX.md) lists 20 sequence predictors, ten structural predictors and a random reference. The scalar pKd Ridge and MLP regressors are additional controls. Each report has an accompanying JSON file. The [machine-readable matrix](json/unified_31model_matrix.json) lists applicability across analyses.
 
 | Analysis | Entries | Reports |
 | --- | --- | --- |
-| Development split and exposure | 31 or 30 without random | [Fixed split](UNSEEN_ANTIGEN_BASELINES.md), [five splits](LEAKAGE_LADDER.md), [matched test](MATCHED_CONTAMINATION_STATS.md) |
-| 1A and 2A | 31 plus controls where reported | [LOACO and screening](LOACO_EVALUATION.md), [sensitivity](THREE_STATE_VALIDATION.md), [region](CDR_CONTACT_HOTSPOT_ANALYSIS.md), [mutation side](PARATOPE_VS_EPITOPE_MUTATIONS.md) |
-| 1B and structural diagnostics | 10 structural predictors | [Bound and unbound](LOACO_EVALUATION.md), [perturbations](STRUCTURE_NOISE_SENSITIVITY.md), [co-folding](COFOLDING_BENCHMARK_EVALUATION.md) |
-| 2B | 21 full, 31 matched, plus controls | [Design cohorts](GENERATIVE_BINDER_BENCHMARK.md) |
-| 3 | 31 or 21 direct, 19 or 14 target-only, 8 or 4 matched adapters | [Seven grouped comparisons](GROUPED_TRANSFER_31MODELS.md) |
+| Development split and exposure | 31 or 30 without random | [Fixed split](reports/UNSEEN_ANTIGEN_BASELINES.md) ([JSON](json/unseen_ag_baselines.json)), [five splits](reports/LEAKAGE_LADDER.md) ([JSON](json/leakage_ladder.json)), [matched test](reports/MATCHED_CONTAMINATION_STATS.md) ([JSON](json/matched_contamination_stats.json)) |
+| 1A and 2A | 31 plus controls where reported | [LOACO and screening](reports/LOACO_EVALUATION.md) ([JSON](json/loaco_evaluation.json)), [sensitivity](reports/THREE_STATE_VALIDATION.md) ([JSON](json/three_state_validation.json)), [region](reports/CDR_CONTACT_HOTSPOT_ANALYSIS.md) ([JSON](json/cdr_contact_hotspot_analysis.json)), [mutation side](reports/PARATOPE_VS_EPITOPE_MUTATIONS.md) ([JSON](json/paratope_vs_epitope_mutations.json)) |
+| 1B and structural diagnostics | 10 structural predictors | [Bound and unbound](reports/LOACO_EVALUATION.md) ([JSON](json/loaco_evaluation.json)), [perturbations](reports/STRUCTURE_NOISE_SENSITIVITY.md) ([JSON](json/structure_noise_sensitivity.json)), [co-folding](reports/COFOLDING_BENCHMARK_EVALUATION.md) ([JSON](json/cofolding_all_methods_evaluation.json)) |
+| 2B | 21 full, 31 matched, plus controls | [Design cohorts](reports/GENERATIVE_BINDER_BENCHMARK.md) ([JSON](json/generative_binder_benchmark.json)) |
+| 3 | 31 or 21 direct, 19 or 14 target-only, 8 or 4 matched adapters | [Seven grouped comparisons](reports/GROUPED_TRANSFER_31MODELS.md) ([JSON](json/grouped_transfer_31models.json)) |
 
 ## Main figures
 

@@ -1,6 +1,6 @@
 # AbRank v2 — Complete 31-Model (+2 Scalar Controls) Leave-One-Antigen-Cluster-Out (`LOACO`) & Controlled Structure Ablation
 
-The Local inventory contains 12,267 pairs (5,426 impactful). Of these, 12,257 belong to the 22 clusters with at least five comparisons. Sign and Ordinal AUC use 20 clusters, Impact AUC uses 19. Screening uses 1,237 candidates in 25 panels. The 3,211 distant pairs form a separate analysis across 19 clusters. The matched structural comparison uses 47 parental scaffolds in 19 clusters, 18 with directional support. Legacy JSON field names retain earlier cluster suffixes. See the coverage fields for actual denominators.
+The Local inventory has 12,267 pairs. Of these, 12,257 belong to 22 clusters with sufficient size. Sign and Ordinal AUC use 12,115 pairs across 20 clusters. Impact AUC uses 19 clusters. Screening covers 1,237 candidates in 25 panels. Of 3,211 distant pairs, one neutral singleton is excluded, leaving 3,210 in 19 clusters for Ordinal AUC. See the [release notes](../../docs/release.md) for the AbLang2 binary tie at the selection cutoff.
 
 ## 1. Main `LOACO` Maturation & Candidate Selection Results (All 31 Canonical + 2 Scalar Controls)
 
@@ -40,7 +40,9 @@ The Local inventory contains 12,267 pairs (5,426 impactful). Of these, 12,257 be
 | **Scalar pKd Ridge Regression** | Scalar Regression Control | `0.462` | `0.544` | **`0.473`** ± `0.157` [`0.41`, `0.54`] | `0.502` | `+0.001` / `0.528` / `0.317` / `1.48×` / `0.61` |
 | **Scalar pKd MLP Regression** | Scalar Regression Control | `0.491` | `0.517` | **`0.488`** ± `0.183` [`0.41`, `0.57`] | `0.512` | `+0.018` / `0.528` / `0.216` / `1.01×` / `0.83` |
 
-## 2. Controlled Paired Structure Ablation on the Exact Same `19` Co-Crystal Clusters (`Bound Co-Crystal` vs. `Unbound IgFold Fv + RCSB Ag`)
+## 2. Track 1B · Matched structural inputs
+
+The 47 experimentally resolved scaffolds describe availability in the Local inventory. Whole clusters are selected. Of 9,220 pairs in 19 clusters, 9,105 in 18 clusters contribute to directional scores. These include 30 pairs with only unbound partners. The JSON retains legacy field names for compatibility.
 
 | Model | Bound Co-Crystal (`Sign` / `Imp` / `Ord`) | Controlled Unbound `IgFold` (`Sign` / `Imp` / `Ord`) | Privileged Bound-Interface ΔOrd | Natural Unbound Clusters (`3` cl.) Ord |
 | :--- | :---: | :---: | :---: | :---: |

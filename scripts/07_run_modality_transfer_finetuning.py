@@ -17,9 +17,9 @@ Strictly enforces zero data leakage across 5-fold `GroupKFold`:
     `3-Class Ordinal AUC` (`-1 < 0 < +1`), and `Selective Hit AUC` (`+1` vs `{0, -1}`).
 
 Outputs:
-  - `results/modality_transfer_and_finetuning.json`
-  - `results/figures/modality_transfer_and_finetuning.png`
-  - `results/MODALITY_TRANSFER_AND_FINETUNING.md`
+  - `results/development/modality_transfer_and_finetuning.json`
+  - `results/development/figures/modality_transfer_and_finetuning.png`
+  - `results/development/MODALITY_TRANSFER_AND_FINETUNING.md`
 """
 
 from __future__ import annotations
@@ -441,7 +441,7 @@ def write_transfer_markdown(
     ic50_cross_virus: dict,
     out_md: Path,
 ) -> None:
-    """Write standalone `results/MODALITY_TRANSFER_AND_FINETUNING.md` report."""
+    """Write standalone `results/development/MODALITY_TRANSFER_AND_FINETUNING.md` report."""
     out_md.parent.mkdir(parents=True, exist_ok=True)
     by_key = {r["track_key"]: r for r in track_results}
 
@@ -496,7 +496,7 @@ def write_transfer_markdown(
         "",
         "## 1. Main Per-Antigen Macro 3-State Transfer & Fine-Tuning Table (5-Fold Zero-Leakage GroupCV)",
         "",
-        "Each cell reports **Per-Antigen Macro-Averaged `Sign AUC` / `Impact AUC` / `3-Class Ordinal AUC`** across antigens with `≥5` pairs (exact Pooled Micro-AUCs are also preserved in `results/modality_transfer_and_finetuning.json` and Section 4 below):",
+        "Each cell reports **Per-Antigen Macro-Averaged `Sign AUC` / `Impact AUC` / `3-Class Ordinal AUC`** across antigens with `≥5` pairs (exact Pooled Micro-AUCs are also preserved in `results/development/modality_transfer_and_finetuning.json` and Section 4 below):",
         "",
         "| Target Assay Track | Pairs (`±1` / `0`) | Zero-Shot PLM | Direct `KD` (`0%` Target) | Target Scratch (`3-State`) | `KD -> L2-SP Hurdle` | `KD -> Residual Adapter` | Ordinal Gain (`FT - KD`) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
@@ -637,13 +637,16 @@ def main() -> None:
     bdir = root / "data" / "benchmark"
     emb_dir = root / "data" / "embeddings"
     res_dir = root / "results"
-    res_dir.mkdir(parents=True, exist_ok=True)
-    out_json = res_dir / "modality_transfer_and_finetuning.json"
+    dev_dir = res_dir / "development"
+    (dev_dir / "figures").mkdir(parents=True, exist_ok=True)
+    out_json = dev_dir / "modality_transfer_and_finetuning.json"
 
-    if args.report_only and out_json.exists():
+    if args.report_only and not out_json.exists():
+        raise FileNotFoundError(f"Report generation requires development output at {out_json}")
+    if args.report_only:
         saved = json.loads(out_json.read_text(encoding="utf-8"))
-        make_transfer_figure(saved["tracks"], res_dir / "figures" / "modality_transfer_and_finetuning.png")
-        write_transfer_markdown(saved["tracks"], saved["ic50_cross_virus"], res_dir / "MODALITY_TRANSFER_AND_FINETUNING.md")
+        make_transfer_figure(saved["tracks"], dev_dir / "figures" / "modality_transfer_and_finetuning.png")
+        write_transfer_markdown(saved["tracks"], saved["ic50_cross_virus"], dev_dir / "MODALITY_TRANSFER_AND_FINETUNING.md")
         print("Regenerated figure and MODALITY_TRANSFER_AND_FINETUNING.md from JSON.")
         return
 
@@ -815,10 +818,10 @@ def main() -> None:
     }
     out_json.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
-    fig_path = res_dir / "figures" / "modality_transfer_and_finetuning.png"
+    fig_path = dev_dir / "figures" / "modality_transfer_and_finetuning.png"
     make_transfer_figure(track_results, fig_path)
 
-    md_path = res_dir / "MODALITY_TRANSFER_AND_FINETUNING.md"
+    md_path = dev_dir / "MODALITY_TRANSFER_AND_FINETUNING.md"
     write_transfer_markdown(track_results, ic50_cross_virus, md_path)
 
     print(f"\nCompleted in {time.time() - t0:.1f}s! Wrote:\n  - {out_json}\n  - {fig_path}\n  - {md_path}")

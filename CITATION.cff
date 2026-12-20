@@ -18,7 +18,7 @@ preferred-citation:
   type: unpublished
   title: "AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction"
   year: 2026
-  url: "https://github.com/AI-SysBio/AbRank/blob/paper-sync-3e4e4dc/manuscript/AbRank_manuscript.pdf"
+  url: "https://github.com/AI-SysBio/AbRank/blob/paper-sync-0a6656c/manuscript/AbRank_manuscript.pdf"
   authors:
     - {family-names: "Pelissier", given-names: "Aurelien"}
     - {family-names: "Liu", given-names: "Chu'nan"}

@@ -1,10 +1,10 @@
 # Development and baseline resources
 
-These commands describe the development pipeline. The [release audit](release.md) lists the cohort and fold information needed to reproduce the paper. Run commands from the repository root. Use a separate checkout for experiments that write to `results/`.
+These commands describe the development pipeline. The [release notes](release.md) describe the available evidence and limits of reproduction. Run commands from the repository root. Development reports go to `results/development/`. Published reports and aggregate data live in [reports](../results/reports/) and [json](../results/json/). Checkpoints stay in their existing locations. Where a development analysis reads the LOACO report, the packaged JSON is the fallback if the local report is absent.
 
 ## Getting the Data: Kaggle Quickstart and source curation
 
-Large curated TSVs (`~802 MB` uncompressed) and wild-type 3D scaffolds (`~400 MB`) are hosted on **Kaggle** rather than GitHub so this repository stays lightweight .
+Large curated TSVs (`~802 MB` uncompressed) and wild-type 3D scaffolds (`~400 MB`) are hosted on **Kaggle** rather than GitHub so this repository stays lightweight.
 
 ### Option 1 (Recommended): Download Pre-Built Benchmark Directly from Kaggle
 
@@ -66,7 +66,7 @@ pytest
 
 ## Development scripts and model resources
 
-Install the optional baseline / 3D dependencies (`pip install -e ".[baselines,structures]"`), then run any benchmark script in order:
+Install the optional baseline / 3D dependencies (`pip install -e ".[baselines,structures]"`), then consult the development commands below. Steps 07 and 10 generate legacy inputs that step 19 still reads. For Table 3, use the [grouped transfer results](../results/reports/GROUPED_TRANSFER_31MODELS.md). The legacy evaluations use different cohorts.
 
 ```bash
 # Sequence & PLM embedding extraction + 3-state unseen-antigen & transfer baselines

@@ -23,3 +23,6 @@ results/checkpoints/
 *.ckpt
 *.tar.gz
 *.zip
+
+# Local development reports are separate from published aggregates.
+results/development/

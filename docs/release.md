@@ -1,41 +1,32 @@
-# AbRank manuscript release notes
+# Reproducing the AbRank tables
 
-The [60-page preprint](../manuscript/AbRank_manuscript.pdf) is built from the authors' source at revision `3e4e4dc`. The [manifest](../metadata/release.json) pins the data versions, paper, figures and numerical reports. This is a snapshot of the reported results. Individual out-of-fold predictions and the feature caches used to select some cohorts are absent.
+The [59-page manuscript](../manuscript/AbRank_manuscript.pdf) corresponds to source revision `0a6656c`. The [release manifest](../metadata/release.json) records aggregate provenance and checksums. Data files remain at [AbRank v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) and [co-folded structures v1](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1).
 
-## Table S5 and the released labels
+## Which evaluation to use
 
-The public configuration and the configuration in the results repository agree. The grouped evaluation reads the released cross-modal, nanobody and functional split tables. It builds the SKEMPI comparison separately from the affinity table. The [public configuration](../configs/benchmark.yaml) gives the thresholds below in neutral / impactful order.
+The fixed development test set contains 556 Local and 454 Global pairs. The paper uses leave-one-antigen-cluster-out (LOACO) evaluation for the main affinity comparisons, holding out antigen clusters and excluding related antibody lineages from training. In Task 3, folds are grouped by antigen cluster, antigen group or antibody lineage, depending on the readout. Nanobody evaluation uses 520 within-antigen pairs after excluding 293 Global pairs, before metric-specific filters.
 
-| Readout | Table S5 | Released settings | Retained pairs | In the Table S5 exclusion interval |
-| --- | ---: | ---: | ---: | ---: |
-| ELISA | 0.08 / 0.30 | 0.15 / 0.50 | 2,517 | 391 |
-| AbDesign ΔΔG | 0.22 / 0.73 | 0.15 / 0.50 | 938 | 161 |
-| Display enrichment | 0.15 / 0.75 | 0.15 / 0.50 | 9,653 | 1,571 |
-| DMS | 0.15 / 0.75 | 0.08 / 0.45 | 16,754 | 2,310 |
-| Escape | 0.03 / 0.30 | 0.02 / 0.45 | 8,336 | 0 |
-| EC50 | 0.30 / 1.00 | 0.30 / 1.00 | 17 | 0 |
-| IC50 | 0.30 / 1.00 | 0.30 / 1.00 | 2,967 | 0 |
-| Nanobody affinity, within antigen | 0.30 / 1.00 | 0.30 / 1.00 | 520 | 0 |
-| SKEMPI ΔΔG | 0.22 / 0.73 for ΔΔG | 0.30 / 1.00 for affinity-derived pairs | 2,419 in the report | Unverified |
+Tables 2 and 3 use the primary evaluations. For the [fixed development split](../results/reports/UNSEEN_ANTIGEN_BASELINES.md), Tables S14, S16, S17 and S35 incorporate replayed results for Hybrid siamese, LogiCA-1D, GearBind and Node-LogiCA. The remaining 26 predictors and random reference retain the original results. Fixed macro and pooled rankings have Spearman correlation 0.721 across 30 predictors. The LOACO value is 0.229. Figure S5 uses the revised GearBind panel mean of 0.518. Figure S12 uses all 17 evaluations in the [matrix](../results/json/unified_31model_matrix.json).
 
-All audited v7 rows agree with the public margins and recorded label direction. Of those rows, **4,433** lie between the printed margins. This count describes exclusions among existing rows only. It cannot establish how many additional pairs a different sampling rule would admit. The enrichment inventory is outside the seven Table 3 comparisons.
+## Cohorts and denominators
 
-The six directly available transfer inventories agree with the [grouped report](../results/GROUPED_TRANSFER_31MODELS.md) on neutral and impactful counts. [Pair and label checksums](../metadata/cohorts/3_inventory.tsv) use SHA-256 over sorted UTF-8 lines of pair ID, tab, integer label and LF. No archived final-run pair list was available for an independent identity check. SKEMPI uses the affinity margins in the evaluation scripts and excludes SKEMPI from affinity training. The 2,419 generated pair IDs are absent from the distributed split files.
+| Evaluation | Inventory and scoring |
+| --- | --- |
+| [1A · Local](../metadata/cohorts/1a_local.tsv) | 12,267 pairs, including 5,426 impactful and 6,841 neutral. The 22 clusters with at least five pairs contain 12,257. Sign and Ordinal AUC use 12,115 pairs in 20 clusters. Impact AUC uses 19 clusters. |
+| [1B · Matched inputs](../metadata/cohorts/1b_scaffolds.tsv) | The Local inventory includes 47 experimentally resolved parental scaffolds. Track 1B selects whole clusters. Of the 9,105 pairs contributing to directional ranking, 30 have only unbound inputs. Requiring resolved inputs for at least half the pairs in each eligible cluster retains 9,220 pairs in 19 clusters. Of these, 18 support directional ranking. The noise analysis includes an additional two-pair cluster with only one impactful example. |
+| Distant comparison | The inventory contains 3,211 of 5,166 distant pairs. Excluding one neutral singleton leaves 1,402 impactful and 1,808 neutral pairs across 19 clusters. |
+| [2A · Screening](../metadata/cohorts/2a_panels.tsv) | The 25 panels contain 1,367 records before feature filtering and 1,237 after it. Six panel sizes change. |
+| [2B · Designs](../metadata/cohorts/2b_full.tsv) | The full set covers 1,354 designs, 5,069 pairs and 20 eligible panels. The structural subset covers 351 designs, 1,763 pairs and 12 eligible panels. For pairwise panel scoring, the largest panel uses 160 evenly spaced entries among 550 sorted identifiers. Scalar predictors use the full panel. |
+| [3 · Transfer](../results/reports/GROUPED_TRANSFER_31MODELS.md) | Seven tracks cover 34,451 pairs and five grouped folds per track. The [v7 inventory](../metadata/cohorts/3_inventory.tsv) lists six distributed pair sets. The 2,419 SKEMPI comparisons are constructed separately from the affinity collection and excluded from affinity training for that evaluation. |
 
-This release retains the original PDF, labels and scores. Applying the printed margins would require a new cohort audit and new scores for affected evaluations.
+## Label margins and screening ties
 
-## What can be reconstructed
+Table S5 uses absolute differences on each readout’s score scale. Neutral and impactful margins are 0.30 and 1.00 for affinity, EC50, IC50 and affinity-derived SKEMPI. The corresponding margins are 0.15 and 0.50 for AbDesign ΔΔG, ELISA and display enrichment, 0.08 and 0.45 for interface DMS, and 0.02 and 0.45 for escape. See the [configuration](../configs/benchmark.yaml). The revised table describes existing labels. The [prior release](https://github.com/AI-SysBio/AbRank/tree/6ccec6a2df7c868cc4df7898067abff7e0a4bc0b/docs/release.md) records the earlier wording and audit.
 
-| Track | Public evidence | Scope |
-| --- | --- | --- |
-| 1A | [Local pair IDs, labels and eligibility](../metadata/cohorts/1a_local.tsv) | Reconstructed from the three v7 partitions using cluster assignments in their pointwise tables. The antigen cluster identifies the LOACO holdout. Cluster sizes match the 22 reported clusters. The last three flags describe metric support for the cluster. Ten pairs lie outside those clusters. |
-| 1B | [Experimental scaffold IDs](../metadata/cohorts/1b_scaffolds.tsv) | The Local tier of the structural manifest has 47 experimental and 47 other scaffolds. The list identifies the former. An exact per-pair scaffold map and trained-model folds still require the original evaluation artifacts. |
-| 2A | [Panel identities and sizes](../metadata/cohorts/2a_panels.tsv) | The 25 group and source combinations contain 1,367 public rows versus 1,237 after feature coverage filtering. Six panels differ in size. The candidate ID mask cannot be inferred from counts. The 3,211 distant pairs are also a filtered subset of 5,166 public candidate pairs. |
-| 2B | [All design IDs and provenance](../metadata/cohorts/2b_full.tsv) | The 1,354 designs are the full public inventory. The 351 matched IDs require the original structure coverage mask. Panel counts refer to panels eligible for selection. |
-| 3 | [Grouped results](../results/grouped_transfer_31models.json) | Nanobody affinity uses antigen sequence clusters. ELISA, both ΔΔG datasets and DMS use antigen groups. Neutralization and escape use antibody lineages. The corresponding eligible antigen counts are 11, 7, 15, 11, 11, 2 and 1. Individual fold assignments are unavailable. |
+Track 2A rounds 20% of panel size to the nearest integer with a minimum of one. Track 2B rounds up. For partially tied scores the selection retains input order. Tables S25 and S35 use the original AbLang2 binary precision of 0.190. On IFNGR1, 35 of 54 candidates tie across the cutoff for 11 selections. The original selection included two hits. Replaying stored scores in the public input order includes one and gives a mean of 0.186.
 
-## Reading scores
+## Verification scope
 
-For a matched comparison, require unique, finite scores for every member of the frozen cohort. Report partial coverage separately. A change in membership can change the top 20% cutoff and the best observed candidate. Top-Binder AUC, Precision@20% and regret require candidate-level rankings. Pairwise differences alone do not specify those scores in the public CLI.
+Run `python scripts/verify_release.py` to check the published aggregate tables, rankings, cohort counts and file hashes. [Reports](../results/reports/) and [JSON](../results/json/) contain summary statistics. The public release omits private per-example predictions, model checkpoints and some training and validation assignments. It supports aggregate verification. Exact retraining and reconstruction of every cohort from public data alone remain unverified.
 
-The [aggregate verification command](../scripts/verify_release.py) checks the 12 selected rows of Table 2 and all seven rows of Table 3, along with exposure and structure checks. At a rounding boundary, the stored aggregate can be half a printed unit away from the table. Table 3 uses paired trainable configurations and the eight matched adapters (four for sequence-only evaluations). The additional residual adapter and two L²-SP settings are excluded from the matched count. Ties remain in the denominator.
+The suite names are compatibility aliases. The CLI pools Local pairs across partitions for both maturation options. Selecting `wt-3d` alone does not enforce Track 1B. The screening and design scorers can change cohort membership when predictions are missing, and the transfer command returns only three grouped outputs. Use these commands for exploratory scoring. A paper comparison requires the same members and out-of-fold predictions for learned models.
