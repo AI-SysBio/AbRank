@@ -46,7 +46,7 @@ SaProt three-state leads on macro Ordinal AUC. PRODIGY+SASA leads after pooling.
 
 ## Table S16 · Fixed development scores
 
-Local scores are macro-averages across eligible antigens. Panel AUC is the mean Top-Binder AUC. The last two columns use the development transfer evaluation. For the grouped comparisons in Table 3 see the [transfer report](GROUPED_TRANSFER_31MODELS.md).
+Local scores are macro-averages across eligible antigens. Panel AUC is the mean Top-Binder AUC. The last two columns use the development transfer evaluation. For the grouped comparisons in Tables 3 and S29 see the [transfer report](GROUPED_TRANSFER_31MODELS.md).
 
 | Predictor | Sign | Impact | Ordinal | Panel AUC | Global | VHH | Cross-assay |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

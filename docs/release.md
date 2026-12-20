@@ -1,12 +1,20 @@
 # Reproducing the AbRank tables
 
-The [59-page manuscript](../manuscript/AbRank_manuscript.pdf) corresponds to source revision `0a6656c`. The [release manifest](../metadata/release.json) records aggregate provenance and checksums. Data files remain at [AbRank v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) and [co-folded structures v1](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1).
+The [59-page manuscript](../manuscript/AbRank_manuscript.pdf) corresponds to source revision `649a5af`. The [release manifest](../metadata/release.json) records aggregate provenance and checksums. Data files remain at [AbRank v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) and [co-folded structures v1](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1).
 
 ## Which evaluation to use
 
 The fixed development test set contains 556 Local and 454 Global pairs. The paper uses leave-one-antigen-cluster-out (LOACO) evaluation for the main affinity comparisons, holding out antigen clusters and excluding related antibody lineages from training. In Task 3, folds are grouped by antigen cluster, antigen group or antibody lineage, depending on the readout. Nanobody evaluation uses 520 within-antigen pairs after excluding 293 Global pairs, before metric-specific filters.
 
 Tables 2 and 3 use the primary evaluations. For the [fixed development split](../results/reports/UNSEEN_ANTIGEN_BASELINES.md), Tables S14, S16, S17 and S35 incorporate replayed results for Hybrid siamese, LogiCA-1D, GearBind and Node-LogiCA. The remaining 26 predictors and random reference retain the original results. Fixed macro and pooled rankings have Spearman correlation 0.721 across 30 predictors. The LOACO value is 0.229. Figure S5 uses the revised GearBind panel mean of 0.518. Figure S12 uses all 17 evaluations in the [matrix](../results/json/unified_31model_matrix.json).
+
+## Reconstructing Tables 3 and S29
+
+Run `python scripts/verify_release.py --print-transfer-tables` from the repository root to print both tables as JSON. The command reads only the [grouped transfer scores](../results/json/grouped_transfer_31models.json). Running the verifier without options compares the output, including the column labels, with [paper_tables.json](../results/paper_tables.json).
+
+For each target, pair each applicable ` (KD-Init Adapter)` entry with the direct and target-only entries of the same name after removing that suffix. This gives eight matched predictors, or four for neutralization and escape. Table 3 uses this set throughout. Table S29 also reports the direct and target-only comparison across all 19 eligible trainable predictors, or 14 for neutralization and escape.
+
+Use the antigen-macro Ordinal AUCs at the three-decimal precision of Tables S30 and S31. Compute each adapted minus target-only difference before taking the median. Round median midpoints to three decimals with ties away from zero. Count only strict improvements and retain tied predictors in the denominator.
 
 ## Cohorts and denominators
 

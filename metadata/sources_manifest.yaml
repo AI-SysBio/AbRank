@@ -143,6 +143,7 @@ sources:
     title: "AIntibody Prospective Antibody Discovery Challenge (Final Experimental Results)"
     year: 2026
     doi: "https://doi.org/10.1038/s41587-026-03238-6"
+    challenge_doi: "https://doi.org/10.1038/s41587-024-02469-9"  # Erasmus et al. (2024), original challenge
     upstream_url: "https://aintibody.org"
     license: "CC BY 4.0"
     tracks: ["kd_core"]

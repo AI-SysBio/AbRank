@@ -2,7 +2,9 @@
 
 Each cell reports **Per-Antigen Macro `Sign` / `3-Class Ordinal` AUC** under five-fold grouped evaluation (`N/A` denotes genuinely inapplicable 3D inputs on sequence-only viral cohorts or parameter-free models under Scratch).
 
-## 1. Direct Retrospective Transfer (`0%` Target Labels — All 31 Canonical Configurations)
+[Table 3 and Table S29](../README.md#table-3-transfer-across-formats-and-assays) use the Ordinal AUC in each cell. Table 3 matches the `(KD-Init Adapter)` entries below to the same predictors in sections 1 and 2. Table S29 also includes the broader direct and target-only comparison for every trainable predictor in section 2. Other adaptation variants are shown here for reference.
+
+## 1. Direct Retrospective Transfer (`0%` Target Labels — 31 configurations, 21 for neutralization and escape)
 
 | Model | ELISA | VHH KD | SKEMPI ΔΔG | AbDes ΔΔG | AbAgym DMS | Viral IC50 | RBD Escape |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -38,7 +40,7 @@ Each cell reports **Per-Antigen Macro `Sign` / `3-Class Ordinal` AUC** under fiv
 | **WALLE-Affinity (3-State 3D Graph)** | `0.606`/**`0.561`** | `0.495`/**`0.507`** | `0.453`/**`0.454`** | `0.610`/**`0.566`** | `0.574`/**`0.544`** | N/A | N/A |
 | **Node-LogiCA (3D Logit Graph)** | `0.719`/**`0.625`** | `0.674`/**`0.580`** | `0.609`/**`0.575`** | `0.616`/**`0.583`** | `0.556`/**`0.535`** | N/A | N/A |
 
-## 2. Target-Only Supervision (`Scratch`, `100%` Target Labels — All 19 Trainable Architectures)
+## 2. Target-Only Supervision (`Scratch`, `100%` Target Labels — 19 trainable predictors, 14 for neutralization and escape)
 
 | Trainable Architecture | ELISA | VHH KD | SKEMPI ΔΔG | AbDes ΔΔG | AbAgym DMS | Viral IC50 | RBD Escape |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

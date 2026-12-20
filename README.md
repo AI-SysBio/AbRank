@@ -1,6 +1,6 @@
 # AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction
 
-[Manuscript and supplement](manuscript/AbRank_manuscript.pdf) · [Reference results](results/README.md) · [Kaggle data v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) · [Co-folded structures v1](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1)
+[Manuscript and supplement](manuscript/AbRank_manuscript.pdf) · [Graphical abstract (PDF)](results/figures/AbRank_overview.pdf) · [Reference results](results/README.md) · [Kaggle data v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) · [Co-folded structures v1](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1)
 
 AbRank brings together **430,636 measurements from 24 resources**, covering **192 antigen groups** and **851 parental scaffolds**. The paired-chain affinity subset contains 120,721 measurements. Of the antigen groups, 47 have at least five core measurements. The 47 experimental scaffolds in Track 1B are a separate count.
 
@@ -26,7 +26,7 @@ From a checkout of this repository, run the following with Python 3.10 or later.
 python scripts/verify_release.py
 ```
 
-This checks the main and fixed-split tables against the stored aggregate results and verifies the files in the release manifest. It does not train predictors or recompute AUC from individual predictions.
+This checks Tables 2, 3 and S29 and the fixed-split results against the stored aggregate results and verifies the files in the release manifest. It does not train predictors or recompute AUC from individual predictions.
 
 For the data inventory, see the [quickstart notebook](notebooks/abrank_v2_quickstart.ipynb) and the [structural companion notebook](notebooks/abrank_cofolded_3d_quickstart.ipynb). The [development guide](docs/development.md) covers installation, data preparation, the evaluation CLI and baseline resources.
 
@@ -38,6 +38,8 @@ ProteinMPNN's Ordinal AUC is **0.616** with available parental inputs (1A) and *
 
 On 3,032 fixed test pairs, changing training exposure reverses 132 of 435 predictor comparisons (30.3%). ProteinMPNN moves from rank 20 to rank 3 while scoring 0.580 in both settings. In the separate five-split analysis, WALLE-Affinity changes from 0.902 to 0.554.
 
+[Table 3 and Supplementary Table S29](results/README.md#table-3-transfer-across-formats-and-assays) compare direct transfer, target-only training and adaptation. For neutralization, all four matched predictors improve on direct transfer with adaptation, but only two improve on target-only training. Run `python scripts/verify_release.py --print-transfer-tables` to reconstruct both tables from the grouped scores.
+
 [Main tables and coverage](results/README.md) · [All 30 predictors and random reference](results/reports/UNIFIED_31MODEL_MATRIX.md) · [Model resources](docs/development.md)
 
 ## Citation and licensing
@@ -46,4 +48,4 @@ Aurelien Pelissier, Chu'nan Liu, Akshay Nuthanapati, Yanjun Shao, Lilian Denzler
 
 Kaggle lists CC BY-NC-SA 4.0 for AbRank data contributions. Each source retains its own terms. The MIT license applies to the software. See [LICENSE](LICENSE) and the source terms in Supplementary Table S36.
 
-[Release manifest](metadata/release.json) · [Assay counts](data/benchmark/BENCHMARK_SUMMARY.md) · [Data sources](metadata/sources_manifest.yaml) · [Previous release](https://github.com/AI-SysBio/AbRank/tree/6ccec6a2df7c868cc4df7898067abff7e0a4bc0b)
+[Release manifest](metadata/release.json) · [Assay counts](data/benchmark/BENCHMARK_SUMMARY.md) · [Data sources](metadata/sources_manifest.yaml) · [Previous release](https://github.com/AI-SysBio/AbRank/tree/e02e3f91275eeb0ef5c167e7af81bbfdc280e6e0)

@@ -1,7 +1,9 @@
 """Offline verification of AbRank's published aggregate tables and inventory."""
+import argparse
 import csv
 import hashlib
 import json
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from statistics import median
 
@@ -18,6 +20,78 @@ def load(name):
     if name != "paper_tables":
         base = base / "json"
     return json.loads((base / (name + ".json")).read_text(encoding="utf8"))
+
+
+# The target labels and row order follow Tables 3 and S29.
+TARGETS = {
+    "vhh_kd": "Nanobody Kd",
+    "elisa": "ELISA (AbDesign)",
+    "ddg_skempiv2": "ΔΔG (SKEMPI)",
+    "ddg_abdesign": "ΔΔG (AbDesign)",
+    "ddg_abagym_dms": "DMS (AbAgym)",
+    "ic50": "Neutralization (IC50)",
+    "escape_bloom": "RBD escape",
+}
+
+
+def transfer_tables(tracks):
+    """Reconstruct the matched and broader comparisons from the same grouped scores."""
+    check(set(tracks) == set(TARGETS), "transfer tracks")
+    tables = {
+        "table3_columns": ["Antigens", "Kd only", "Target only", "Kd → target",
+                           "Adapted > Kd only", "Adapted > target only"],
+        "table3": [],
+        "tableS29_columns": ["All · Direct", "All · Target only", "All · T > D",
+                             "Matched · Target only", "Matched · Adapted",
+                             "Matched · Median Δ", "Matched · A > T"],
+        "tableS29": [],
+    }
+
+    def score(record):
+        # Match the individual scores printed in Tables S30 and S31.
+        return Decimal(f"{record['auc_ordinal']:.3f}")
+
+    def midpoint(values, signed=False):
+        value = median(values).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
+        prefix = "-" if value < 0 else "+" if signed else ""
+        return prefix + format(abs(value), ".3f").removeprefix("0")
+
+    def wins(left, right):
+        return f"{sum(x > y for x, y in zip(left, right, strict=True))}/{len(left)}"
+
+    for key, target in TARGETS.items():
+        track = tracks[key]
+        direct = track["direct_transfer_0pct"]
+        scratch = track["target_scratch_100pct"]
+        suffix = " (KD-Init Adapter)"
+        adapters = {name.removesuffix(suffix): rec
+                    for name, rec in track["kd_initialized_adaptation"].items()
+                    if rec["applicable"] and name.endswith(suffix)}
+        eligible = [n for n, rec in scratch.items() if rec["applicable"]]
+        expected = (14, 4) if key in ("ic50", "escape_bloom") else (19, 8)
+        check((len(eligible), len(adapters)) == expected, (key, "denominators"))
+        check(adapters.keys() <= set(eligible), (key, "unmatched adapter"))
+        check(all(direct[n]["applicable"] for n in eligible), (key, "direct coverage"))
+        counts = {records[n]["n_antigens_evaluated"] for records in (direct, scratch)
+                  for n in eligible} | {rec["n_antigens_evaluated"] for rec in adapters.values()}
+        check(len(counts) == 1, (key, "antigen support"))
+        d = [score(direct[n]) for n in eligible]
+        t = [score(scratch[n]) for n in eligible]
+        md = [score(direct[n]) for n in adapters]
+        mt = [score(scratch[n]) for n in adapters]
+        ma = [score(rec) for rec in adapters.values()]
+        deltas = [a - b for a, b in zip(ma, mt, strict=True)]
+        tables["table3"].append({
+            "track": key, "target": target,
+            "values": [str(counts.pop()), midpoint(md), midpoint(mt), midpoint(ma),
+                       wins(ma, md), wins(ma, mt)],
+        })
+        tables["tableS29"].append({
+            "track": key, "target": target,
+            "values": [midpoint(d), midpoint(t), wins(t, d), midpoint(mt), midpoint(ma),
+                       midpoint(deltas, signed=True), wins(ma, mt)],
+        })
+    return tables
 
 
 def verify_tables():
@@ -42,24 +116,8 @@ def verify_tables():
             for expected, value in zip(row["ci"], a["ordinal"]["cluster_ci95"], strict=True):
                 check(abs(float(expected) - value) <= 0.00500001, (name, "CI"))
 
-    for row in paper["table3"]:
-        key = row["track"]
-        t = transfer[key]
-        n, direct, target, wins, adapted = row["values"]
-        scratch = t["target_scratch_100pct"]
-        trainable = [m for m, x in scratch.items() if x["applicable"]]
-        check({scratch[m]["n_antigens_evaluated"] for m in trainable} == {int(n)}, key)
-        d = [round(t["direct_transfer_0pct"][m]["auc_ordinal"], 3) for m in trainable]
-        s = [round(scratch[m]["auc_ordinal"], 3) for m in trainable]
-        for expected, values in [(direct, d), (target, s)]:
-            check(abs(float(expected) - median(values)) <= 0.00050001, (key, expected))
-        check(wins == f"{sum(y > x for x, y in zip(d, s))}/{len(s)}", (key, "target"))
-        deltas = []
-        for name, a in t["kd_initialized_adaptation"].items():
-            if a["applicable"] and name.endswith(" (KD-Init Adapter)"):
-                m = name.removesuffix(" (KD-Init Adapter)")
-                deltas.append(round(a["auc_ordinal"], 3) - round(scratch[m]["auc_ordinal"], 3))
-        check(adapted == f"{sum(x > 0 for x in deltas)}/{len(deltas)}", (key, "adapter"))
+    for name, rows in transfer_tables(transfer).items():
+        check(paper[name] == rows, f"{name} differs from grouped transfer results")
 
 
 def verify_fixed():
@@ -162,13 +220,20 @@ def verify_coverage():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--print-transfer-tables", action="store_true",
+                        help="Print the reconstructed Tables 3 and S29 as JSON and exit.")
+    if parser.parse_args().print_transfer_tables:
+        data = transfer_tables(load("grouped_transfer_31models")["tracks"])
+        print(json.dumps(data, indent=2))
+        raise SystemExit
     verify_tables()
     verify_coverage()
     verify_fixed()
     manifest = json.loads((ROOT / "metadata/release.json").read_text(encoding="utf8"))
     for path, digest in manifest["sha256"].items():
         data = (ROOT / path).read_bytes()
-        if path.endswith((".md", ".json", ".tsv", ".ipynb", ".cff")):
+        if path.endswith((".md", ".json", ".tsv", ".ipynb", ".cff", ".py", ".yaml")):
             data = data.replace(b"\r\n", b"\n")
         check(hashlib.sha256(data).hexdigest() == digest, path)
-    print("Verified Tables 2 and 3, fixed results, ranking checks, coverage and release hashes.")
+    print("Verified Tables 2, 3 and S29, fixed results, ranking checks, coverage and release hashes.")

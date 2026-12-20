@@ -27,17 +27,39 @@ Track 1A reports macro Ordinal AUC with a 95% interval. Track 2A uses 25 general
 
 ## Table 3. Transfer across formats and assays
 
-Direct and target-only columns report median macro Ordinal AUC across matched trainable predictors. The final column uses the smaller set with a matched adapter. The denominator includes ties. See the [release notes](../docs/release.md) for the margins used by the public splits.
+The three medians use the same eight predictors for each target, or four sequence predictors for neutralization and escape. Each predictor contributes its antigen-macro Ordinal AUC. **Bold** indicates the highest median for each target. The last two columns count predictors for which adaptation improves on each baseline.
 
-| Target | Antigens | Direct | Target-only | Target-only > direct | Adapted > target-only |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| VHH Nanobody KD | 11 | .566 | .421 | 3/19 | 0/8 |
-| ELISA (AbDesign) | 7 | .521 | .632 | 14/19 | 3/8 |
-| ΔΔG (SKEMPI 2.0) | 15 | .501 | .579 | 18/19 | 5/8 |
-| ΔΔG (AbDesign) | 11 | .571 | .640 | 19/19 | 8/8 |
-| Interface DMS (AbAgym) | 11 | .517 | .507 | 3/19 | 3/8 |
-| Viral IC50 Neutralization | 2 | .450 | .637 | 14/14 | 2/4 |
-| SARS-CoV-2 RBD Escape | 1 | .497 | .826 | 13/14 | 1/4 |
+| Target | Antigens | Kd only | Target only | Kd → target | Adapted > Kd only | Adapted > target only |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nanobody Kd | 11 | **.546** | .472 | .317 | 0/8 | 0/8 |
+| ELISA (AbDesign) | 7 | .556 | **.628** | .618 | 6/8 | 3/8 |
+| ΔΔG (SKEMPI) | 15 | .525 | .588 | **.612** | 8/8 | 5/8 |
+| ΔΔG (AbDesign) | 11 | .551 | .635 | **.655** | 8/8 | 8/8 |
+| DMS (AbAgym) | 11 | **.516** | .510 | .509 | 1/8 | 3/8 |
+| Neutralization (IC50) | 2 | .444 | **.619** | .604 | 4/4 | 2/4 |
+| RBD escape | 1 | .487 | **.829** | .805 | 4/4 | 1/4 |
+
+## Table S29. Target supervision and the additional value of affinity pretraining
+
+The first three columns compare direct transfer (D) with target-only training (T) across all eligible trainable predictors. The last four restrict the comparison to predictors with a matched adapter (A). Δ is the median of the paired differences A − T. For example, the median paired difference for ELISA is −.021, while subtracting the two medians gives −.010. Ties count towards the denominator in both tables.
+
+| Target | All · Direct | All · Target only | All · T > D | Matched · Target only | Matched · Adapted | Matched · Median Δ | Matched · A > T |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nanobody Kd | .566 | .421 | 3/19 | .472 | .317 | -.158 | 0/8 |
+| ELISA (AbDesign) | .521 | .632 | 14/19 | .628 | .618 | -.021 | 3/8 |
+| ΔΔG (SKEMPI) | .501 | .579 | 18/19 | .588 | .612 | +.015 | 5/8 |
+| ΔΔG (AbDesign) | .571 | .640 | 19/19 | .635 | .655 | +.019 | 8/8 |
+| DMS (AbAgym) | .517 | .507 | 3/19 | .510 | .509 | -.004 | 3/8 |
+| Neutralization (IC50) | .450 | .637 | 14/14 | .619 | .604 | -.031 | 2/4 |
+| RBD escape | .497 | .826 | 13/14 | .829 | .805 | -.029 | 1/4 |
+
+To reconstruct both tables from the [grouped scores](json/grouped_transfer_31models.json), run the following from the repository root.
+
+```bash
+python scripts/verify_release.py --print-transfer-tables
+```
+
+The [per-predictor report](reports/GROUPED_TRANSFER_31MODELS.md) lists all configurations. The [release notes](../docs/release.md) explain matching and rounding.
 
 ## Coverage in Supplementary Table S10
 
@@ -52,5 +74,7 @@ The [unified matrix](reports/UNIFIED_31MODEL_MATRIX.md) lists 20 sequence predic
 | 3 | 31 or 21 direct, 19 or 14 target-only, 8 or 4 matched adapters | [Seven grouped comparisons](reports/GROUPED_TRANSFER_31MODELS.md) ([JSON](json/grouped_transfer_31models.json)) |
 
 ## Main figures
+
+[Graphical abstract (PDF)](figures/AbRank_overview.pdf) · [PNG preview](figures/fig1_overview.png)
 
 [1. Sampling](figures/AbRank_Fig1_sampling.pdf) · [2. Split sensitivity](figures/AbRank_Fig2_split_sensitivity.pdf) · [3. Structural inputs](figures/AbRank_Fig3_structural_inputs.pdf) · [4. Cross-task agreement](figures/AbRank_Fig4_model_scatter.pdf)

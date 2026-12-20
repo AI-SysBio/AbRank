@@ -213,20 +213,22 @@
   ],
   "table3_columns": [
     "Antigens",
-    "Direct",
-    "Target-only",
-    "Target-only > direct",
-    "Adapted > target-only"
+    "Kd only",
+    "Target only",
+    "Kd → target",
+    "Adapted > Kd only",
+    "Adapted > target only"
   ],
   "table3": [
     {
       "track": "vhh_kd",
-      "target": "VHH Nanobody KD",
+      "target": "Nanobody Kd",
       "values": [
         "11",
-        ".566",
-        ".421",
-        "3/19",
+        ".546",
+        ".472",
+        ".317",
+        "0/8",
         "0/8"
       ]
     },
@@ -235,20 +237,22 @@
       "target": "ELISA (AbDesign)",
       "values": [
         "7",
-        ".521",
-        ".632",
-        "14/19",
+        ".556",
+        ".628",
+        ".618",
+        "6/8",
         "3/8"
       ]
     },
     {
       "track": "ddg_skempiv2",
-      "target": "ΔΔG (SKEMPI 2.0)",
+      "target": "ΔΔG (SKEMPI)",
       "values": [
         "15",
-        ".501",
-        ".579",
-        "18/19",
+        ".525",
+        ".588",
+        ".612",
+        "8/8",
         "5/8"
       ]
     },
@@ -257,42 +261,148 @@
       "target": "ΔΔG (AbDesign)",
       "values": [
         "11",
-        ".571",
-        ".640",
-        "19/19",
+        ".551",
+        ".635",
+        ".655",
+        "8/8",
         "8/8"
       ]
     },
     {
       "track": "ddg_abagym_dms",
-      "target": "Interface DMS (AbAgym)",
+      "target": "DMS (AbAgym)",
       "values": [
         "11",
-        ".517",
-        ".507",
-        "3/19",
+        ".516",
+        ".510",
+        ".509",
+        "1/8",
         "3/8"
       ]
     },
     {
       "track": "ic50",
-      "target": "Viral IC50 Neutralization",
+      "target": "Neutralization (IC50)",
       "values": [
         "2",
-        ".450",
-        ".637",
-        "14/14",
+        ".444",
+        ".619",
+        ".604",
+        "4/4",
         "2/4"
       ]
     },
     {
       "track": "escape_bloom",
-      "target": "SARS-CoV-2 RBD Escape",
+      "target": "RBD escape",
       "values": [
         "1",
+        ".487",
+        ".829",
+        ".805",
+        "4/4",
+        "1/4"
+      ]
+    }
+  ],
+  "tableS29_columns": [
+    "All · Direct",
+    "All · Target only",
+    "All · T > D",
+    "Matched · Target only",
+    "Matched · Adapted",
+    "Matched · Median Δ",
+    "Matched · A > T"
+  ],
+  "tableS29": [
+    {
+      "track": "vhh_kd",
+      "target": "Nanobody Kd",
+      "values": [
+        ".566",
+        ".421",
+        "3/19",
+        ".472",
+        ".317",
+        "-.158",
+        "0/8"
+      ]
+    },
+    {
+      "track": "elisa",
+      "target": "ELISA (AbDesign)",
+      "values": [
+        ".521",
+        ".632",
+        "14/19",
+        ".628",
+        ".618",
+        "-.021",
+        "3/8"
+      ]
+    },
+    {
+      "track": "ddg_skempiv2",
+      "target": "ΔΔG (SKEMPI)",
+      "values": [
+        ".501",
+        ".579",
+        "18/19",
+        ".588",
+        ".612",
+        "+.015",
+        "5/8"
+      ]
+    },
+    {
+      "track": "ddg_abdesign",
+      "target": "ΔΔG (AbDesign)",
+      "values": [
+        ".571",
+        ".640",
+        "19/19",
+        ".635",
+        ".655",
+        "+.019",
+        "8/8"
+      ]
+    },
+    {
+      "track": "ddg_abagym_dms",
+      "target": "DMS (AbAgym)",
+      "values": [
+        ".517",
+        ".507",
+        "3/19",
+        ".510",
+        ".509",
+        "-.004",
+        "3/8"
+      ]
+    },
+    {
+      "track": "ic50",
+      "target": "Neutralization (IC50)",
+      "values": [
+        ".450",
+        ".637",
+        "14/14",
+        ".619",
+        ".604",
+        "-.031",
+        "2/4"
+      ]
+    },
+    {
+      "track": "escape_bloom",
+      "target": "RBD escape",
+      "values": [
         ".497",
         ".826",
         "13/14",
+        ".829",
+        ".805",
+        "-.029",
         "1/4"
       ]
     }

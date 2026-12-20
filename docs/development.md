@@ -66,7 +66,7 @@ pytest
 
 ## Development scripts and model resources
 
-Install the optional baseline / 3D dependencies (`pip install -e ".[baselines,structures]"`), then consult the development commands below. Steps 07 and 10 generate legacy inputs that step 19 still reads. For Table 3, use the [grouped transfer results](../results/reports/GROUPED_TRANSFER_31MODELS.md). The legacy evaluations use different cohorts.
+Install the optional baseline / 3D dependencies (`pip install -e ".[baselines,structures]"`), then consult the development commands below. Steps 07 and 10 generate legacy inputs that step 19 still reads. For Tables 3 and S29, use the [grouped transfer results](../results/reports/GROUPED_TRANSFER_31MODELS.md). The legacy evaluations use different cohorts.
 
 ```bash
 # Sequence & PLM embedding extraction + 3-state unseen-antigen & transfer baselines
