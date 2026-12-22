@@ -14,10 +14,10 @@ AbRank brings together **430,636 measurements from 24 resources**, covering **19
 
 ## Three benchmark tasks
 
-| Task and track | Evaluation cohort | Existing CLI suite |
+| Task and track | Evaluation cohort | Evaluation suite |
 | --- | --- | --- |
 | 1A · Affinity maturation | 12,267 Local pairs. The 22 clusters with at least five pairs contain 12,257. Ordinal and Sign AUC have support in 20 clusters, Impact AUC in 19. | `maturation` |
-| 1B · Matched structural inputs | 9,220 Local pairs in 19 clusters. Sign and Ordinal AUC cover 9,105 pairs in 18 clusters. | `maturation` (see release notes) |
+| 1B · Matched structural inputs | 9,220 Local pairs in 19 clusters. Sign and Ordinal AUC cover 9,105 pairs in 18 clusters. | `maturation` (cohort filter required) |
 | 2A · General screening | 1,237 candidates in 25 panels with a 20% budget. A separate diagnostic scores 3,210 of 3,211 distant pairs across 19 clusters. | `discovery` |
 | 2B · Design verification | 1,354 assayed designs with 20 selection panels. The matched comparison uses 351 designs with 12 selection panels. Some candidates also occur in 2A. | `generative` |
 | 3 · Transfer across formats and assays | Nanobody affinity, ELISA, SKEMPI and AbDesign ΔΔG, DMS, neutralization and escape. | `transfer` (partial coverage) |
@@ -26,27 +26,57 @@ The Local inventory includes 47 experimentally resolved parental scaffolds. Trac
 
 ## Getting started
 
-From a checkout of this repository, run the following with Python 3.10 or later. No data download, accelerator or credentials are required.
+### Compare published models
+
+Run these commands from the repository root with Python 3.10 or later. The comparison script reads stored results for 30 predictors and the random reference. It needs no installation or data download.
 
 ```bash
-python scripts/verify_release.py
+python scripts/compare_models.py --list-models
+python scripts/compare_models.py --task 1A --models logica_1d protein_mpnn_zs
+python scripts/compare_models.py --task 1B --models protein_mpnn_zs gearbind_3d
+python scripts/compare_models.py --task 2A --models gearbind_3d node_logica_3d
+python scripts/compare_models.py --task 2B --models logica_1d gearbind_3d
+python scripts/compare_models.py --task 3  --models logica_1d hybrid_bilinear
 ```
 
-This checks Tables 2, 3 and S29 and the fixed-split results against the stored aggregate results and verifies the files in the release manifest. It does not train predictors or recompute AUC from individual predictions.
+Omit `--models` to show all applicable models for a task. The output is tab-separated. `NA` marks unavailable comparisons. For example, the Track 2B command reports both models on the **351 matched designs**. Of these two models, only LogiCA-1D covers all 1,354 designs.
 
-For the data inventory, see the [quickstart notebook](notebooks/abrank_v2_quickstart.ipynb) and the [structural companion notebook](notebooks/abrank_cofolded_3d_quickstart.ipynb). The [development guide](docs/development.md) covers installation, data preparation, the evaluation CLI and baseline resources.
+### Evaluate your own predictions
 
-For installation in a Python environment, use `python -m pip install -e ".[dev,kaggle]"`. Dependency groups are defined in [pyproject.toml](pyproject.toml).
+Install AbRank and unpack [Kaggle v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) into `data/benchmark/` so it contains `assays_kd.tsv` and `splits/`. You can also pass `--data-dir` to point to an existing copy.
 
-## Reference results
+```bash
+python -m pip install -e .
+```
 
-ProteinMPNN's Ordinal AUC is **0.616** with available parental inputs (1A) and **0.632** with bound versus **0.529** with unbound inputs on the matched cohort (1B). GearBind's **0.573** is Top-Binder AUC for general screening. Its **0.639** is Ordinal AUC on 351 matched designs. These metrics answer different questions.
+The evaluator scores one model’s predictions per run. Replace the example paths below with your own TSV files.
 
-On 3,032 fixed test pairs, changing training exposure reverses 132 of 435 predictor comparisons (30.3%). ProteinMPNN moves from rank 20 to rank 3 while scoring 0.580 in both settings. In the separate five-split analysis, WALLE-Affinity changes from 0.902 to 0.554.
+- **Pointwise** files have columns `AbAgID` and `pred_score`. Higher scores rank first. Use this format for screening and panel metrics.
+- **Pairwise** files have columns `pair_id` and `pred_diff` (first score minus second). Use the pair IDs from the corresponding split files.
 
-[Table 3 and Supplementary Table S29](results/README.md#table-3-transfer-across-formats-and-assays) compare direct transfer, target-only training and adaptation. For neutralization, all four matched predictors improve on direct transfer with adaptation, but only two improve on target-only training. Run `python scripts/verify_release.py --print-transfer-tables` to reconstruct both tables from the grouped scores.
+```bash
+# Task 1 · Local pairs across the train, validation and test partitions
+python -m abrank.evaluate --suite maturation --preds predictions/logica_pairs.tsv --out results/development/logica_1a.json
 
-[Main tables and coverage](results/README.md) · [All 30 predictors and random reference](results/reports/UNIFIED_31MODEL_MATRIX.md) · [Model resources](docs/development.md)
+# Task 2A · General screening
+python -m abrank.evaluate --suite discovery --preds predictions/gearbind_scores.tsv --out results/development/gearbind_2a.json
+
+# Task 2B · Design verification
+python -m abrank.evaluate --suite generative --preds predictions/logica_designs.tsv --out results/development/logica_2b.json
+
+# Task 3 · Transfer across assays and formats
+python -m abrank.evaluate --suite transfer --preds predictions/hybrid_pairs.tsv --out results/development/hybrid_transfer.json
+```
+
+For learned models, use held-out predictions for each fold. Check coverage before comparing models. The maturation suite pools Local pairs, and `--track wt-3d` alone does not select the matched Track 1B cohort. Missing predictions can change the evaluated panels or pairs. The transfer suite reports up to three groups, while the paper compares seven targets. See the [evaluation notes](docs/release.md) for the paper protocols.
+
+The [development guide](docs/development.md#development-scripts-and-model-resources) covers prerequisites for the baseline scripts, including [local ranking and screening](scripts/12_run_loaco_and_structure_ablation.py) and [design verification](scripts/18_run_generative_binder_benchmark.py). The [data notebook](notebooks/abrank_v2_quickstart.ipynb) and [structure notebook](notebooks/abrank_cofolded_3d_quickstart.ipynb) describe the inputs.
+
+## Main findings
+
+Model rankings depend on how closely the test antibodies and antigens resemble those seen during training. A predictor that ranks mutations well within a single antibody family can perform near chance when screening a diverse panel. Across assays, the benefit of starting from affinity data varies with the target readout.
+
+See the [benchmark tables](results/README.md) and [full model comparison](results/reports/UNIFIED_31MODEL_MATRIX.md). Run `python scripts/verify_release.py` to check the published aggregates and file hashes.
 
 ## Citation and licensing
 

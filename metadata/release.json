@@ -30,7 +30,7 @@
   },
   "sha256": {
     "CITATION.cff": "6191867fe9fa40342687627683a23f410796e63750772abb0577a7e2c021bcb3",
-    "README.md": "d3bb360ff184d9975ff6b8f1b14677188485af958f1e199f572f1ac8aa2a854b",
+    "README.md": "b72572b3cba26a481103186a2bff6d0240f4d2aa0a4fbb2e2cfa0881a5a704e2",
     "docs/development.md": "144804a6533c658c9c926497ef79ba04adc3b159dcb116f0a08ad0daee320f76",
     "docs/release.md": "417c8b7fb009dcc5a7dbcbd980928a0ef028ec02917a36cc36fa4a0726ee389c",
     "manuscript/AbRank_manuscript.pdf": "854b256d9bbaf33754022d672e8c69e9a353d7213cc7deab5242424128aeb334",
@@ -77,6 +77,7 @@
     "results/reports/THREE_STATE_VALIDATION.md": "4e0518e81b4cfdf40083f41ae0e5225c6ec74be6790a3cd741c6936c907557db",
     "results/reports/UNIFIED_31MODEL_MATRIX.md": "83ccdef4d3334c7bcfb9347fc7ea502ca96d17c8871fe69b3f3b7d1673085a02",
     "results/reports/UNSEEN_ANTIGEN_BASELINES.md": "d3d4dd1e44cc7bd6a8f96b4e2b74137de8b0b77486aad69a39ef2fec22562239",
+    "scripts/compare_models.py": "d35a9d3e22ac90fa7c8dc8c4b6ab67ea5ab22a25093fcb5ab279d517e6727f41",
     "scripts/verify_release.py": "c47b672358d96f661d10b68cfdcb4e971240a5ca7b291d7a1a4411dfc760ae2a"
   },
   "preprint": {
