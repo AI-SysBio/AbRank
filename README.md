@@ -8,8 +8,6 @@
 [![Co-folded structures v1 on Kaggle](https://img.shields.io/badge/Kaggle-abrank--cofolded--3d-55B6F2)](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1)
 [![AI-SysBio/Abrank on Hugging Face](https://img.shields.io/badge/HuggingFace-AI--SysBio%2FAbrank-FFD54F)](https://huggingface.co/AI-SysBio/Abrank)
 
-[Graphical abstract (PDF)](results/figures/AbRank_overview.pdf) · [Reference results](results/README.md) · [Reproducibility notes](docs/release.md)
-
 AbRank brings together **430,636 measurements from 24 resources**, covering **192 antigen groups** and **851 parental scaffolds**. The paired-chain affinity subset contains 120,721 measurements. Of the antigen groups, 47 have at least five core measurements. The 47 experimental scaffolds in Track 1B are a separate count.
 
 ![AbRank graphical abstract showing the three tasks and experimental coverage](results/figures/fig1_overview.png)
