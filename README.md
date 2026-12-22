@@ -28,7 +28,7 @@ The Local inventory includes 47 experimentally resolved parental scaffolds. Trac
 
 ### Compare published models
 
-Run these commands from the repository root with Python 3.10 or later. The comparison script reads stored results for 30 predictors and the random reference. It needs no installation or data download.
+Run these commands from the repository root with Python 3.10 or later. The comparison script reads stored results for the [models listed below](#model-directory). It needs no installation or data download.
 
 ```bash
 python scripts/compare_models.py --list-models
@@ -71,6 +71,46 @@ python -m abrank.evaluate --suite transfer --preds predictions/hybrid_pairs.tsv 
 For learned models, use held-out predictions for each fold. Check coverage before comparing models. The maturation suite pools Local pairs, and `--track wt-3d` alone does not select the matched Track 1B cohort. Missing predictions can change the evaluated panels or pairs. The transfer suite reports up to three groups, while the paper compares seven targets. See the [evaluation notes](docs/release.md) for the paper protocols.
 
 The [development guide](docs/development.md#development-scripts-and-model-resources) covers prerequisites for the baseline scripts, including [local ranking and screening](scripts/12_run_loaco_and_structure_ablation.py) and [design verification](scripts/18_run_generative_binder_benchmark.py). The [data notebook](notebooks/abrank_v2_quickstart.ipynb) and [structure notebook](notebooks/abrank_cofolded_3d_quickstart.ipynb) describe the inputs.
+
+## Model directory
+
+The benchmark includes **20 sequence predictors**, **10 structural predictors** and a **random reference**. Track 1B compares the ten structural predictors. ZS means zero-shot.
+
+| Model | Input | Evaluation | ID for `--models` |
+| --- | --- | --- | --- |
+| Random Baseline | — | Reference | `random` |
+| Biophys+AAC (Linear) | Sequence | Supervised | `biophys_aac` |
+| k-mer Dipeptide (Ridge) | Sequence | Supervised | `kmer_ridge` |
+| ESMC-300M Cosine (Zero-Shot) | Sequence | Zero-shot | `esmc_cosine_zs` |
+| ESM2-150M (Zero-Shot) | Sequence | Zero-shot | `esm2_150m_zs` |
+| AbLang2-Paired (Zero-Shot) | Sequence | Zero-shot | `ablang2_zs` |
+| ESMC-300M (Zero-Shot) | Sequence | Zero-shot | `esmc_300m_zs` |
+| ESMC+AbLang2 (Zero-Shot) | Sequence | Zero-shot | `esmc_ablang2_zs` |
+| ESM2-150M (Binary Probe) | Sequence | Supervised | `esm2_150m_bin` |
+| AbLang2-Paired (Binary Probe) | Sequence | Supervised | `ablang2_bin` |
+| ESMC-300M (Raw-Diff Binary Probe) | Sequence | Supervised | `esmc_raw_bin` |
+| ESMC-300M (Multi-Scale Binary) | Sequence | Supervised | `esmc_ms_bin` |
+| ESMC+AbLang2+LLR (Two-Head Binary) | Sequence | Supervised | `hybrid_twohead_bin` |
+| ESMC-300M (3-State Hurdle) | Sequence | Supervised | `esmc_3state_hurdle` |
+| ESMC+AbLang2+LLR (3-State Hurdle) | Sequence | Supervised | `hybrid_3state_hurdle` |
+| ESMC+AbLang2+LLR (3-State XGBoost) | Sequence | Supervised | `hybrid_xgboost` |
+| ESMC+AbLang2+LLR (3-State Bilinear) | Sequence | Supervised | `hybrid_bilinear` |
+| ESMC+AbLang2+LLR (3-State Siamese) | Sequence | Supervised | `hybrid_siamese` |
+| MINT-650M (Multi-Chain ZS) | Sequence | Zero-shot | `mint_650m_zs` |
+| MINT-650M (3-State Hurdle) | Sequence | Supervised | `mint_650m_3state` |
+| LogiCA (1D Logit Cross-Attn) | Sequence | Supervised | `logica_1d` |
+| SaProt-650M (3D-Token ZS) | 3D structure | Zero-shot | `saprot_650m_zs` |
+| PRODIGY+SASA (3D Energy ZS) | 3D structure | Zero-shot | `prodigy_sasa_zs` |
+| ProteinMPNN (3D Complex ZS) | 3D structure | Zero-shot | `protein_mpnn_zs` |
+| AntiFold (3D Ab-Ag ZS) | 3D structure | Zero-shot | `antifold_zs` |
+| ESM-IF1 (3D Complex ZS) | 3D structure | Zero-shot | `esm_if1_zs` |
+| SaProt-650M (3-State Hurdle) | 3D structure | Supervised | `saprot_650m_3state` |
+| ANTIPASTI (Normal-Mode 3D CNN) | 3D structure | Supervised | `antipasti_3d` |
+| GearBind (3D Geometric GNN) | 3D structure | Supervised | `gearbind_3d` |
+| WALLE-Affinity (3-State 3D Graph) | 3D structure | Supervised | `walle_affinity_3d` |
+| Node-LogiCA (3D Logit Graph) | 3D structure | Supervised | `node_logica_3d` |
+
+The [evaluation report](results/reports/LOACO_EVALUATION.md) also includes two scalar pKd regression controls, Ridge and MLP. These have no `--models` IDs.
 
 ## Main findings
 
