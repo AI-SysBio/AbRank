@@ -29,8 +29,8 @@
     ]
   },
   "sha256": {
-    "CITATION.cff": "2916fd0277d5c307a4ed1b73bfaed2b7a74bebb25d83bfa9148d8e4e0b67a5df",
-    "README.md": "20ea052782f0447ba01c5f32de462a68f0573f9e5daff46ce911f6f9de9eecc5",
+    "CITATION.cff": "6191867fe9fa40342687627683a23f410796e63750772abb0577a7e2c021bcb3",
+    "README.md": "7c56c27fbaa142ac6f720dd181b3f550ef9537f71d1438d496d2a152b484d38e",
     "docs/development.md": "144804a6533c658c9c926497ef79ba04adc3b159dcb116f0a08ad0daee320f76",
     "docs/release.md": "417c8b7fb009dcc5a7dbcbd980928a0ef028ec02917a36cc36fa4a0726ee389c",
     "manuscript/AbRank_manuscript.pdf": "854b256d9bbaf33754022d672e8c69e9a353d7213cc7deab5242424128aeb334",
@@ -78,5 +78,10 @@
     "results/reports/UNIFIED_31MODEL_MATRIX.md": "83ccdef4d3334c7bcfb9347fc7ea502ca96d17c8871fe69b3f3b7d1673085a02",
     "results/reports/UNSEEN_ANTIGEN_BASELINES.md": "d3d4dd1e44cc7bd6a8f96b4e2b74137de8b0b77486aad69a39ef2fec22562239",
     "scripts/verify_release.py": "c47b672358d96f661d10b68cfdcb4e971240a5ca7b291d7a1a4411dfc760ae2a"
+  },
+  "preprint": {
+    "doi": "10.5281/zenodo.25510667",
+    "license": "CC-BY-4.0",
+    "file": "manuscript/AbRank_manuscript.pdf"
   }
 }

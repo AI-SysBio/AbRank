@@ -1,6 +1,14 @@
 # AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction
 
-[Manuscript and supplement](manuscript/AbRank_manuscript.pdf) · [Graphical abstract (PDF)](results/figures/AbRank_overview.pdf) · [Reference results](results/README.md) · [Kaggle data v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) · [Co-folded structures v1](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1)
+[![Zenodo DOI 10.5281/zenodo.25510667](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25510667-1682D4)](https://doi.org/10.5281/zenodo.25510667)
+[![Manuscript and supplement (PDF)](https://img.shields.io/badge/Manuscript-PDF-d9534f)](manuscript/AbRank_manuscript.pdf)
+[![Code license MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB)](pyproject.toml)<br>
+[![AbRank data v7 on Kaggle](https://img.shields.io/badge/Kaggle-abrank-55B6F2)](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7)
+[![Co-folded structures v1 on Kaggle](https://img.shields.io/badge/Kaggle-abrank--cofolded--3d-55B6F2)](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1)
+[![AI-SysBio/Abrank on Hugging Face](https://img.shields.io/badge/HuggingFace-AI--SysBio%2FAbrank-FFD54F)](https://huggingface.co/AI-SysBio/Abrank)
+
+[Graphical abstract (PDF)](results/figures/AbRank_overview.pdf) · [Reference results](results/README.md) · [Reproducibility notes](docs/release.md)
 
 AbRank brings together **430,636 measurements from 24 resources**, covering **192 antigen groups** and **851 parental scaffolds**. The paired-chain affinity subset contains 120,721 measurements. Of the antigen groups, 47 have at least five core measurements. The 47 experimental scaffolds in Track 1B are a separate count.
 
@@ -44,8 +52,8 @@ On 3,032 fixed test pairs, changing training exposure reverses 132 of 435 predic
 
 ## Citation and licensing
 
-Aurelien Pelissier, Chu'nan Liu, Akshay Nuthanapati, Yanjun Shao, Lilian Denzler, Andrew C.R. Martin, Brooks Paige and María R. Martínez. *AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction*. Preprint, 2026. [Citation metadata](CITATION.cff).
+Aurelien Pelissier, Chu'nan Liu, Akshay Nuthanapati, Yanjun Shao, Lilian Denzler, Andrew C.R. Martin, Brooks Paige and María R. Martínez. *AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction*. Zenodo preprint, 2026. [doi:10.5281/zenodo.25510667](https://doi.org/10.5281/zenodo.25510667). [Citation metadata](CITATION.cff).
 
-Kaggle lists CC BY-NC-SA 4.0 for AbRank data contributions. Each source retains its own terms. The MIT license applies to the software. See [LICENSE](LICENSE) and the source terms in Supplementary Table S36.
+The preprint is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kaggle lists CC BY-NC-SA 4.0 for AbRank data contributions. Each source retains its own terms. The MIT license applies to the software. See [LICENSE](LICENSE) and the source terms in Supplementary Table S36.
 
 [Release manifest](metadata/release.json) · [Assay counts](data/benchmark/BENCHMARK_SUMMARY.md) · [Data sources](metadata/sources_manifest.yaml) · [Previous release](https://github.com/AI-SysBio/AbRank/tree/e02e3f91275eeb0ef5c167e7af81bbfdc280e6e0)
