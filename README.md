@@ -118,10 +118,6 @@ Model rankings depend on how closely the test antibodies and antigens resemble t
 
 See the [benchmark tables](results/README.md) and [full model comparison](results/reports/UNIFIED_31MODEL_MATRIX.md). Run `python scripts/verify_release.py` to check the published aggregates and file hashes.
 
-## Citation and licensing
+## Citation
 
 Aurelien Pelissier, Chu'nan Liu, Akshay Nuthanapati, Yanjun Shao, Lilian Denzler, Andrew C.R. Martin, Brooks Paige and María R. Martínez. *AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction*. Zenodo preprint, 2026. [doi:10.5281/zenodo.25510667](https://doi.org/10.5281/zenodo.25510667). [Citation metadata](CITATION.cff).
-
-The preprint is available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kaggle lists CC BY-NC-SA 4.0 for AbRank data contributions. Each source retains its own terms. The MIT license applies to the software. See [LICENSE](LICENSE) and the source terms in Supplementary Table S36.
-
-[Release manifest](metadata/release.json) · [Assay counts](data/benchmark/BENCHMARK_SUMMARY.md) · [Data sources](metadata/sources_manifest.yaml) · [Previous release](https://github.com/AI-SysBio/AbRank/tree/e02e3f91275eeb0ef5c167e7af81bbfdc280e6e0)
