@@ -1,11 +1,11 @@
 {
   "tag": "paper-sync-649a5af",
-  "scope": "Updated graphical abstract, manuscript, matched Table 3 and broader Table S29. The grouped scores, fixed development replays and Kaggle data are unchanged.",
+  "scope": "Kaggle v8 updates the main benchmark license metadata. All measurements, splits, structures and evaluation results are unchanged from v7.",
   "paper_revision": "649a5af0afc737a273aefccee7bece52cfff1cdf",
   "aggregate_revision": "a6467f9837268bf826459fbc5ebe5d75f55145c0",
   "previous_public_revision": "e02e3f91275eeb0ef5c167e7af81bbfdc280e6e0",
   "data": [
-    "https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7",
+    "https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/8",
     "https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1"
   ],
   "text_hash_convention": "Normalize CRLF to LF",
@@ -30,18 +30,18 @@
   },
   "sha256": {
     "CITATION.cff": "6191867fe9fa40342687627683a23f410796e63750772abb0577a7e2c021bcb3",
-    "README.md": "583e657cdb4aec0bfda4e69b733a48b21a1bced3e8c76025c48cbcb2dc76c5ae",
+    "README.md": "b5b06934cdbdf9908827562af8877e79840386fd559d1c7a746d611e3eb02779",
     "docs/development.md": "144804a6533c658c9c926497ef79ba04adc3b159dcb116f0a08ad0daee320f76",
-    "docs/release.md": "417c8b7fb009dcc5a7dbcbd980928a0ef028ec02917a36cc36fa4a0726ee389c",
+    "docs/release.md": "8c5f79338528a7dbee01c99a3d56b1d5256b212825aba699673c682980ef4f32",
     "manuscript/AbRank_manuscript.pdf": "854b256d9bbaf33754022d672e8c69e9a353d7213cc7deab5242424128aeb334",
     "metadata/cohorts/1a_local.tsv": "b15d4773985d8b0f8a77fbad535a8b18a1cce9f4fbcb264184e4ce1885572457",
     "metadata/cohorts/1b_scaffolds.tsv": "2e83570421c0e693a610820ca5c7e167d39703499b91d2ebb609440df1d61ea4",
     "metadata/cohorts/2a_panels.tsv": "07ef3f79700ca89bfaa13dd8c286e761d52d3d6a0077d0afbf980eb854175b99",
     "metadata/cohorts/2b_full.tsv": "e2b8092cfbda1d6adae7be471186765e8c8063279201a57bfc20b3d53016d150",
     "metadata/cohorts/3_inventory.tsv": "fbdfff8916397ab42f7659a26822ca612e729c71082161ec1cb1bf10febaa2da",
-    "metadata/croissant.json": "5e4272f91df7ceaf72e489509564c846f8a8e1667453c9323daac0e0a947d031",
-    "metadata/kaggle-cofolded-3d-metadata.json": "fb6cc0fef6ee637de26719a23d40c75b21b9576c03abc652bb6011f08c97d191",
-    "metadata/kaggle-dataset-metadata.json": "b4a3ec9848c79a5c69729b0b99be0e7518820ecced40e450b90af3dc63eb884c",
+    "metadata/croissant.json": "96782c56e46a1df0f4f08092a48478e942683b1504ef76364c3f3433a9191e52",
+    "metadata/kaggle-cofolded-3d-metadata.json": "0f67a0bfb69df4b32adf167f558f67d866071d1587acccb2c5b3b598455577e6",
+    "metadata/kaggle-dataset-metadata.json": "1a81d204240c946571c50b0d46cd1240b49bd752aa9c49e22914af98301ee65f",
     "metadata/sources_manifest.yaml": "efd1b443076525472e2cf77090cc63d162f70cad23a33752dbae6f515dae28e7",
     "notebooks/abrank_cofolded_3d_quickstart.ipynb": "4d539f6cef4472181a9a2d087a0088a5b44be97bbd8a950034bc3073c321d8c9",
     "notebooks/abrank_v2_quickstart.ipynb": "29cfa5dc4e6ce1093a1c81df2098c06c3c1bfa1bf5aff9b2e264e0d49b89dee2",
@@ -84,5 +84,10 @@
     "doi": "10.5281/zenodo.25510667",
     "license": "CC-BY-4.0",
     "file": "manuscript/AbRank_manuscript.pdf"
+  },
+  "licenses": {
+    "abrank_contributions": "CC-BY-4.0",
+    "software": "MIT",
+    "third_party": "See metadata/sources_manifest.yaml and docs/release.md#data-licensing."
   }
 }

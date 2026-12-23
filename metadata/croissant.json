@@ -53,9 +53,9 @@
   ],
   "version": "2.0.0",
   "datePublished": "2026-05-01",
-  "description": "AbRank brings together 430,636 measurements from 24 resources, covering 192 antigen groups and 851 parental scaffolds. The paired-chain affinity subset contains 120,721 measurements. Of the antigen groups, 47 have at least five core measurements. The 47 experimental scaffolds in Track 1B are a separate count. The three tasks are affinity maturation, candidate selection and transfer across assays and antibody formats.",
+  "description": "AbRank brings together 430,636 measurements from 24 resources, covering 192 antigen groups and 851 parental scaffolds. The paired-chain affinity subset contains 120,721 measurements. Of the antigen groups, 47 have at least five core measurements. The 47 experimental scaffolds in Track 1B are a separate count. The three tasks are affinity maturation, candidate selection and transfer across assays and antibody formats. CC BY 4.0 applies only to rights held by the AbRank authors in the compilation, annotations and documentation. Third-party materials retain their source terms, including noncommercial and academic-use restrictions. See metadata/sources_manifest.yaml.",
   "url": "https://github.com/AI-SysBio/AbRank",
-  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
   "isLiveDataset": false,
   "keywords": [
     "antibody-antigen binding",

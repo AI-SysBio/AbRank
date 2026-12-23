@@ -1,6 +1,14 @@
 # Reproducing the AbRank tables
 
-The [59-page manuscript](../manuscript/AbRank_manuscript.pdf) corresponds to source revision `649a5af`. The [release manifest](../metadata/release.json) records aggregate provenance and checksums. Data files remain at [AbRank v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) and [co-folded structures v1](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1).
+The [59-page manuscript](../manuscript/AbRank_manuscript.pdf) corresponds to source revision `649a5af`. The [release manifest](../metadata/release.json) records aggregate provenance and checksums. The paper used [AbRank v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) and [co-folded structures v1](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1).
+
+## Data licensing
+
+[AbRank v8](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/8) updates the license information in `metadata/croissant.json` and `metadata/kaggle-dataset-metadata.json`. The other 1,862 files are identical to v7. The co-folded structures retain their original files and version number.
+
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) applies to the preprint and to the authors’ rights in the original AbRank compilation, annotations and documentation. The [code](../LICENSE) remains under MIT. The data license described in the manuscript reflects the earlier release.
+
+Third-party materials retain their [source terms](../metadata/sources_manifest.yaml). These include research-only or noncommercial restrictions for IgDesign, Kothiwal, OVA and AbDesign. The [AlphaFold 3 output terms](https://github.com/google-deepmind/alphafold3/blob/main/OUTPUT_TERMS_OF_USE.md) apply to AF3 predictions in both the raw and standardized archives.
 
 ## Which evaluation to use
 

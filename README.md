@@ -4,7 +4,7 @@
 [![Manuscript and supplement (PDF)](https://img.shields.io/badge/Manuscript-PDF-d9534f)](manuscript/AbRank_manuscript.pdf)
 [![Code license MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Python 3.10 or later](https://img.shields.io/badge/Python-3.10%2B-3776AB)](pyproject.toml)<br>
-[![AbRank data v7 on Kaggle](https://img.shields.io/badge/Kaggle-abrank-55B6F2)](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7)
+[![AbRank data v8 on Kaggle](https://img.shields.io/badge/Kaggle-abrank-55B6F2)](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/8)
 [![Co-folded structures v1 on Kaggle](https://img.shields.io/badge/Kaggle-abrank--cofolded--3d-55B6F2)](https://www.kaggle.com/datasets/aurlienplissier/abrank-cofolded-3d/versions/1)
 [![AI-SysBio/Abrank on Hugging Face](https://img.shields.io/badge/HuggingFace-AI--SysBio%2FAbrank-FFD54F)](https://huggingface.co/AI-SysBio/Abrank)
 
@@ -43,7 +43,7 @@ Omit `--models` to show all applicable models for a task. The output is tab-sepa
 
 ### Evaluate your own predictions
 
-Install AbRank and unpack [Kaggle v7](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/7) into `data/benchmark/` so it contains `assays_kd.tsv` and `splits/`. You can also pass `--data-dir` to point to an existing copy.
+Install AbRank and unpack [Kaggle v8](https://www.kaggle.com/datasets/aurlienplissier/abrank/versions/8) into `data/benchmark/` so it contains `assays_kd.tsv` and `splits/`. You can also pass `--data-dir` to point to an existing copy.
 
 ```bash
 python -m pip install -e .
